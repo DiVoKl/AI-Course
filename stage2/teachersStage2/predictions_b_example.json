@@ -1,0 +1,8 @@
+{
+  "1:static": 3000,
+  "2:static": 4000,
+  "3:static": 2500,
+  "1:dynamic": 9000,
+  "2:dynamic": 15000,
+  "3:dynamic": 14000
+}

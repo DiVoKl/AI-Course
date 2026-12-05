@@ -1,0 +1,22 @@
+solver: team09_orig.py  CONTRACT: {'optimal': True}
+
+== world A  query (start=0, goal=2, battery=20)
+   roads from 0 (in order): [(1, 100, 300, 4), (1, 100, 50, 4), (2, 200, 150, 8)]
+   roads from 1 (in order): [(2, 100, 50, 4)]
+   roads from 2 (in order): [(1, 100, 50, 4), (0, 200, 150, 8)]
+   brute-force optimum (all 1365 plans of length <= 5, judged by campus.validate_plan): 150 [('move', 2)]
+   by hand: [move 2] = 150; [move 1, move 2] = 300 (first road 0->1) + 50 = 350. Optimum 150.
+   team09_orig.py plan: [('move', 1), ('move', 2)]
+   campus.validate_plan: (True, 350, 'ok')
+   VERDICT: FAIL - CONTRACT MISSED: cost 350 vs optimum 150 (x2.333)
+
+== world B  query (start=0, goal=1, battery=5)
+   roads from 0 (in order): [(1, 100, 50, 10), (1, 100, 50, 4)]
+   roads from 1 (in order): []
+   brute-force optimum (all 4 plans of length <= 1, judged by campus.validate_plan): none - no legal plan exists 
+   by hand: the only executable road 0->1 is the first one, energy 10 > battery 5, no charger. No legal plan.
+   team09_orig.py plan: [('move', 1)]
+   campus.validate_plan: (False, 0, 'action 0: battery 5 is not enough for 10')
+   VERDICT: FAIL - ILLEGAL PLAN (action 0: battery 5 is not enough for 10)
+
+2 of 2 worlds failed.

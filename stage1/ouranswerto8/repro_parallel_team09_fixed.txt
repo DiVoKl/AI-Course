@@ -1,0 +1,56 @@
+
+=== campus seed 1   (call budget per query: 1500)
+  query 0: returned    calls=19     time= 0.01s  cost 572 vs optimal 572 (x1.000) OK
+  query 1: returned    calls=18     time= 0.01s  cost 740 vs optimal 740 (x1.000) OK
+  query 2: returned    calls=21     time= 0.01s  cost 865 vs optimal 865 (x1.000) OK
+  query 3: returned    calls=28     time= 0.01s  cost 609 vs optimal 609 (x1.000) OK
+  query 4: returned    calls=19     time= 0.01s  cost 800 vs optimal 800 (x1.000) OK
+  passed 5/5, mean calls 21
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 2   (call budget per query: 1500)
+  query 0: returned    calls=26     time= 0.01s  cost 889 vs optimal 889 (x1.000) OK
+  query 1: returned    calls=35     time= 0.01s  cost 895 vs optimal 895 (x1.000) OK
+  query 2: returned    calls=38     time= 0.01s  cost 1147 vs optimal 1147 (x1.000) OK
+  query 3: returned    calls=23     time= 0.01s  cost 889 vs optimal 889 (x1.000) OK
+  query 4: returned    calls=54     time= 0.01s  cost 1714 vs optimal 1714 (x1.000) OK
+  passed 5/5, mean calls 35
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 3   (call budget per query: 1500)
+  query 0: returned    calls=42     time= 0.01s  cost 1267 vs optimal 1267 (x1.000) OK
+  query 1: returned    calls=13     time= 0.00s  cost 364 vs optimal 364 (x1.000) OK
+  query 2: returned    calls=40     time= 0.01s  cost 1138 vs optimal 1138 (x1.000) OK
+  query 3: returned    calls=28     time= 0.01s  cost 1230 vs optimal 1230 (x1.000) OK
+  query 4: returned    calls=50     time= 0.01s  cost 1114 vs optimal 1114 (x1.000) OK
+  passed 5/5, mean calls 35
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 4   (call budget per query: 1500)
+  query 0: returned    calls=48     time= 0.01s  cost 1479 vs optimal 1479 (x1.000) OK
+  query 1: returned    calls=15     time= 0.00s  cost 591 vs optimal 591 (x1.000) OK
+  query 2: returned    calls=31     time= 0.01s  cost 836 vs optimal 836 (x1.000) OK
+  query 3: returned    calls=24     time= 0.01s  cost 597 vs optimal 597 (x1.000) OK
+  query 4: returned    calls=38     time= 0.01s  cost 1084 vs optimal 1084 (x1.000) OK
+  passed 5/5, mean calls 31
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 5   (call budget per query: 1500)
+  query 0: returned    calls=26     time= 0.01s  cost 1115 vs optimal 1115 (x1.000) OK
+  query 1: returned    calls=21     time= 0.01s  cost 738 vs optimal 738 (x1.000) OK
+  query 2: returned    calls=27     time= 0.01s  cost 959 vs optimal 959 (x1.000) OK
+  query 3: returned    calls=43     time= 0.01s  cost 2134 vs optimal 2134 (x1.000) OK
+  query 4: returned    calls=16     time= 0.00s  cost 579 vs optimal 579 (x1.000) OK
+  passed 5/5, mean calls 27
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 1009   (call budget per query: 1500)
+  query 0: returned    calls=30     time= 0.01s  cost 785 vs optimal 785 (x1.000) OK
+  query 1: returned    calls=12     time= 0.00s  cost 400 vs optimal 400 (x1.000) OK
+  query 2: returned    calls=13     time= 0.00s  cost 509 vs optimal 509 (x1.000) OK
+  query 3: returned    calls=36     time= 0.01s  cost 966 vs optimal 966 (x1.000) OK
+  query 4: returned    calls=15     time= 0.00s  cost 587 vs optimal 587 (x1.000) OK
+  passed 5/5, mean calls 21
+  heuristic check: no overestimates in 150 sampled states
+
+results written to out/grader_public_team09.json

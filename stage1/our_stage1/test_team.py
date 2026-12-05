@@ -6,9 +6,9 @@
   python test_team.py faulty_solver.py                    # the same tests are used for peer breaking
 """
 import importlib.util, math, random, sys, unittest
-import campus
-from campus import Edge
-from my_oracle import oracle
+import stage1.teachers_stage1.campus as campus
+from stage1.teachers_stage1.campus import Edge
+from stage1.our_stage1.my_oracle import oracle
 
 SOL = None          # the module under test, loaded in main()
 INF = float("inf")

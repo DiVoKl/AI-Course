@@ -13,7 +13,7 @@ The optimal costs for the published campuses are read from reference.json (keep 
 Writes results to results_<team>.json (kept for grading; contains no personal data).
 """
 import argparse, importlib.util, json, math, multiprocessing as mp, os, random, sys, time
-import campus
+import stage1.teachers_stage1.campus as campus
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

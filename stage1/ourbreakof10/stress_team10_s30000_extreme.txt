@@ -1,0 +1,50 @@
+seed 7000  charge_time=2.5          3 queries  problems so far 0
+seed 7000  charge_time=20           3 queries  problems so far 0
+seed 7000  6 random other chargers  3 queries  problems so far 0
+seed 7000  capacity=20              3 queries  problems so far 0
+seed 7001  charge_time=2.5          3 queries  problems so far 0
+seed 7001  charge_time=20           3 queries  problems so far 0
+seed 7001  6 random other chargers  3 queries  problems so far 0
+seed 7001  capacity=20              3 queries  problems so far 0
+seed 7002  charge_time=2.5          3 queries  problems so far 0
+seed 7002  charge_time=20           3 queries  problems so far 0
+seed 7002  6 random other chargers  3 queries  problems so far 0
+seed 7002  capacity=20              3 queries  problems so far 0
+seed 7003  charge_time=2.5          3 queries  problems so far 0
+seed 7003  charge_time=20           3 queries  problems so far 0
+seed 7003  6 random other chargers  3 queries  problems so far 0
+seed 7003  capacity=20              3 queries  problems so far 0
+seed 7004  charge_time=2.5          3 queries  problems so far 0
+seed 7004  charge_time=20           3 queries  problems so far 0
+seed 7004  6 random other chargers  3 queries  problems so far 0
+seed 7004  capacity=20              3 queries  problems so far 0
+seed 7005  charge_time=2.5          3 queries  problems so far 0
+seed 7005  charge_time=20           3 queries  problems so far 0
+seed 7005  6 random other chargers  3 queries  problems so far 0
+seed 7005  capacity=20              3 queries  problems so far 0
+seed 7006  charge_time=2.5          3 queries  problems so far 0
+seed 7006  charge_time=20           3 queries  problems so far 0
+seed 7006  6 random other chargers  3 queries  problems so far 0
+seed 7006  capacity=20              3 queries  problems so far 0
+seed 7007  charge_time=2.5          3 queries  problems so far 0
+seed 7007  charge_time=20           3 queries  problems so far 0
+seed 7007  6 random other chargers  3 queries  problems so far 0
+seed 7007  capacity=20              3 queries  problems so far 0
+seed 7008  charge_time=2.5          3 queries  problems so far 0
+seed 7008  charge_time=20           3 queries  problems so far 0
+seed 7008  6 random other chargers  3 queries  problems so far 0
+seed 7008  capacity=20              3 queries  problems so far 0
+seed 7009  charge_time=2.5          3 queries  problems so far 0
+seed 7009  charge_time=20           3 queries  problems so far 0
+seed 7009  6 random other chargers  3 queries  problems so far 0
+seed 7009  capacity=20              3 queries  problems so far 0
+seed 7010  charge_time=2.5          3 queries  problems so far 0
+seed 7010  charge_time=20           3 queries  problems so far 0
+seed 7010  6 random other chargers  3 queries  problems so far 0
+seed 7010  capacity=20              3 queries  problems so far 0
+seed 7011  charge_time=2.5          3 queries  problems so far 0
+seed 7011  charge_time=20           3 queries  problems so far 0
+seed 7011  6 random other chargers  3 queries  problems so far 0
+seed 7011  capacity=20              3 queries  problems so far 0
+
+SUMMARY: 144 queries, 144 legal and optimal, 2880 heuristic states checked, max 105 calls (budget 1200), worst 0.01s, problems 0

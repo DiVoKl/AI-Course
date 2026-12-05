@@ -4,8 +4,8 @@ Allowed to use campus/grader directly: it is a test, not the solution.
   python check_oracle.py
 """
 import json, os, sys, time
-import campus, grader
-from my_oracle import oracle
+import stage1.teachers_stage1.campus as campus, stage1.teachers_stage1.grader as grader
+from stage1.our_stage1.my_oracle import oracle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 

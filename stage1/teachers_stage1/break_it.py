@@ -11,7 +11,7 @@ The optimal cost on these random campuses comes from YOUR oracle (see oracle_tem
 Prints the first failing campus (seed + parameters) so the owner can reproduce it with grader.py.
 """
 import argparse, itertools, json, random
-import grader, campus
+import stage1.teachers_stage1.grader as grader, stage1.teachers_stage1.campus as campus
 
 def main():
     ap = argparse.ArgumentParser()
