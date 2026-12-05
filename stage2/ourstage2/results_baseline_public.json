@@ -1,0 +1,33 @@
+team file proto_b.py, robots drive with team09.py
+PROTO it=47516 greedy=72695 search=72641
+PROTO it=50062 greedy=72695 search=72641
+PROTO it=47827 greedy=72695 search=72641
+
+=== public day 1, dynamic
+   cost 14036.45   late orders 12  missed 0   stranded robots 0   charger queues 376 s
+   schedule() 24.0 s | router: 167265373 requests, 167262975 cache hits, 2364 solver runs, 357 'no route', 0 ERRORS | what-if simulations 20
+   replan(): 9 calls, max 3.80 s
+   3 runs: mean 14036, min 14036, max 14036, stdev 0
+   baseline cost 13200.15 -> yours is 6% HIGHER
+PROTO it=54378 greedy=79763 search=79763
+PROTO it=55895 greedy=79763 search=79763
+PROTO it=55349 greedy=79763 search=79763
+
+=== public day 2, dynamic
+   cost 13708.0    late orders 7   missed 0   stranded robots 0   charger queues 176 s
+   schedule() 24.0 s | router: 186050501 requests, 186047777 cache hits, 2688 solver runs, 420 'no route', 0 ERRORS | what-if simulations 22
+   replan(): 10 calls, max 3.80 s
+   3 runs: mean 13144, min 11991, max 13734, stdev 999
+   baseline cost 33247.0 -> yours is 60% lower
+PROTO it=56114 greedy=94056 search=94051
+PROTO it=55703 greedy=94056 search=94051
+PROTO it=55166 greedy=94056 search=94051
+
+=== public day 3, dynamic
+   cost 28457.65   late orders 9   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 24.0 s | router: 183956479 requests, 183954118 cache hits, 2285 solver runs, 372 'no route', 0 ERRORS | what-if simulations 22
+   replan(): 10 calls, max 3.80 s
+   3 runs: mean 28458, min 28458, max 28458, stdev 0
+   baseline cost 55307.5 -> yours is 48% lower
+
+results written to results_proto_b.json

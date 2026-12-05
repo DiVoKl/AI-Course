@@ -1,0 +1,33 @@
+team file proto_b.py, robots drive with team09.py
+PROTO it=23808 greedy=4687 search=2432
+PROTO it=24301 greedy=4687 search=2039
+PROTO it=24645 greedy=4687 search=2039
+
+=== public day 1, static
+   cost 2432.15    late orders 3   missed 0   stranded robots 0   charger queues 536 s
+   schedule() 24.0 s | router: 60366118 requests, 60363283 cache hits, 2814 solver runs, 397 'no route', 0 ERRORS | what-if simulations 2
+   3 runs: mean 2170, min 2039, max 2432, stdev 227
+   baseline cost 4686.65 -> yours is 54% lower | best known 2070.4 | you got 96% of the way from the baseline to the best known
+PROTO it=22911 greedy=8558 search=2495
+PROTO it=24043 greedy=8558 search=3370
+PROTO it=22448 greedy=8558 search=3319
+
+=== public day 2, static
+   cost 2495.3     late orders 4   missed 0   stranded robots 0   charger queues 233 s
+   schedule() 24.0 s | router: 57931808 requests, 57928139 cache hits, 3635 solver runs, 584 'no route', 0 ERRORS | what-if simulations 2
+   3 runs: mean 3061, min 2495, max 3370, stdev 491
+   baseline cost 8557.95 -> yours is 64% lower | best known 2495.3 | you got 91% of the way from the baseline to the best known
+PROTO it=24967 greedy=2645 search=962
+PROTO it=23755 greedy=2645 search=2302
+PROTO it=24299 greedy=2645 search=1026
+
+=== public day 3, static
+   cost 962.45     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 24.0 s | router: 63304162 requests, 63301057 cache hits, 3018 solver runs, 491 'no route', 0 ERRORS | what-if simulations 2
+   3 runs: mean 1430, min 962, max 2302, stdev 755
+   baseline cost 2644.65 -> yours is 46% lower | best known 976.4 | you got 73% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 25% of the way from the baseline to the best known (static days)
+    on these 3 days together you got 89%  ->  MET
+
+results written to results_proto_b.json
