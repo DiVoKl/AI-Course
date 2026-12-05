@@ -1,0 +1,28 @@
+testing team09.py (mode: relaxed)
+test_U01_start_is_goal (__main__.Tests.test_U01_start_is_goal) ... ok
+test_U02_one_road (__main__.Tests.test_U02_one_road) ... ok
+test_U03_battery_exactly_energy (__main__.Tests.test_U03_battery_exactly_energy) ... ok
+test_U04_exact_charging (__main__.Tests.test_U04_exact_charging) ... ok
+test_U05_empty_battery_at_charger (__main__.Tests.test_U05_empty_battery_at_charger) ... ok
+test_U06_no_charger_on_the_way (__main__.Tests.test_U06_no_charger_on_the_way) ... ok
+test_U07_one_way_road (__main__.Tests.test_U07_one_way_road) ... ok
+test_U08_time_vs_energy (__main__.Tests.test_U08_time_vs_energy) ... ok
+test_U09_charge_time_read_from_world (__main__.Tests.test_U09_charge_time_read_from_world) ... ok
+test_U10_capacity_forces_midway_charge (__main__.Tests.test_U10_capacity_forces_midway_charge) ... ok
+test_U11_simulator_rejects_bad_charging (__main__.Tests.test_U11_simulator_rejects_bad_charging) ... ok
+test_U12_plan_format (__main__.Tests.test_U12_plan_format) ... ok
+test_U13_deterministic (__main__.Tests.test_U13_deterministic) ... ok
+test_U14_h_zero_at_goal (__main__.Tests.test_U14_h_zero_at_goal) ... ok
+test_U15_h_not_increasing_in_battery (__main__.Tests.test_U15_h_not_increasing_in_battery) ... ok
+test_U16_admissible_and_consistent (__main__.Tests.test_U16_admissible_and_consistent) ... ok
+test_U17_at_most_one_call_per_building (__main__.Tests.test_U17_at_most_one_call_per_building) ... ok
+test_U18_budget_equal_to_n (__main__.Tests.test_U18_budget_equal_to_n) ... ok
+test_U19_two_worlds_in_one_process (__main__.Tests.test_U19_two_worlds_in_one_process) ... ok
+test_U20_small_real_campus_vs_oracle (__main__.Tests.test_U20_small_real_campus_vs_oracle) ... ok
+test_U21_parallel_roads_time (__main__.Tests.test_U21_parallel_roads_time) ... ok
+test_U22_parallel_roads_battery (__main__.Tests.test_U22_parallel_roads_battery) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.022s
+
+OK

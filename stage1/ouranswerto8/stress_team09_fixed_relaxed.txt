@@ -1,20 +1,32 @@
+campus   0 seed 41000 {'n': 80, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
+campus   1 seed 41001 {'n': 140, 'cap': 60, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
+campus   2 seed 41002 {'n': 80, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
+campus   3 seed 41003 {'n': 140, 'cap': 80, 'charger_frac': 0.05, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
+campus   4 seed 41004 {'n': 140, 'cap': 30, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
+campus   5 seed 41005 {'n': 40, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
+campus   6 seed 41006 {'n': 40, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
+campus   7 seed 41007 {'n': 60, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
+campus   8 seed 41008 {'n': 40, 'cap': 30, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> problems so far: 0
+campus   9 seed 41009 {'n': 80, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  10 seed 41010 {'n': 140, 'cap': 60, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
+campus  11 seed 41011 {'n': 110, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> problems so far: 0
+campus  12 seed 41012 {'n': 80, 'cap': 80, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  13 seed 41013 {'n': 40, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
+campus  14 seed 41014 {'n': 40, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
+campus  15 seed 41015 {'n': 60, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  16 seed 41016 {'n': 40, 'cap': 80, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
+campus  17 seed 41017 {'n': 110, 'cap': 80, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
+campus  18 seed 41018 {'n': 40, 'cap': 80, 'charger_frac': 0.05, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
+campus  19 seed 41019 {'n': 40, 'cap': 30, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
+campus  20 seed 41020 {'n': 80, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
+campus  21 seed 41021 {'n': 40, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> problems so far: 0
+campus  22 seed 41022 {'n': 80, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  23 seed 41023 {'n': 140, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  24 seed 41024 {'n': 40, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
+campus  25 seed 41025 {'n': 40, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
+campus  26 seed 41026 {'n': 110, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
+campus  27 seed 41027 {'n': 80, 'cap': 40, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
+campus  28 seed 41028 {'n': 40, 'cap': 60, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
+campus  29 seed 41029 {'n': 80, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
 
-=== campus seed 77   (call budget per query: 1200)
-  query 0: returned    calls=84     time= 0.02s  cost 1208 vs optimal 1208 (x1.000) OK
-  query 1: returned    calls=51     time= 0.02s  cost 893 vs optimal 893 (x1.000) OK
-  query 2: returned    calls=44     time= 0.02s  cost 881 vs optimal 881 (x1.000) OK
-  query 3: returned    calls=46     time= 0.03s  cost 890 vs optimal 890 (x1.000) OK
-  query 4: returned    calls=58     time= 0.02s  cost 1036 vs optimal 1036 (x1.000) OK
-  passed 5/5, mean calls 57
-  heuristic check: no overestimates in 150 sampled states
-
-=== campus seed 78   (call budget per query: 1200)
-  query 0: returned    calls=53     time= 0.02s  cost 1079 vs optimal 1079 (x1.000) OK
-  query 1: returned    calls=41     time= 0.01s  cost 910 vs optimal 910 (x1.000) OK
-  query 2: returned    calls=78     time= 0.02s  cost 1232 vs optimal 1232 (x1.000) OK
-  query 3: returned    calls=47     time= 0.01s  cost 723 vs optimal 723 (x1.000) OK
-  query 4: returned    calls=39     time= 0.01s  cost 766 vs optimal 766 (x1.000) OK
-  passed 5/5, mean calls 52
-  heuristic check: no overestimates in 150 sampled states
-
-results written to out/grader_hidden_team09_orig.json
+SUMMARY: 30 campuses, 122070 heuristic states checked, 450 solve queries, worst solve time 0.01s, max calls/budget 0.092, problems 0

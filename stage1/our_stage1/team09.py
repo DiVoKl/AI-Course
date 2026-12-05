@@ -7,6 +7,8 @@ A* over states (building, battery). Cost = total time (driving + charging).
   - HEURISTIC_MODE = "relaxed" (design B): three reverse Dijkstras on the real graph built from
     edges_to only (exactly one call per building that can reach the goal), forward graph rebuilt from them.
 Both heuristics are admissible and consistent (proofs in the design document).
+Parallel roads (two roads u -> v): a plan says only ("move", v) and the grader (campus.validate_plan) drives the
+FIRST road u -> v, so the search uses only that road (fix after the mutual break by team 08).
 """
 import heapq
 import math
@@ -32,7 +34,10 @@ def _edges_from(world, u):
     _ensure_world(world)
     out = _MEMO["out"]
     if u not in out:
-        out[u] = world.edges_from(u)              # 1 call, never repeated for u
+        first = {}
+        for e in world.edges_from(u):             # 1 call, never repeated for u
+            first.setdefault(e.to, e)             # parallel roads u -> v: ("move", v) drives the FIRST one only
+        out[u] = tuple(first.values())
     return out[u]
 
 
@@ -88,7 +93,12 @@ def _prepare(world, goal):
     out = {}
     for v, edges in _MEMO["inn"].items():         # rebuild the forward graph, zero extra calls
         for e in edges:
-            out.setdefault(e.to, []).append(type(e)(v, e.length, e.time, e.energy))
+            lst = out.setdefault(e.to, [])
+            # parallel roads u -> v: keep only the first one, as in _edges_from. edges_to lists the roads
+            # u -> v in the same order as edges_from(u). The three Dijkstras above may use any of them:
+            # the cheapest road is still a lower bound, so the heuristic stays admissible and consistent.
+            if all(f.to != v for f in lst):
+                lst.append(type(e)(v, e.length, e.time, e.energy))
     _MEMO["OUT"] = out
     _MEMO["goal"] = goal
 

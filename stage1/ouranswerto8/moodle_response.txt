@@ -1,28 +1,9 @@
-testing team09.py (mode: geometric)
-test_U01_start_is_goal (__main__.Tests.test_U01_start_is_goal) ... ok
-test_U02_one_road (__main__.Tests.test_U02_one_road) ... ok
-test_U03_battery_exactly_energy (__main__.Tests.test_U03_battery_exactly_energy) ... ok
-test_U04_exact_charging (__main__.Tests.test_U04_exact_charging) ... ok
-test_U05_empty_battery_at_charger (__main__.Tests.test_U05_empty_battery_at_charger) ... ok
-test_U06_no_charger_on_the_way (__main__.Tests.test_U06_no_charger_on_the_way) ... ok
-test_U07_one_way_road (__main__.Tests.test_U07_one_way_road) ... ok
-test_U08_time_vs_energy (__main__.Tests.test_U08_time_vs_energy) ... ok
-test_U09_charge_time_read_from_world (__main__.Tests.test_U09_charge_time_read_from_world) ... ok
-test_U10_capacity_forces_midway_charge (__main__.Tests.test_U10_capacity_forces_midway_charge) ... ok
-test_U11_simulator_rejects_bad_charging (__main__.Tests.test_U11_simulator_rejects_bad_charging) ... ok
-test_U12_plan_format (__main__.Tests.test_U12_plan_format) ... ok
-test_U13_deterministic (__main__.Tests.test_U13_deterministic) ... ok
-test_U14_h_zero_at_goal (__main__.Tests.test_U14_h_zero_at_goal) ... ok
-test_U15_h_not_increasing_in_battery (__main__.Tests.test_U15_h_not_increasing_in_battery) ... ok
-test_U16_admissible_and_consistent (__main__.Tests.test_U16_admissible_and_consistent) ... ok
-test_U17_at_most_one_call_per_building (__main__.Tests.test_U17_at_most_one_call_per_building) ... ok
-test_U18_budget_equal_to_n (__main__.Tests.test_U18_budget_equal_to_n) ... ok
-test_U19_two_worlds_in_one_process (__main__.Tests.test_U19_two_worlds_in_one_process) ... ok
-test_U20_small_real_campus_vs_oracle (__main__.Tests.test_U20_small_real_campus_vs_oracle) ... ok
-test_U21_parallel_roads_time (__main__.Tests.test_U21_parallel_roads_time) ... ok
-test_U22_parallel_roads_battery (__main__.Tests.test_U22_parallel_roads_battery) ... ok
+תגובה לדוח השבירה של צוות 08 על team09.py
 
-----------------------------------------------------------------------
-Ran 22 tests in 0.022s
+האם זה באג אמיתי? כן. שחזרנו את שני הכשלים עם הסקריפט שלהם, בלי שינוי: בעולם A התכנית שלנו עלתה 350 במקום 150, ובעולם B היא לא הייתה חוקית. הכשל מופיע בשני מצבי ההיוריסטיקה שלנו, וגם בעולמות שבנינו בעצמנו. המחולל של המרצה לא יוצר כבישים מקבילים, ולכן בקמפוסים של הבדיקה שום תוצאה לא השתנתה. אבל ה-API לא מבטיח שאין כבישים כאלה, וכביש כזה יכול להופיע בשינוי חי.
 
-OK
+למה הוא קרה? הנחנו בלי לשים לב שבין שני מבנים יש לכל היותר כביש אחד בכל כיוון. כל כביש מ-edges_from(u) הפך לצעד נפרד בחיפוש, והחיפוש בחר בזול שבהם. אבל בתכנית נרשם רק ("move", v), ו-campus.validate_plan תמיד נוסע בכביש הראשון. הבדיקות שלנו לא תפסו את זה, כי לא היו בהן כבישים מקבילים, וגם ה-oracle שלנו הניח בדיוק את אותו דבר (בעולם A הוא החזיר 100). oracle שטועה יחד עם הפתרון לא יכול למצוא את הטעות.
+
+האם תיקנו? כן. ב-team09.py, בפונקציה _edges_from (שורות 33-41), שומרים רק את הכביש הראשון לכל יעד, כמו validate_plan. עשינו את אותו תיקון ב-_prepare (שורות 93-101) עבור מצב relaxed. התיקון לא מוסיף קריאות, וההיוריסטיקה נשארת אדמיסיבילית ועקבית. תיקנו גם את my_oracle.py, והוספנו ל-test_team.py שתי בדיקות רגרסיה (U21, U22).
+
+אימות: הסקריפט של צוות 08 עובר בשני העולמות ובשני המצבים, ו-test_team.py עובר 22 מתוך 22. ב-grader על קמפוסים 1-5, 1009 ו-hidden 77-78 עברנו 40 מתוך 40, עם עלות ומספר קריאות זהים בדיוק לגרסה הקודמת. break_it.py ובדיקת לחץ לא מצאו כשל, ו-check_oracle.py עם ה-oracle המתוקן נותן 0 אי-התאמות.

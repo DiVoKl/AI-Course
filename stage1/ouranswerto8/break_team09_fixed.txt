@@ -1,62 +1,42 @@
-campus   0 seed 40000 {'n': 110, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
-campus   1 seed 40001 {'n': 110, 'cap': 30, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus   2 seed 40002 {'n': 110, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus   3 seed 40003 {'n': 60, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus   4 seed 40004 {'n': 60, 'cap': 60, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus   5 seed 40005 {'n': 110, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus   6 seed 40006 {'n': 110, 'cap': 80, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus   7 seed 40007 {'n': 80, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus   8 seed 40008 {'n': 110, 'cap': 60, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus   9 seed 40009 {'n': 80, 'cap': 60, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  10 seed 40010 {'n': 110, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> problems so far: 0
-campus  11 seed 40011 {'n': 140, 'cap': 50, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus  12 seed 40012 {'n': 60, 'cap': 40, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> problems so far: 0
-campus  13 seed 40013 {'n': 60, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
-campus  14 seed 40014 {'n': 80, 'cap': 30, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
-campus  15 seed 40015 {'n': 80, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  16 seed 40016 {'n': 140, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  17 seed 40017 {'n': 40, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  18 seed 40018 {'n': 40, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  19 seed 40019 {'n': 60, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  20 seed 40020 {'n': 140, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus  21 seed 40021 {'n': 40, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  22 seed 40022 {'n': 80, 'cap': 50, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus  23 seed 40023 {'n': 40, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  24 seed 40024 {'n': 80, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  25 seed 40025 {'n': 60, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus  26 seed 40026 {'n': 60, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  27 seed 40027 {'n': 140, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus  28 seed 40028 {'n': 40, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  29 seed 40029 {'n': 140, 'cap': 40, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  30 seed 40030 {'n': 80, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  31 seed 40031 {'n': 80, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
-campus  32 seed 40032 {'n': 40, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  33 seed 40033 {'n': 80, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  34 seed 40034 {'n': 140, 'cap': 60, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus  35 seed 40035 {'n': 80, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  36 seed 40036 {'n': 60, 'cap': 30, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  37 seed 40037 {'n': 40, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> problems so far: 0
-campus  38 seed 40038 {'n': 140, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  39 seed 40039 {'n': 80, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  40 seed 40040 {'n': 60, 'cap': 40, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> problems so far: 0
-campus  41 seed 40041 {'n': 110, 'cap': 40, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  42 seed 40042 {'n': 60, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  43 seed 40043 {'n': 60, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  44 seed 40044 {'n': 110, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  45 seed 40045 {'n': 60, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  46 seed 40046 {'n': 40, 'cap': 40, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  47 seed 40047 {'n': 60, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  48 seed 40048 {'n': 140, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  49 seed 40049 {'n': 60, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> problems so far: 0
-campus  50 seed 40050 {'n': 80, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> problems so far: 0
-campus  51 seed 40051 {'n': 40, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  52 seed 40052 {'n': 110, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  53 seed 40053 {'n': 140, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus  54 seed 40054 {'n': 110, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  55 seed 40055 {'n': 60, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> problems so far: 0
-campus  56 seed 40056 {'n': 80, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> problems so far: 0
-campus  57 seed 40057 {'n': 40, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
-campus  58 seed 40058 {'n': 60, 'cap': 80, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> problems so far: 0
-campus  59 seed 40059 {'n': 140, 'cap': 80, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> problems so far: 0
+try  0 seed 5000 params {'n': 60, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try  1 seed 5001 params {'n': 140, 'cap': 60, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> ok
+try  2 seed 5002 params {'n': 110, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try  3 seed 5003 params {'n': 40, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try  4 seed 5004 params {'n': 140, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> ok
+try  5 seed 5005 params {'n': 60, 'cap': 80, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> ok
+try  6 seed 5006 params {'n': 40, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> ok
+try  7 seed 5007 params {'n': 60, 'cap': 40, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> ok
+try  8 seed 5008 params {'n': 110, 'cap': 30, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> ok
+try  9 seed 5009 params {'n': 60, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> ok
+try 10 seed 5010 params {'n': 40, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 11 seed 5011 params {'n': 110, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.4} -> ok
+try 12 seed 5012 params {'n': 80, 'cap': 50, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> ok
+try 13 seed 5013 params {'n': 110, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> ok
+try 14 seed 5014 params {'n': 60, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try 15 seed 5015 params {'n': 110, 'cap': 60, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 16 seed 5016 params {'n': 80, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
+try 17 seed 5017 params {'n': 110, 'cap': 30, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try 18 seed 5018 params {'n': 40, 'cap': 50, 'charger_frac': 0.05, 'one_way_frac': 0.0, 'wait_frac': 0.0} -> ok
+try 19 seed 5019 params {'n': 140, 'cap': 40, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 20 seed 5020 params {'n': 80, 'cap': 40, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try 21 seed 5021 params {'n': 110, 'cap': 40, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.4} -> ok
+try 22 seed 5022 params {'n': 80, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try 23 seed 5023 params {'n': 80, 'cap': 80, 'charger_frac': 0.12, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 24 seed 5024 params {'n': 60, 'cap': 30, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 25 seed 5025 params {'n': 110, 'cap': 60, 'charger_frac': 0.05, 'one_way_frac': 0.15, 'wait_frac': 0.15} -> ok
+try 26 seed 5026 params {'n': 140, 'cap': 50, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
+try 27 seed 5027 params {'n': 140, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> ok
+try 28 seed 5028 params {'n': 80, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> ok
+try 29 seed 5029 params {'n': 110, 'cap': 50, 'charger_frac': 0.08, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
+try 30 seed 5030 params {'n': 60, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> ok
+try 31 seed 5031 params {'n': 80, 'cap': 30, 'charger_frac': 0.05, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> ok
+try 32 seed 5032 params {'n': 60, 'cap': 60, 'charger_frac': 0.12, 'one_way_frac': 0.3, 'wait_frac': 0.0} -> ok
+try 33 seed 5033 params {'n': 60, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
+try 34 seed 5034 params {'n': 80, 'cap': 40, 'charger_frac': 0.08, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 35 seed 5035 params {'n': 110, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.3, 'wait_frac': 0.4} -> ok
+try 36 seed 5036 params {'n': 80, 'cap': 80, 'charger_frac': 0.08, 'one_way_frac': 0.3, 'wait_frac': 0.15} -> ok
+try 37 seed 5037 params {'n': 140, 'cap': 60, 'charger_frac': 0.2, 'one_way_frac': 0.15, 'wait_frac': 0.0} -> ok
+try 38 seed 5038 params {'n': 140, 'cap': 40, 'charger_frac': 0.12, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
+try 39 seed 5039 params {'n': 110, 'cap': 50, 'charger_frac': 0.2, 'one_way_frac': 0.0, 'wait_frac': 0.15} -> ok
 
-SUMMARY: 60 campuses, 265910 heuristic states checked, 900 solve queries, worst solve time 0.03s, max calls/budget 0.090, problems 0
+No failure found in 40 tries. Increase --tries or think about which campus property your opponent's design ignores.

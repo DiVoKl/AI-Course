@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""test_team.py - unit tests (U1-U20) on tiny hand-computed worlds, standard library only.
+"""test_team.py - unit tests (U1-U22) on tiny hand-computed worlds, standard library only.
 
   python test_team.py team_solution.py                    # default heuristic mode of the file
   python test_team.py team_solution.py --mode relaxed     # force HEURISTIC_MODE (design B)
   python test_team.py faulty_solver.py                    # the same tests are used for peer breaking
 """
-import importlib.util, math, random, sys, unittest
-import stage1.teachers_stage1.campus as campus
-from stage1.teachers_stage1.campus import Edge
-from stage1.our_stage1.my_oracle import oracle
+import importlib.util, math, os, random, sys, unittest
+
+# campus.py lives in ../teachers_stage1 (lecturer's folder). Appended, so a local copy still wins.
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "teachers_stage1"))
+
+import campus
+from campus import Edge
+from my_oracle import oracle
 
 SOL = None          # the module under test, loaded in main()
 INF = float("inf")
@@ -231,6 +235,29 @@ class Tests(unittest.TestCase):
                     self.assertFalse(ok)
                 else:
                     self.assertTrue(ok, (seed, s, g, b)); self.assertEqual(cost, opt, (seed, s, g, b))
+
+    # ------------------------------------------------ parallel roads (found by team 08 in the mutual break)
+    # A plan says only ("move", v); campus.validate_plan (and simulate above) drive the FIRST road u -> v.
+    def test_U21_parallel_roads_time(self):
+        # two roads 0 -> 1: the FIRST is slow (300 s), the second fast (50 s). Optimum: the direct road, 150 s.
+        pos = {0: (0, 0), 1: (100, 0), 2: (200, 0)}
+        roads = [(0, 1, 100, 300, 4), (0, 1, 100, 50, 4), (1, 2, 100, 50, 4), (2, 1, 100, 50, 4),
+                 (0, 2, 200, 150, 8), (2, 0, 200, 150, 8)]
+        mk = lambda **kw: FakeWorld(pos, roads, set(), capacity=20, **kw)
+        _, ok, cost, _ = run(mk, 0, 2, 20)
+        self.assertTrue(ok); self.assertEqual(cost, 150)            # via the first road 0 -> 1 it costs 350
+        self.assertEqual(oracle(mk(), 0, 2, 20), 150)
+
+    def test_U22_parallel_roads_battery(self):
+        # two roads 0 -> 1: the FIRST needs 9 units, the second only 4. Start with battery 4.
+        pos = {0: (0, 0), 1: (100, 0)}
+        roads = [(0, 1, 100, 50, 9), (0, 1, 100, 50, 4)]
+        with_charger = lambda **kw: FakeWorld(pos, roads, {0}, capacity=20, **kw)
+        _, ok, cost, _ = run(with_charger, 0, 1, 4)
+        self.assertTrue(ok); self.assertEqual(cost, 80)             # charge 5 units (30 s), then drive (50 s)
+        no_charger = lambda **kw: FakeWorld(pos, roads, set(), capacity=20, **kw)
+        self.assertIsNone(oracle(no_charger(), 0, 1, 4))
+        self.assertEqual(list(SOL.solve(no_charger(), 0, 1, 4)), [])  # unreachable: [] and not an illegal plan
 
 
 def main():

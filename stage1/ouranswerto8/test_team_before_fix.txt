@@ -1,56 +1,46 @@
+testing team09_orig.py (mode: geometric)
+test_U01_start_is_goal (__main__.Tests.test_U01_start_is_goal) ... ok
+test_U02_one_road (__main__.Tests.test_U02_one_road) ... ok
+test_U03_battery_exactly_energy (__main__.Tests.test_U03_battery_exactly_energy) ... ok
+test_U04_exact_charging (__main__.Tests.test_U04_exact_charging) ... ok
+test_U05_empty_battery_at_charger (__main__.Tests.test_U05_empty_battery_at_charger) ... ok
+test_U06_no_charger_on_the_way (__main__.Tests.test_U06_no_charger_on_the_way) ... ok
+test_U07_one_way_road (__main__.Tests.test_U07_one_way_road) ... ok
+test_U08_time_vs_energy (__main__.Tests.test_U08_time_vs_energy) ... ok
+test_U09_charge_time_read_from_world (__main__.Tests.test_U09_charge_time_read_from_world) ... ok
+test_U10_capacity_forces_midway_charge (__main__.Tests.test_U10_capacity_forces_midway_charge) ... ok
+test_U11_simulator_rejects_bad_charging (__main__.Tests.test_U11_simulator_rejects_bad_charging) ... ok
+test_U12_plan_format (__main__.Tests.test_U12_plan_format) ... ok
+test_U13_deterministic (__main__.Tests.test_U13_deterministic) ... ok
+test_U14_h_zero_at_goal (__main__.Tests.test_U14_h_zero_at_goal) ... ok
+test_U15_h_not_increasing_in_battery (__main__.Tests.test_U15_h_not_increasing_in_battery) ... ok
+test_U16_admissible_and_consistent (__main__.Tests.test_U16_admissible_and_consistent) ... ok
+test_U17_at_most_one_call_per_building (__main__.Tests.test_U17_at_most_one_call_per_building) ... ok
+test_U18_budget_equal_to_n (__main__.Tests.test_U18_budget_equal_to_n) ... ok
+test_U19_two_worlds_in_one_process (__main__.Tests.test_U19_two_worlds_in_one_process) ... ok
+test_U20_small_real_campus_vs_oracle (__main__.Tests.test_U20_small_real_campus_vs_oracle) ... ok
+test_U21_parallel_roads_time (__main__.Tests.test_U21_parallel_roads_time) ... FAIL
+test_U22_parallel_roads_battery (__main__.Tests.test_U22_parallel_roads_battery) ... FAIL
 
-=== campus seed 1   (call budget per query: 1500)
-  query 0: returned    calls=19     time= 0.01s  cost 572 vs optimal 572 (x1.000) OK
-  query 1: returned    calls=18     time= 0.01s  cost 740 vs optimal 740 (x1.000) OK
-  query 2: returned    calls=21     time= 0.01s  cost 865 vs optimal 865 (x1.000) OK
-  query 3: returned    calls=28     time= 0.01s  cost 609 vs optimal 609 (x1.000) OK
-  query 4: returned    calls=19     time= 0.01s  cost 800 vs optimal 800 (x1.000) OK
-  passed 5/5, mean calls 21
-  heuristic check: no overestimates in 150 sampled states
+======================================================================
+FAIL: test_U21_parallel_roads_time (__main__.Tests.test_U21_parallel_roads_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/986144078626/scratchpad/stage2/test_team.py", line 244, in test_U21_parallel_roads_time
+    self.assertTrue(ok); self.assertEqual(cost, 150)            # via the first road 0 -> 1 it costs 350
+                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 350 != 150
 
-=== campus seed 2   (call budget per query: 1500)
-  query 0: returned    calls=26     time= 0.01s  cost 889 vs optimal 889 (x1.000) OK
-  query 1: returned    calls=35     time= 0.01s  cost 895 vs optimal 895 (x1.000) OK
-  query 2: returned    calls=38     time= 0.01s  cost 1147 vs optimal 1147 (x1.000) OK
-  query 3: returned    calls=23     time= 0.01s  cost 889 vs optimal 889 (x1.000) OK
-  query 4: returned    calls=54     time= 0.01s  cost 1714 vs optimal 1714 (x1.000) OK
-  passed 5/5, mean calls 35
-  heuristic check: no overestimates in 150 sampled states
+======================================================================
+FAIL: test_U22_parallel_roads_battery (__main__.Tests.test_U22_parallel_roads_battery)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/986144078626/scratchpad/stage2/test_team.py", line 253, in test_U22_parallel_roads_battery
+    self.assertTrue(ok); self.assertEqual(cost, 80)             # charge 5 units (30 s), then drive (50 s)
+    ~~~~~~~~~~~~~~~^^^^
+AssertionError: False is not true
 
-=== campus seed 3   (call budget per query: 1500)
-  query 0: returned    calls=42     time= 0.01s  cost 1267 vs optimal 1267 (x1.000) OK
-  query 1: returned    calls=13     time= 0.00s  cost 364 vs optimal 364 (x1.000) OK
-  query 2: returned    calls=40     time= 0.01s  cost 1138 vs optimal 1138 (x1.000) OK
-  query 3: returned    calls=28     time= 0.01s  cost 1230 vs optimal 1230 (x1.000) OK
-  query 4: returned    calls=50     time= 0.01s  cost 1114 vs optimal 1114 (x1.000) OK
-  passed 5/5, mean calls 35
-  heuristic check: no overestimates in 150 sampled states
+----------------------------------------------------------------------
+Ran 22 tests in 0.042s
 
-=== campus seed 4   (call budget per query: 1500)
-  query 0: returned    calls=48     time= 0.01s  cost 1479 vs optimal 1479 (x1.000) OK
-  query 1: returned    calls=15     time= 0.00s  cost 591 vs optimal 591 (x1.000) OK
-  query 2: returned    calls=31     time= 0.01s  cost 836 vs optimal 836 (x1.000) OK
-  query 3: returned    calls=24     time= 0.01s  cost 597 vs optimal 597 (x1.000) OK
-  query 4: returned    calls=38     time= 0.01s  cost 1084 vs optimal 1084 (x1.000) OK
-  passed 5/5, mean calls 31
-  heuristic check: no overestimates in 150 sampled states
-
-=== campus seed 5   (call budget per query: 1500)
-  query 0: returned    calls=26     time= 0.01s  cost 1115 vs optimal 1115 (x1.000) OK
-  query 1: returned    calls=21     time= 0.01s  cost 738 vs optimal 738 (x1.000) OK
-  query 2: returned    calls=27     time= 0.01s  cost 959 vs optimal 959 (x1.000) OK
-  query 3: returned    calls=43     time= 0.01s  cost 2134 vs optimal 2134 (x1.000) OK
-  query 4: returned    calls=16     time= 0.00s  cost 579 vs optimal 579 (x1.000) OK
-  passed 5/5, mean calls 27
-  heuristic check: no overestimates in 150 sampled states
-
-=== campus seed 1009   (call budget per query: 1500)
-  query 0: returned    calls=30     time= 0.01s  cost 785 vs optimal 785 (x1.000) OK
-  query 1: returned    calls=12     time= 0.00s  cost 400 vs optimal 400 (x1.000) OK
-  query 2: returned    calls=13     time= 0.00s  cost 509 vs optimal 509 (x1.000) OK
-  query 3: returned    calls=36     time= 0.01s  cost 966 vs optimal 966 (x1.000) OK
-  query 4: returned    calls=15     time= 0.00s  cost 587 vs optimal 587 (x1.000) OK
-  passed 5/5, mean calls 21
-  heuristic check: no overestimates in 150 sampled states
-
-results written to out/grader_public_team09_orig.json
+FAILED (failures=2)

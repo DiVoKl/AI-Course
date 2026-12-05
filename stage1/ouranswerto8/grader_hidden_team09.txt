@@ -1,21 +1,20 @@
-solver: team09_relaxed.py  CONTRACT: {'optimal': True}
 
-== world A  query (start=0, goal=2, battery=20)
-   roads from 0 (in order): [(1, 100, 300, 4), (1, 100, 50, 4), (2, 200, 150, 8)]
-   roads from 1 (in order): [(2, 100, 50, 4)]
-   roads from 2 (in order): [(1, 100, 50, 4), (0, 200, 150, 8)]
-   brute-force optimum (all 1365 plans of length <= 5, judged by campus.validate_plan): 150 [('move', 2)]
-   by hand: [move 2] = 150; [move 1, move 2] = 300 (first road 0->1) + 50 = 350. Optimum 150.
-   team09_relaxed.py plan: [('move', 2)]
-   campus.validate_plan: (True, 150, 'ok')
-   VERDICT: OK (cost 150 = optimum)
+=== campus seed 77   (call budget per query: 1200)
+  query 0: returned    calls=84     time= 0.02s  cost 1208 vs optimal 1208 (x1.000) OK
+  query 1: returned    calls=51     time= 0.02s  cost 893 vs optimal 893 (x1.000) OK
+  query 2: returned    calls=44     time= 0.02s  cost 881 vs optimal 881 (x1.000) OK
+  query 3: returned    calls=46     time= 0.02s  cost 890 vs optimal 890 (x1.000) OK
+  query 4: returned    calls=58     time= 0.02s  cost 1036 vs optimal 1036 (x1.000) OK
+  passed 5/5, mean calls 57
+  heuristic check: no overestimates in 150 sampled states
 
-== world B  query (start=0, goal=1, battery=5)
-   roads from 0 (in order): [(1, 100, 50, 10), (1, 100, 50, 4)]
-   roads from 1 (in order): []
-   brute-force optimum (all 4 plans of length <= 1, judged by campus.validate_plan): none - no legal plan exists 
-   by hand: the only executable road 0->1 is the first one, energy 10 > battery 5, no charger. No legal plan.
-   team09_relaxed.py plan: []
-   VERDICT: OK (solver and brute force agree: unreachable)
+=== campus seed 78   (call budget per query: 1200)
+  query 0: returned    calls=53     time= 0.02s  cost 1079 vs optimal 1079 (x1.000) OK
+  query 1: returned    calls=41     time= 0.01s  cost 910 vs optimal 910 (x1.000) OK
+  query 2: returned    calls=78     time= 0.02s  cost 1232 vs optimal 1232 (x1.000) OK
+  query 3: returned    calls=47     time= 0.01s  cost 723 vs optimal 723 (x1.000) OK
+  query 4: returned    calls=39     time= 0.01s  cost 766 vs optimal 766 (x1.000) OK
+  passed 5/5, mean calls 52
+  heuristic check: no overestimates in 150 sampled states
 
-0 of 2 worlds failed.
+results written to out/grader_hidden_team09.json

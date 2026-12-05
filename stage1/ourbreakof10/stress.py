@@ -1,205 +1,145 @@
-"""repro_parallel_team10.py - self-contained reproduction of the parallel-road failure (mutual break, team 09 -> team 10).
+"""Deeper stress test for a team solution (beyond break_it.py).
 
-Usage (from the folder that contains campus.py):
-    py repro_parallel_team10.py team10.py
-
-Imports only the standard library, campus.py and the solver file given on the command line.
-
-What it does, for two tiny hand-made worlds A and B that contain PARALLEL roads (two roads u -> v):
-  1. runs solver.solve(world, start, goal, battery) on a world object with the public World API;
-  2. checks the returned plan with campus.validate_plan (the lecturer's simulator). It executes ("move", v)
-     along the FIRST road u -> v in the road list;
-  3. computes the true optimum by BRUTE FORCE: it tries every action sequence up to a proven maximum length
-     and lets campus.validate_plan judge each one; the optimum is the cheapest legal plan. No other solver is used.
-     A sequence whose prefix is already illegal is skipped: validate_plan rejects it at that same action
-     whatever follows, so skipping it changes nothing;
-  4. control: runs the solver again on the same world WITHOUT the second (parallel) road. There the solver
-     must be right, which shows that the parallel road alone causes the failure.
-
-campus.generate_data never creates parallel roads (it adds one road per direction for each building pair),
-so these worlds are built by hand: random campuses from break_it.py cannot trigger this failure.
-Every road still keeps the campus guarantees: length >= straight line, time >= length / speed_max,
-energy >= length * min_energy_per_meter.
+For each campus:
+  * exact cost-to-goal for EVERY state (building, battery) via a backward Dijkstra
+    over the state graph (independent of the oracle and of the team code);
+  * heuristic check on ALL states (not 60 samples);
+  * solve() on many random queries (any distance, battery 0..cap) compared with my_oracle,
+    with plan validation, call count vs budget, and wall time.
+Usage: python3 stress.py team10.py --campuses 200 --start-seed 20000 [--extreme]
 """
-import importlib.util
-import os
-import sys
-import types
-
-import campus
-
-Edge = campus.Edge
+import argparse, heapq, json, math, random, sys, time
+import campus, grader
+from my_oracle import oracle
 
 
-class HandWorld:
-    """A small world with the same public API as campus.make_world (no call budget in practice)."""
-
-    def __init__(self, positions, capacity, chargers=(), speed_max=2.0, charge_time=6, min_energy_per_meter=1 / 25):
-        self.nodes = tuple(range(len(positions)))
-        self.pos = {i: p for i, p in enumerate(positions)}
-        self.chargers = frozenset(chargers)
-        self.capacity = capacity
-        self.speed_max = speed_max
-        self.charge_time = charge_time
-        self.min_energy_per_meter = min_energy_per_meter
-        self.budget = 10 ** 9
-        self._out = {u: [] for u in self.nodes}
-        self._used = 0
-
-    def road(self, u, v, length, time, energy):
-        """Add ONE directed road u -> v. Order matters: the grader uses the first road u -> v."""
-        self._out[u].append(Edge(v, length, time, energy))
-        return self
-
-    def edges_from(self, u):
-        self._used += 1
-        return tuple(self._out[u])
-
-    def edges_to(self, v):
-        self._used += 1
-        return tuple(Edge(u, e.length, e.time, e.energy) for u in self.nodes for e in self._out[u] if e.to == v)
-
-    def calls_used(self):
-        return self._used
-
-    def simulator_data(self):
-        """The fields campus.validate_plan reads."""
-        return types.SimpleNamespace(out=self._out, chargers=self.chargers, cap=self.capacity, tc=self.charge_time)
+def all_true_costs(d, goal):
+    """Backward Dijkstra from every (goal, b). Returns dict (u, b) -> min remaining time."""
+    INF = float("inf")
+    dist = {}
+    pq = []
+    for b in range(d.cap + 1):
+        dist[(goal, b)] = 0
+        pq.append((0, goal, b))
+    heapq.heapify(pq)
+    while pq:
+        t, v, b2 = heapq.heappop(pq)
+        if t > dist.get((v, b2), INF):
+            continue
+        # predecessors via a move u -> v with energy e: (u, b2 + e)
+        for u, e in d.inn[v]:
+            b1 = b2 + e.energy
+            if b1 <= d.cap:
+                nt = t + e.time
+                if nt < dist.get((u, b1), INF):
+                    dist[(u, b1)] = nt
+                    heapq.heappush(pq, (nt, u, b1))
+        # predecessor via charge at v: (v, b2 - 1)
+        if v in d.chargers and b2 >= 1:
+            nt = t + d.tc
+            if nt < dist.get((v, b2 - 1), INF):
+                dist[(v, b2 - 1)] = nt
+                heapq.heappush(pq, (nt, v, b2 - 1))
+    return dist
 
 
-def world_a(parallel=True):
-    # 0 (0,0) -- 1 (150,0) -- 2 (300,0), plus a direct road 0 -> 2. No chargers.
-    # Two roads 0 -> 1: the FIRST is slow (time 400), the SECOND is fast (time 75).
-    w = HandWorld([(0, 0), (150, 0), (300, 0)], capacity=30)
-    w.road(0, 1, 150, 400, 6)          # first road 0 -> 1 (the one the grader executes)
-    if parallel:
-        w.road(0, 1, 150, 75, 6)       # parallel road 0 -> 1, never used by the grader
-    w.road(1, 2, 150, 75, 6)
-    w.road(0, 2, 300, 200, 12)
-    return w
-
-
-def world_b(parallel=True):
-    # 0 (0,0) -> 1 (100,0). Building 0 HAS a charger. Two roads 0 -> 1:
-    # the FIRST needs 9 energy, the SECOND only 4. Start with battery 4.
-    w = HandWorld([(0, 0), (100, 0)], capacity=20, chargers=[0])
-    w.road(0, 1, 100, 50, 9)           # first road 0 -> 1 (the one the grader executes)
-    if parallel:
-        w.road(0, 1, 100, 50, 4)       # parallel road 0 -> 1, never used by the grader
-    return w
-
-
-# (label, world builder, query, max plan length, why that length is enough, hand calculation)
-CASES = [
-    ("A", world_a, (0, 2, 30), 5,
-     "no charger, so the battery never goes up and every move costs >= 6: at most 30 // 6 = 5 actions",
-     "by hand: [move 2] = 200; [move 1, move 2] = 400 (first road 0->1) + 75 = 475. Optimum 200."),
-    ("B", world_b, (0, 1, 4), 17,
-     "building 1 has no roads out, so a plan has at most 1 move; before it the robot is at 0 and can charge "
-     "at most capacity - battery = 16 times: at most 17 actions",
-     "by hand: the grader drives the first road 0->1 (energy 9), so charge 5 units (5*6 = 30) and drive (50). "
-     "Optimum 80. Driving at once with battery 4 is illegal."),
-]
-
-
-def _end(start, plan):
-    u = start
-    for a in plan:
-        if a[0] == "move":
-            u = a[1]
-    return u
-
-
-def brute_force_optimum(make_world, start, goal, battery, max_len):
-    """Cheapest plan accepted by campus.validate_plan, over ALL action sequences up to max_len."""
-    w = make_world()
-    d = w.simulator_data()
-    actions = [("move", v) for v in w.nodes] + [("charge",)]
-    best, best_plan, judged = None, None, 0
-    stack = [[]]
-    while stack:
-        plan = stack.pop()
-        judged += 1
-        ok, cost, _ = campus.validate_plan(d, start, _end(start, plan), battery, plan)
-        if not ok:
-            continue                       # illegal prefix: every extension fails at the same action
-        if _end(start, plan) == goal and (best is None or cost < best):
-            best, best_plan = cost, list(plan)
-        if len(plan) < max_len:
-            stack.extend(plan + [a] for a in actions)
-    return best, best_plan, judged
-
-
-def load_solver(path):
-    spec = importlib.util.spec_from_file_location("solver_under_test", path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def run_solver(solver, w, q):
-    """(plan, None) or (None, 'ExceptionName: message'). An exception or an empty plan means 'unreachable'."""
-    try:
-        return solver.solve(w, *q), None
-    except Exception as ex:  # noqa - e.g. a NoRouteError of the solver
-        return None, "%s: %s" % (type(ex).__name__, ex)
-
-
-def judge(w, q, plan, err, opt):
-    start, goal, battery = q
-    if not plan:                                       # None or [] or exception: the solver says "unreachable"
-        said = "raised %s" % err if err else "returned %r" % (plan,)
-        if opt is None:
-            return "OK (solver %s; brute force agrees: unreachable)" % said, None
-        return "FAIL - solver %s, but optimum is %s" % (said, opt), None
-    sim = campus.validate_plan(w.simulator_data(), start, goal, battery, [tuple(a) for a in plan])
-    ok, cost, msg = sim
-    if not ok:
-        return "FAIL - ILLEGAL PLAN (%s)" % msg, sim
-    if opt is not None and cost > opt:
-        return "FAIL - CONTRACT MISSED: cost %s vs optimum %s (x%.3f)" % (cost, opt, cost / opt), sim
-    return "OK (cost %s = optimum)" % cost, sim
+def random_params(rng, extreme):
+    p = {"n": rng.choice([40, 60, 80, 110, 140]), "cap": rng.choice([30, 40, 50, 60, 80]),
+         "charger_frac": rng.choice([0.05, 0.08, 0.12, 0.2]), "one_way_frac": rng.choice([0.0, 0.15, 0.3]),
+         "wait_frac": rng.choice([0.0, 0.15, 0.4])}
+    if extreme:
+        p.update({"n": rng.choice([20, 40, 140, 200]),
+                  "cap": rng.choice([6, 8, 12, 20, 150, 300]),
+                  "charger_frac": rng.choice([0.0, 0.03, 0.5, 1.0]),
+                  "one_way_frac": rng.choice([0.0, 0.3, 0.6]),
+                  "wait_frac": rng.choice([0.0, 0.4, 1.0]),
+                  "speed": rng.choice([0.5, 1.0, 2.0, 3.0, 7.5]),
+                  "charge_time": rng.choice([0, 1, 2, 6, 30, 200])})
+    return p
 
 
 def main():
-    if len(sys.argv) != 2:
-        print("usage: py repro_parallel_team10.py <solver.py>")
-        return 2
-    path = os.path.abspath(sys.argv[1])
-    name = os.path.basename(path)
-    solver = load_solver(path)
-    print("solver:", name, " CONTRACT:", getattr(solver, "CONTRACT", None))
-    failures = 0
-    for label, make_world, q, max_len, why, hand in CASES:
-        start, goal, battery = q
-        w = make_world()
-        print("\n== world %s  query (start=%s, goal=%s, battery=%s)  capacity=%s chargers=%s"
-              % (label, start, goal, battery, w.capacity, sorted(w.chargers)))
-        for u in w.nodes:
-            print("   roads from %s (in order): %s" % (u, [tuple(e) for e in w._out[u]]))
-        opt, opt_plan, judged = brute_force_optimum(make_world, start, goal, battery, max_len)
-        print("   brute-force optimum (every plan of length <= %d, %d judged by campus.validate_plan): %s %s"
-              % (max_len, judged, opt if opt is not None else "none - no legal plan exists",
-                 opt_plan if opt is not None else ""))
-        print("   length bound: " + why)
-        print("   " + hand)
-        plan, err = run_solver(solver, w, q)
-        print("   %s plan: %s" % (name, plan if err is None else "exception " + err))
-        verdict, sim = judge(w, q, plan, err, opt)
-        if sim is not None:
-            print("   campus.validate_plan: %r" % (sim,))
-        failures += verdict.startswith("FAIL")
-        print("   VERDICT:", verdict)
-        # control: the same world without the parallel road
-        wc = make_world(parallel=False)
-        copt, _, _ = brute_force_optimum(lambda: make_world(parallel=False), start, goal, battery, max_len)
-        cplan, cerr = run_solver(solver, wc, q)
-        cverdict, _ = judge(wc, q, cplan, cerr, copt)
-        print("   control (same world WITHOUT the parallel road): plan %s -> %s"
-              % (cplan if cerr is None else "exception " + cerr, cverdict))
-    print("\n%d of %d worlds failed." % (failures, len(CASES)))
-    return 1 if failures else 0
+    ap = argparse.ArgumentParser()
+    ap.add_argument("team_file")
+    ap.add_argument("--campuses", type=int, default=100)
+    ap.add_argument("--start-seed", type=int, default=20000)
+    ap.add_argument("--queries", type=int, default=15)
+    ap.add_argument("--extreme", action="store_true")
+    a = ap.parse_args()
+    mod = grader.load_module(a.team_file)
+    rng = random.Random(a.start_seed)
+    problems = []
+    worst_secs = 0.0
+    max_calls_ratio = 0.0
+    n_states = n_queries = 0
+    for k in range(a.campuses):
+        seed = a.start_seed + k
+        params = random_params(rng, a.extreme)
+        try:
+            d, _ = grader.build(seed, "hidden", None, params)
+        except Exception as ex:  # generator may reject odd params
+            print("seed %d params %s: generator error %s" % (seed, params, ex))
+            continue
+        budget = int(grader.SIZES["hidden"]["budget"] * params["n"] / 110)
+        qrng = random.Random(seed * 31 + 7)
+        goal = qrng.randrange(d.n)
+        true = all_true_costs(d, goal)
+        # 1) heuristic on every state
+        hw = campus.make_world(d, 10 ** 9)
+        for u in range(d.n):
+            for b in range(d.cap + 1):
+                tv = true.get((u, b), float("inf"))
+                h = mod.heuristic(hw, u, b, goal)
+                n_states += 1
+                if h > tv + 1e-9:
+                    problems.append({"seed": seed, "params": params, "kind": "heuristic",
+                                     "node": u, "battery": b, "goal": goal, "h": h, "true": tv})
+        # 2) solve on random queries (any distance, battery 0..cap)
+        for _ in range(a.queries):
+            s, g = qrng.sample(range(d.n), 2)
+            b0 = qrng.randint(0, d.cap)
+            ow = campus.make_world(d, 10 ** 9)
+            opt = oracle(ow, s, g, b0)
+            w = campus.make_world(d, budget)
+            t0 = time.process_time()
+            try:
+                plan = mod.solve(w, s, g, b0)
+                status = "returned"
+            except campus.BudgetExceeded:
+                status, plan = "over_budget", None
+            except Exception as ex:  # noqa
+                status, plan = "%s: %s" % (type(ex).__name__, ex), None
+            secs = time.process_time() - t0
+            worst_secs = max(worst_secs, secs)
+            n_queries += 1
+            calls = w.calls_used()
+            max_calls_ratio = max(max_calls_ratio, calls / budget)
+            q = {"seed": seed, "params": params, "query": [s, g, b0], "optimal": opt, "calls": calls,
+                 "budget": budget, "secs": round(secs, 3)}
+            if opt is None:
+                if status == "returned":
+                    problems.append(dict(q, kind="returned plan for unsolvable query", plan_len=len(plan)))
+                continue
+            if status != "returned":
+                problems.append(dict(q, kind=status))
+                continue
+            ok, cost, msg = campus.validate_plan(d, s, g, b0, [tuple(x) for x in plan])
+            if not ok:
+                problems.append(dict(q, kind="invalid plan: " + msg))
+            elif cost > opt + 1e-9:
+                problems.append(dict(q, kind="suboptimal", cost=cost))
+            if secs > 20:
+                problems.append(dict(q, kind="too slow"))
+        print("campus %3d seed %d %s -> %s" % (k, seed, params, "problems so far: %d" % len(problems)))
+        sys.stdout.flush()
+    print("\nSUMMARY: %d campuses, %d heuristic states checked, %d solve queries, "
+          "worst solve time %.2fs, max calls/budget %.3f, problems %d"
+          % (a.campuses, n_states, n_queries, worst_secs, max_calls_ratio, len(problems)))
+    for p in problems[:20]:
+        print("  ", p)
+    json.dump(problems, open("stress_%s_%d%s.json" % (a.team_file.replace(".py", ""), a.start_seed,
+                                                     "_extreme" if a.extreme else ""), "w"), indent=1)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

@@ -1,152 +1,26 @@
-campus   0 seed 30000 {'n': 20, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 1} -> problems so far: 0
-campus   1 seed 30001 {'n': 20, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus   2 seed 30002 {'n': 40, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 6} -> problems so far: 0
-campus   3 seed 30003 {'n': 20, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 0} -> problems so far: 0
-campus   4 seed 30004 {'n': 200, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 200} -> problems so far: 0
-campus   5 seed 30005 {'n': 20, 'cap': 8, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 200} -> problems so far: 0
-campus   6 seed 30006 {'n': 20, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus   7 seed 30007 {'n': 140, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus   8 seed 30008 {'n': 200, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 6} -> problems so far: 0
-campus   9 seed 30009 {'n': 20, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  10 seed 30010 {'n': 20, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus  11 seed 30011 {'n': 200, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 6} -> problems so far: 0
-campus  12 seed 30012 {'n': 20, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus  13 seed 30013 {'n': 20, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 2} -> problems so far: 0
-campus  14 seed 30014 {'n': 40, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  15 seed 30015 {'n': 20, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 1} -> problems so far: 0
-campus  16 seed 30016 {'n': 20, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 200} -> problems so far: 0
-campus  17 seed 30017 {'n': 40, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  18 seed 30018 {'n': 140, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 200} -> problems so far: 0
-campus  19 seed 30019 {'n': 40, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 1} -> problems so far: 0
-campus  20 seed 30020 {'n': 40, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus  21 seed 30021 {'n': 40, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  22 seed 30022 {'n': 20, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  23 seed 30023 {'n': 40, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 0} -> problems so far: 0
-campus  24 seed 30024 {'n': 200, 'cap': 6, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  25 seed 30025 {'n': 140, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  26 seed 30026 {'n': 140, 'cap': 150, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 0} -> problems so far: 0
-campus  27 seed 30027 {'n': 40, 'cap': 8, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 2} -> problems so far: 0
-campus  28 seed 30028 {'n': 20, 'cap': 300, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 30} -> problems so far: 0
-campus  29 seed 30029 {'n': 40, 'cap': 300, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  30 seed 30030 {'n': 40, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 0} -> problems so far: 0
-campus  31 seed 30031 {'n': 20, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  32 seed 30032 {'n': 140, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus  33 seed 30033 {'n': 200, 'cap': 150, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 200} -> problems so far: 0
-campus  34 seed 30034 {'n': 40, 'cap': 8, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  35 seed 30035 {'n': 140, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 30} -> problems so far: 0
-campus  36 seed 30036 {'n': 20, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 2} -> problems so far: 0
-campus  37 seed 30037 {'n': 140, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 1} -> problems so far: 0
-campus  38 seed 30038 {'n': 200, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 200} -> problems so far: 0
-campus  39 seed 30039 {'n': 40, 'cap': 6, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 0} -> problems so far: 0
-campus  40 seed 30040 {'n': 200, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 0} -> problems so far: 0
-campus  41 seed 30041 {'n': 200, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  42 seed 30042 {'n': 20, 'cap': 8, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 200} -> problems so far: 0
-campus  43 seed 30043 {'n': 40, 'cap': 6, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  44 seed 30044 {'n': 140, 'cap': 8, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus  45 seed 30045 {'n': 40, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 0} -> problems so far: 0
-campus  46 seed 30046 {'n': 140, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 0} -> problems so far: 0
-campus  47 seed 30047 {'n': 200, 'cap': 6, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  48 seed 30048 {'n': 40, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus  49 seed 30049 {'n': 140, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 1} -> problems so far: 0
-campus  50 seed 30050 {'n': 200, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 6} -> problems so far: 0
-campus  51 seed 30051 {'n': 20, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  52 seed 30052 {'n': 200, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus  53 seed 30053 {'n': 20, 'cap': 8, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  54 seed 30054 {'n': 200, 'cap': 8, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 200} -> problems so far: 0
-campus  55 seed 30055 {'n': 20, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus  56 seed 30056 {'n': 140, 'cap': 8, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus  57 seed 30057 {'n': 40, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 1} -> problems so far: 0
-campus  58 seed 30058 {'n': 200, 'cap': 8, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  59 seed 30059 {'n': 40, 'cap': 6, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  60 seed 30060 {'n': 20, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 0} -> problems so far: 0
-campus  61 seed 30061 {'n': 40, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  62 seed 30062 {'n': 40, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 200} -> problems so far: 0
-campus  63 seed 30063 {'n': 20, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 30} -> problems so far: 0
-campus  64 seed 30064 {'n': 140, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  65 seed 30065 {'n': 200, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 6} -> problems so far: 0
-campus  66 seed 30066 {'n': 40, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 200} -> problems so far: 0
-campus  67 seed 30067 {'n': 20, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 0} -> problems so far: 0
-campus  68 seed 30068 {'n': 20, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus  69 seed 30069 {'n': 20, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  70 seed 30070 {'n': 20, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 30} -> problems so far: 0
-campus  71 seed 30071 {'n': 40, 'cap': 12, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 200} -> problems so far: 0
-campus  72 seed 30072 {'n': 200, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  73 seed 30073 {'n': 200, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 30} -> problems so far: 0
-campus  74 seed 30074 {'n': 140, 'cap': 8, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus  75 seed 30075 {'n': 20, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus  76 seed 30076 {'n': 200, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus  77 seed 30077 {'n': 200, 'cap': 8, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 0} -> problems so far: 0
-campus  78 seed 30078 {'n': 140, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 0} -> problems so far: 0
-campus  79 seed 30079 {'n': 200, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 30} -> problems so far: 0
-campus  80 seed 30080 {'n': 140, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  81 seed 30081 {'n': 40, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 6} -> problems so far: 0
-campus  82 seed 30082 {'n': 200, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 200} -> problems so far: 0
-campus  83 seed 30083 {'n': 20, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 1} -> problems so far: 0
-campus  84 seed 30084 {'n': 20, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 200} -> problems so far: 0
-campus  85 seed 30085 {'n': 40, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 2} -> problems so far: 0
-campus  86 seed 30086 {'n': 200, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 0} -> problems so far: 0
-campus  87 seed 30087 {'n': 20, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 1} -> problems so far: 0
-campus  88 seed 30088 {'n': 200, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus  89 seed 30089 {'n': 40, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  90 seed 30090 {'n': 20, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  91 seed 30091 {'n': 140, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 30} -> problems so far: 0
-campus  92 seed 30092 {'n': 140, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 200} -> problems so far: 0
-campus  93 seed 30093 {'n': 40, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  94 seed 30094 {'n': 140, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus  95 seed 30095 {'n': 40, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus  96 seed 30096 {'n': 20, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 200} -> problems so far: 0
-campus  97 seed 30097 {'n': 40, 'cap': 8, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus  98 seed 30098 {'n': 20, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 2} -> problems so far: 0
-campus  99 seed 30099 {'n': 40, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus 100 seed 30100 {'n': 20, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 1} -> problems so far: 0
-campus 101 seed 30101 {'n': 140, 'cap': 150, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 102 seed 30102 {'n': 20, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus 103 seed 30103 {'n': 20, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 0} -> problems so far: 0
-campus 104 seed 30104 {'n': 200, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus 105 seed 30105 {'n': 40, 'cap': 6, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus 106 seed 30106 {'n': 20, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus 107 seed 30107 {'n': 40, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 1} -> problems so far: 0
-campus 108 seed 30108 {'n': 40, 'cap': 8, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus 109 seed 30109 {'n': 140, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus 110 seed 30110 {'n': 200, 'cap': 12, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus 111 seed 30111 {'n': 140, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 112 seed 30112 {'n': 20, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus 113 seed 30113 {'n': 140, 'cap': 12, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus 114 seed 30114 {'n': 20, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 200} -> problems so far: 0
-campus 115 seed 30115 {'n': 20, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 1} -> problems so far: 0
-campus 116 seed 30116 {'n': 200, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus 117 seed 30117 {'n': 140, 'cap': 6, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus 118 seed 30118 {'n': 40, 'cap': 8, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 200} -> problems so far: 0
-campus 119 seed 30119 {'n': 200, 'cap': 150, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 6} -> problems so far: 0
-campus 120 seed 30120 {'n': 40, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 6} -> problems so far: 0
-campus 121 seed 30121 {'n': 140, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 6} -> problems so far: 0
-campus 122 seed 30122 {'n': 140, 'cap': 12, 'charger_frac': 0.5, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus 123 seed 30123 {'n': 40, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 1} -> problems so far: 0
-campus 124 seed 30124 {'n': 140, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 2.0, 'charge_time': 2} -> problems so far: 0
-campus 125 seed 30125 {'n': 40, 'cap': 20, 'charger_frac': 0.03, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 1} -> problems so far: 0
-campus 126 seed 30126 {'n': 140, 'cap': 300, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus 127 seed 30127 {'n': 40, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 2} -> problems so far: 0
-campus 128 seed 30128 {'n': 200, 'cap': 300, 'charger_frac': 0.03, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 129 seed 30129 {'n': 140, 'cap': 6, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 200} -> problems so far: 0
-campus 130 seed 30130 {'n': 40, 'cap': 20, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 7.5, 'charge_time': 200} -> problems so far: 0
-campus 131 seed 30131 {'n': 200, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 200} -> problems so far: 0
-campus 132 seed 30132 {'n': 20, 'cap': 8, 'charger_frac': 0.03, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus 133 seed 30133 {'n': 40, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 134 seed 30134 {'n': 20, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.0, 'speed': 1.0, 'charge_time': 2} -> problems so far: 0
-campus 135 seed 30135 {'n': 40, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus 136 seed 30136 {'n': 20, 'cap': 300, 'charger_frac': 0.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 137 seed 30137 {'n': 20, 'cap': 12, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus 138 seed 30138 {'n': 40, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 0} -> problems so far: 0
-campus 139 seed 30139 {'n': 140, 'cap': 6, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 2.0, 'charge_time': 30} -> problems so far: 0
-campus 140 seed 30140 {'n': 140, 'cap': 300, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 0.5, 'charge_time': 2} -> problems so far: 0
-campus 141 seed 30141 {'n': 20, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 0.5, 'charge_time': 30} -> problems so far: 0
-campus 142 seed 30142 {'n': 40, 'cap': 12, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
-campus 143 seed 30143 {'n': 40, 'cap': 150, 'charger_frac': 0.5, 'one_way_frac': 0.3, 'wait_frac': 0.4, 'speed': 1.0, 'charge_time': 1} -> problems so far: 0
-campus 144 seed 30144 {'n': 40, 'cap': 150, 'charger_frac': 1.0, 'one_way_frac': 0.3, 'wait_frac': 1.0, 'speed': 7.5, 'charge_time': 6} -> problems so far: 0
-campus 145 seed 30145 {'n': 20, 'cap': 6, 'charger_frac': 1.0, 'one_way_frac': 0.6, 'wait_frac': 0.4, 'speed': 3.0, 'charge_time': 30} -> problems so far: 0
-campus 146 seed 30146 {'n': 20, 'cap': 20, 'charger_frac': 0.5, 'one_way_frac': 0.6, 'wait_frac': 1.0, 'speed': 1.0, 'charge_time': 200} -> problems so far: 0
-campus 147 seed 30147 {'n': 40, 'cap': 20, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 3.0, 'charge_time': 2} -> problems so far: 0
-campus 148 seed 30148 {'n': 40, 'cap': 12, 'charger_frac': 1.0, 'one_way_frac': 0.0, 'wait_frac': 0.0, 'speed': 7.5, 'charge_time': 30} -> problems so far: 0
-campus 149 seed 30149 {'n': 20, 'cap': 150, 'charger_frac': 0.0, 'one_way_frac': 0.0, 'wait_frac': 1.0, 'speed': 3.0, 'charge_time': 6} -> problems so far: 0
+solver: team10.py  CONTRACT: {'optimal': True}
 
-SUMMARY: 150 campuses, 981940 heuristic states checked, 2250 solve queries, worst solve time 0.11s, max calls/budget 0.087, problems 0
+== world A  query (start=0, goal=2, battery=30)  capacity=30 chargers=[]
+   roads from 0 (in order): [(1, 150, 400, 6), (1, 150, 75, 6), (2, 300, 200, 12)]
+   roads from 1 (in order): [(2, 150, 75, 6)]
+   roads from 2 (in order): []
+   brute-force optimum (every plan of length <= 5, 17 judged by campus.validate_plan): 200 [('move', 2)]
+   length bound: no charger, so the battery never goes up and every move costs >= 6: at most 30 // 6 = 5 actions
+   by hand: [move 2] = 200; [move 1, move 2] = 400 (first road 0->1) + 75 = 475. Optimum 200.
+   team10.py plan: [('move', 1), ('move', 2)]
+   campus.validate_plan: (True, 475, 'ok')
+   VERDICT: FAIL - CONTRACT MISSED: cost 475 vs optimum 200 (x2.375)
+   control (same world WITHOUT the parallel road): plan [('move', 2)] -> OK (cost 200 = optimum)
+
+== world B  query (start=0, goal=1, battery=4)  capacity=20 chargers=[0]
+   roads from 0 (in order): [(1, 100, 50, 9), (1, 100, 50, 4)]
+   roads from 1 (in order): []
+   brute-force optimum (every plan of length <= 17, 85 judged by campus.validate_plan): 80 [('charge',), ('charge',), ('charge',), ('charge',), ('charge',), ('move', 1)]
+   length bound: building 1 has no roads out, so a plan has at most 1 move; before it the robot is at 0 and can charge at most capacity - battery = 16 times: at most 17 actions
+   by hand: the grader drives the first road 0->1 (energy 9), so charge 5 units (5*6 = 30) and drive (50). Optimum 80. Driving at once with battery 4 is illegal.
+   team10.py plan: [('move', 1)]
+   campus.validate_plan: (False, 0, 'action 0: battery 4 is not enough for 9')
+   VERDICT: FAIL - ILLEGAL PLAN (action 0: battery 4 is not enough for 9)
+   control (same world WITHOUT the parallel road): plan [('charge',), ('charge',), ('charge',), ('charge',), ('charge',), ('move', 1)] -> OK (cost 80 = optimum)
+
+2 of 2 worlds failed.

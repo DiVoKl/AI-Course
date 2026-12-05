@@ -4,14 +4,22 @@ Allowed to use campus/grader directly: it is a test, not the solution.
   python check_oracle.py
 """
 import json, os, sys, time
-import stage1.teachers_stage1.campus as campus, stage1.teachers_stage1.grader as grader
-from stage1.our_stage1.my_oracle import oracle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# The lecturer's files (campus.py, grader.py, reference.json) live in ../teachers_stage1, and grader.py there
+# imports stage1.teachers_stage1.campus, so the repo root is needed too. Appended, so a local copy still wins.
+TEACHERS = os.path.normpath(os.path.join(HERE, "..", "teachers_stage1"))
+sys.path += [TEACHERS, os.path.normpath(os.path.join(HERE, "..", ".."))]
+
+import campus, grader
+from my_oracle import oracle
 
 
 def main():
-    ref = json.load(open(os.path.join(HERE, "reference.json")))
+    path = os.path.join(HERE, "reference.json")
+    if not os.path.exists(path):
+        path = os.path.join(TEACHERS, "reference.json")
+    ref = json.load(open(path))
     t0 = time.time()
     nq = ns = bad = 0
     for key, e in ref["entries"].items():
