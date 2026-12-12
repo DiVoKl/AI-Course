@@ -4,6 +4,10 @@
 |---|---|
 | `team09_b.py` | our scheduler (simulated annealing over each robot's order list) – the submission file |
 | `team09.py` | our part A router (stage 1 solution + returns `None` when there is no route, so part B sees "no route", not an invalid plan) |
+| `DESIGN.md` | design document: the 7 questions, with the measurement behind each decision |
+| `TEST_LOG.md` | every test we ran: why, the command, the result, what we changed |
+| `BUG_HUNT.md`, `faulty_scheduler_fixed.py` | the bugs we found in the course's `faulty_scheduler.py`, and the fixed file |
+| `PREDICTIONS_ANALYSIS.md` | predictions vs measurements, with the reasons for the gaps |
 | `my_oracle_b.py` | exact oracle for tiny days (every split x every order, template charging rule) |
 | `proto_b.py` | the earlier prototype used for the predictions. History only: it imports `try_order`/`greedy` from the template-based `team09_b.py`, which the current file no longer has |
 | `predictions_b.json` | the predictions we submitted on 09.12 (2,200 / 2,500 / 1,000 / 13,000 / 13,000 / 27,000) |
@@ -14,6 +18,12 @@
 | `measurements/v2/` | step 2: current scheduler, public days x3 runs, hidden-size static days |
 | `measurements/diag/` | diagnosis of hidden day 3 (static) – see `hidden3_diagnosis.md` |
 | `measurements/step4/` | step 4: replan reliability and cost |
+| `measurements/step5/` | step 5: exact oracle on tiny days, cross-exchange move |
+| `measurements/step6/` | step 6: spread over 5 runs, stress days, break_it |
+| `measurements/step7/` | step 7: bug hunt runs (faulty and fixed) |
+| `measurements/step8/` | step 8: contract, normal and simulated 2x slower machine |
+| `measurements/step9/` | step 9: predictions run |
+| `tools/break_safe.py` | test tool: `break_it_b.py` with a time limit on creating each day (see test log B12) |
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
 
