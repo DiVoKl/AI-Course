@@ -1,0 +1,61 @@
+team file faulty_scheduler.py, robots drive with team09.py
+
+=== hidden day 1, static
+   cost 32803.45   late orders 24  missed 0   stranded robots 0   charger queues 580 s
+   schedule() 3.3 s | router: 23939 requests, 20965 cache hits, 2951 solver runs, 716 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 5658.3 -> yours is 480% HIGHER | best known 2031.2 | you got -748% of the way from the baseline to the best known
+
+=== hidden day 1, dynamic
+   cost 70543.5    late orders 26  missed 0   stranded robots 0   charger queues 1215 s
+   schedule() 1.7 s | router: 208767 requests, 205485 cache hits, 3230 solver runs, 748 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 23 calls, max 0.20 s
+   baseline cost 41689.55 -> yours is 69% HIGHER
+
+=== hidden day 2, static
+   cost 196990.95  late orders 4   missed 20  stranded robots 0   charger queues 159 s
+   schedule() 2.3 s | router: 10259 requests, 8604 cache hits, 1645 solver runs, 447 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 41024.3 -> yours is 380% HIGHER | best known 18621.05 | you got -696% of the way from the baseline to the best known
+
+=== hidden day 2, dynamic
+   cost 209395.2   late orders 13  missed 15  stranded robots 0   charger queues 370 s
+   schedule() 1.7 s | router: 63487 requests, 61418 cache hits, 2026 solver runs, 565 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 16 calls, max 0.23 s
+   baseline cost 86232.0 -> yours is 143% HIGHER
+
+=== hidden day 3, static
+   cost 3759.8     late orders 7   missed 0   stranded robots 0   charger queues 1043 s
+   schedule() 3.0 s | router: 29964 requests, 27120 cache hits, 2828 solver runs, 639 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 3759.8 -> yours is 0% lower | best known 1869.15 | you got 0% of the way from the baseline to the best known
+
+=== hidden day 3, dynamic
+   cost 11052.8    late orders 12  missed 0   stranded robots 0   charger queues 1629 s
+   schedule() 1.5 s | router: 192446 requests, 189147 cache hits, 3238 solver runs, 810 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 21 calls, max 0.17 s
+   baseline cost 11052.8 -> yours is 0% lower
+
+=== hidden day 77, static
+   cost 265385.35  late orders 18  missed 8   stranded robots 0   charger queues 547 s
+   schedule() 3.5 s | router: 13631 requests, 11449 cache hits, 2161 solver runs, 585 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 14547.3 -> yours is 1724% HIGHER | best known 6790.0 | you got -3234% of the way from the baseline to the best known
+
+=== hidden day 77, dynamic
+   cost 255334.3   late orders 23  missed 8   stranded robots 0   charger queues 817 s
+   schedule() 2.0 s | router: 134611 requests, 132073 cache hits, 2499 solver runs, 674 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 19 calls, max 0.42 s
+   baseline cost 117090.45 -> yours is 118% HIGHER
+
+=== hidden day 78, static
+   cost 153625.05  late orders 17  missed 6   stranded robots 0   charger queues 350 s
+   schedule() 3.5 s | router: 14610 requests, 11774 cache hits, 2799 solver runs, 712 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 16277.2 -> yours is 844% HIGHER | best known 5238.3 | you got -1244% of the way from the baseline to the best known
+
+=== hidden day 78, dynamic
+   cost 187232.75  late orders 14  missed 6   stranded robots 0   charger queues 322 s
+   schedule() 2.8 s | router: 97929 requests, 94650 cache hits, 3222 solver runs, 794 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 17 calls, max 0.20 s
+   baseline cost 54160.4 -> yours is 246% HIGHER
+
+=== contract: you promise to get at least 0% of the way from the baseline to the best known (static days)
+    on these 5 days together you got -1223%  ->  NOT MET
+
+results written to results_faulty_hidden.json

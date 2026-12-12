@@ -1,0 +1,72 @@
+team file faulty_scheduler_fixed.py, robots drive with team09.py
+
+=== public day 1, static
+   cost 4686.65    late orders 7   missed 0   stranded robots 0   charger queues 774 s
+   schedule() 1.7 s | router: 7711 requests, 6364 cache hits, 1337 solver runs, 224 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 4686.65 -> yours is 0% lower | best known 2070.4 | you got 0% of the way from the baseline to the best known
+
+=== public day 1, dynamic
+   cost 13200.15   late orders 9   missed 0   stranded robots 0   charger queues 548 s
+   schedule() 0.8 s | router: 29354 requests, 27837 cache hits, 1494 solver runs, 240 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 9 calls, max 0.30 s
+   baseline cost 13200.15 -> yours is 0% lower
+
+=== public day 2, static
+   cost 8557.95    late orders 7   missed 0   stranded robots 0   charger queues 877 s
+   schedule() 2.5 s | router: 7692 requests, 6199 cache hits, 1486 solver runs, 257 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 8557.95 -> yours is 0% lower | best known 2495.3 | you got 0% of the way from the baseline to the best known
+
+=== public day 2, dynamic
+   cost 33247.0    late orders 13  missed 0   stranded robots 0   charger queues 51 s
+   schedule() 1.3 s | router: 33395 requests, 31774 cache hits, 1603 solver runs, 295 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.23 s
+   baseline cost 33247.0 -> yours is 0% lower
+
+=== public day 3, static
+   cost 2644.65    late orders 4   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.7 s | router: 7705 requests, 6218 cache hits, 1447 solver runs, 215 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 2644.65 -> yours is 0% lower | best known 976.4 | you got 0% of the way from the baseline to the best known
+
+=== public day 3, dynamic
+   cost 55307.5    late orders 12  missed 0   stranded robots 0   charger queues 6 s
+   schedule() 0.8 s | router: 33087 requests, 31507 cache hits, 1535 solver runs, 232 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.19 s
+   baseline cost 55307.5 -> yours is 0% lower
+
+=== public day 4, static
+   cost 5219.65    late orders 7   missed 0   stranded robots 0   charger queues 26 s
+   schedule() 2.3 s | router: 7761 requests, 6271 cache hits, 1478 solver runs, 279 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 5219.65 -> yours is 0% lower | best known 2505.65 | you got 0% of the way from the baseline to the best known
+
+=== public day 4, dynamic
+   cost 9846.95    late orders 7   missed 0   stranded robots 0   charger queues 201 s
+   schedule() 1.2 s | router: 24369 requests, 22705 cache hits, 1631 solver runs, 327 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 11 calls, max 0.25 s
+   baseline cost 9846.95 -> yours is 0% lower
+
+=== public day 5, static
+   cost 42686.4    late orders 15  missed 0   stranded robots 0   charger queues 1197 s
+   schedule() 3.0 s | router: 7767 requests, 6686 cache hits, 1067 solver runs, 130 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 42686.4 -> yours is 0% lower | best known 13504.3 | you got 0% of the way from the baseline to the best known
+
+=== public day 5, dynamic
+   cost 76628.2    late orders 18  missed 0   stranded robots 0   charger queues 113 s
+   schedule() 1.4 s | router: 52474 requests, 51322 cache hits, 1123 solver runs, 130 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 11 calls, max 0.27 s
+   baseline cost 76628.2 -> yours is 0% lower
+
+=== public day 1009, static
+   cost 828.45     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 0.6 s | router: 7705 requests, 6246 cache hits, 1434 solver runs, 208 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 828.45 -> yours is 0% lower | best known 707.5 | you got 0% of the way from the baseline to the best known
+
+=== public day 1009, dynamic
+   cost 39070.15   late orders 15  missed 0   stranded robots 0   charger queues 91 s
+   schedule() 0.4 s | router: 47101 requests, 45292 cache hits, 1767 solver runs, 293 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 9 calls, max 0.11 s
+   baseline cost 39070.15 -> yours is 0% lower
+
+=== contract: you promise to get at least 0% of the way from the baseline to the best known (static days)
+    on these 6 days together you got 0%  ->  MET
+
+results written to results_fixed_public.json
