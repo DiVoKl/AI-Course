@@ -1,0 +1,11 @@
+V2 restart 0: it=52500 estimate=1896
+V2 restart 1: it=52500 estimate=1901
+V2 restart 2: it=52500 estimate=1927
+V2 restart 3: it=16384 estimate=1990
+V2 candidate start: simulated 3760
+V2 candidate restart0: simulated 2711
+V2 candidate restart1: simulated 3273
+V2 candidate restart2: simulated 3142
+V2 candidate restart3: simulated 2416
+=== hidden day 3, rng 3000, budget x1.0: schedule() 25.0 s CPU
+simulated: cost   2416.2 = lateness     449 + 0.05*work  39344   charger queues 1255 s, late 3, missed 0, stranded 0
