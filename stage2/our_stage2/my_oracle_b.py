@@ -7,11 +7,15 @@ What it tries: EVERY permutation of the known orders, cut at EVERY place into ro
 (for more robots: every way to cut the permutation into len(robots) consecutive pieces). 5 orders, 2 robots ->
 5! * 6 = 720 plans. Each plan is costed with ctx.simulate(plan).cost (the real cost, incl. charger queues).
 
-Assumption (the same fixed charging rule as the baseline / our scheduler): for every order, the tasks are chosen by
-try_order() below - a plain copy of the template's try_order: either go straight, or charge to FULL first, or charge
-to FULL between pickup and dropoff, whichever has the smallest weighted lateness + alpha * work. So the oracle is
-exact over assignments and orders, NOT over charging levels: if our scheduler ever beats it, either the oracle has a
-bug or the scheduler charged in a way try_order cannot express (it cannot today - it uses the same options).
+Assumption (one fixed charging rule = the template's): for every order, the tasks are chosen by try_order() below - a
+plain copy of the template's try_order: either go straight, or charge to FULL first, or charge to FULL between pickup
+and dropoff, whichever has the smallest weighted lateness + alpha * work FOR THAT ORDER ALONE (a greedy choice).
+So the oracle is exact over assignments and orders, NOT over charging: it never tries a charging choice that is worse
+for one order but better for the orders after it.
+Our scheduler uses the same options, except that CHARGER_MARGIN removes charging stops that arrive with too little
+battery to reach a second charger (when another option exists). That forces other charging choices, which can be
+cheaper overall: on tiny day 1 our scheduler BEATS the oracle (351.80 vs 353.65) for exactly this reason
+(measurements/step5/tiny_explain.txt). With CHARGER_MARGIN = False it equals the oracle on 9 of 10 tiny days.
 It is deliberately written without the Evaluator/memo of team09_b.py, so a bug there does not hide here.
 """
 import itertools
