@@ -1,5 +1,5 @@
 """
-team09_b_v2.py - team 9, part B (candidate final solution, built from proto_b.py).
+team09_b.py - team 9, part B (final solution, built from proto_b.py).
 
 What changed compared with proto_b.py (see the review for the reasons):
   1. FAST EVALUATION. try_order() is split in two:
@@ -18,6 +18,9 @@ What changed compared with proto_b.py (see the review for the reasons):
      cost, including charger queues, which the estimate ignores).
   5. REPLAN WARM START. replan() starts from the previous plan (still-pending orders kept in the same order, new
      orders inserted at their cheapest position) as well as from greedy, and keeps the better start.
+  6. SAFETY. schedule() and replan() never raise: on any exception they fall back to the greedy plan (and, as a
+     last resort in replan, to the robots' current task lists). The warm start stops when time runs short.
+     The best estimate found by the search is logged with ctx.log.point (series "best cost").
 """
 import math
 
@@ -265,13 +268,15 @@ def _propose(rng, seqs, rids):
     return {a: (sa, i), b: (sb, j)}
 
 
-def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng):
+def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_name=None, log_x0=0):
     rids = list(robots_now)
     tracks = {rid: decode_robot(ev, orders, robots_now[rid], start_seqs.get(rid, [])) for rid in rids}
     cur = sum(t.total for t in tracks.values())
     best, best_seqs = cur, {r: tracks[r].seq[:] for r in rids}
     if cur == INF or iters <= 0:
         return best_seqs, best, 0
+    if log_name:
+        ctx.log.point(log_name, log_x0, best)
     T0 = max(1.0, cur * 0.02)
     it = 0
     for it in range(1, iters + 1):
@@ -294,11 +299,14 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng):
             if cur < best - 1e-9:
                 best = cur
                 best_seqs = {r: tracks[r].seq[:] for r in rids}
+                if log_name:
+                    ctx.log.point(log_name, log_x0 + it, best)
     # recompute exactly (cur accumulates float rounding)
     return best_seqs, estimate(ev, orders, robots_now, best_seqs), it
 
 
-def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, min_left, state=None):
+def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, min_left, state=None,
+           log_name=None):
     """Anneal from every start (restarts spread over them), then choose with ctx.simulate."""
     rng = ctx.rng
     cands = []
@@ -311,7 +319,8 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
         if ctx.time_left() < min_left:
             break
         s0 = starts_sorted[k % len(starts_sorted)]
-        seqs, est, it = anneal(ctx, ev, orders, robots_now, s0, per, min_left, rng)
+        seqs, est, it = anneal(ctx, ev, orders, robots_now, s0, per, min_left, rng,
+                               log_name=log_name and "%s (restart %d)" % (log_name, k), log_x0=0)
         if VERBOSE:
             print("V2 restart %d: it=%d estimate=%.0f" % (k, it, est))
         cands.append(("restart%d" % k, seqs))
@@ -335,27 +344,49 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
 
 
 # ---------------------------------------------------------------------------------- the two functions you submit
-def schedule(day, ctx):
+def _greedy_plan(ctx, day, robots_now, order_list):
+    """The template's greedy plan (fallback). Also remembers its lists for the next replan's warm start."""
+    ev = Evaluator(ctx, day)
+    orders = {o.id: o for o in order_list}
+    seqs = greedy_seqs(ev, robots_now, order_list)
+    _PREV["seqs"] = seqs
+    return plan_from_seqs(ev, orders, robots_now, seqs)
+
+
+def _schedule(day, ctx):
     ev = Evaluator(ctx, day)
     robots_now = {r.id: (r.start, r.battery, 0) for r in day.robots}
     ks = known_orders(day)
     orders = {o.id: o for o in ks}
     g = greedy_seqs(ev, robots_now, ks)
     cost, plan, seqs = search(ctx, ev, orders, robots_now, [g],
-                              SCHEDULE_ITERS_PER_ORDER * max(1, len(ks)), SCHEDULE_RESTARTS, SCHEDULE_MIN_LEFT)
+                              SCHEDULE_ITERS_PER_ORDER * max(1, len(ks)), SCHEDULE_RESTARTS, SCHEDULE_MIN_LEFT,
+                              log_name="best cost")
     _PREV["seqs"] = seqs
-    ctx.log.note("v2 schedule: simulated cost %.1f" % cost)
+    ctx.log.note("schedule: simulated cost %.1f" % cost)
     return plan
 
 
-def _warm_start(ev, orders, robots_now):
-    """Previous lists (only still-pending orders, only robots still available) + new orders at cheapest place."""
+def schedule(day, ctx):
+    try:
+        return _schedule(day, ctx)
+    except Exception as ex:                                  # never crash: fall back to the greedy plan
+        ctx.log.note("schedule failed (%s: %s) - greedy plan" % (type(ex).__name__, ex))
+        robots_now = {r.id: (r.start, r.battery, 0) for r in day.robots}
+        return _greedy_plan(ctx, day, robots_now, known_orders(day))
+
+
+def _warm_start(ctx, ev, orders, robots_now, min_left):
+    """Previous lists (only still-pending orders, only robots still available) + new orders at cheapest place.
+    Returns None (no warm start) if time gets short: greedy is always a start anyway."""
     prev = _PREV.get("seqs")
     if not prev:
         return None
     seqs = {rid: [o for o in prev.get(rid, []) if o in orders] for rid in robots_now}
     placed = {o for s in seqs.values() for o in s}
     for o in sorted((o for oid, o in orders.items() if oid not in placed), key=lambda o: o.deadline):
+        if ctx.time_left() < min_left:
+            return None
         best = None
         for rid in robots_now:
             base = decode_robot(ev, orders, robots_now[rid], seqs[rid]).total
@@ -370,18 +401,38 @@ def _warm_start(ev, orders, robots_now):
     return seqs
 
 
-def replan(state, event, ctx):
+def _robots_now(state):
+    """Robots we can plan for: not stranded, free_* already include down_until (the engine folds it in)."""
+    return {r.id: (r.free_building, r.free_battery, r.free_at)
+            for r in state.robots if not r.stranded and r.free_at is not None}
+
+
+def _replan(state, event, ctx):
     day = ctx.day
     ev = Evaluator(ctx, day)
-    robots_now = {r.id: (r.free_building, r.free_battery, r.free_at)
-                  for r in state.robots if not r.stranded and r.free_at is not None}
+    robots_now = _robots_now(state)
     pending = [state.orders[oid] for oid in state.pending]
     orders = {o.id: o for o in pending}
     starts = [greedy_seqs(ev, robots_now, pending)]
-    w = _warm_start(ev, orders, robots_now)
+    w = _warm_start(ctx, ev, orders, robots_now, REPLAN_MIN_LEFT + 1.0)
     if w is not None:
         starts.append(w)
     cost, plan, seqs = search(ctx, ev, orders, robots_now, starts,
                               REPLAN_ITERS_PER_ORDER * max(1, len(pending)), 2, REPLAN_MIN_LEFT, state)
     _PREV["seqs"] = seqs
     return plan
+
+
+def replan(state, event, ctx):
+    """Same for every event kind (new_orders, robot_down, robot_stranded, or anything else): re-plan all pending
+    orders from where each usable robot will be free. Never raises."""
+    try:
+        return _replan(state, event, ctx)
+    except Exception as ex:
+        kind = event.get("kind") if isinstance(event, dict) else event
+        ctx.log.note("replan(%s) failed (%s: %s) - greedy plan" % (kind, type(ex).__name__, ex))
+    try:
+        return _greedy_plan(ctx, ctx.day, _robots_now(state), [state.orders[oid] for oid in state.pending])
+    except Exception:
+        # last resort: keep what every usable robot is already doing
+        return {r.id: list(r.tasks) for r in state.robots if not r.stranded}
