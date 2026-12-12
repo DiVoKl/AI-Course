@@ -88,3 +88,60 @@ and what we changed because of it. Raw outputs are in `measurements/` (folder gi
   explanation for the dynamic loss; the decision is from the measurements. Grader check
   (`measurements/step5/final_public.txt`): static 1,746 / 2,686 / 962 (101% of the way), dynamic unchanged.
 - **Noted:** hidden day 3 dynamic is fragile with any setting (rng runs 1-2 average 12,472 vs baseline 11,053).
+
+### B10. Spread over 5 runs (final version) – `measurements/step6/runs5.txt`
+- **Why:** the grader runs each hidden day once; we need to know how much one run can differ from another.
+- `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --runs 5`
+
+| day | mean | min | max | stdev | baseline |
+|---|---|---|---|---|---|
+| 1 static | 1,775 | 1,746 | 1,889 | 64 | 4,687 |
+| 2 static | 2,686 | 2,686 | 2,686 | 0 | 8,558 |
+| 3 static | 962 | 962 | 962 | 0 | 2,645 |
+| 1 dynamic | 7,946 | 6,664 | 9,115 | 889 | 13,200 |
+| 2 dynamic | 10,905 | 7,815 | 13,857 | 2,990 | 33,247 |
+| 3 dynamic | 5,331 | 5,331 | 5,331 | 0 | 55,308 |
+
+- **Result:** 0 stranded / missed / warnings in all 30 runs, longest replan 0.91 s. Static days are stable; dynamic
+  days can vary by a factor ~1.8 between runs, but every run is far below the baseline.
+
+### B11. Stress tests (`--params`) – `measurements/step6/stress_*.txt`
+- **Why:** the hidden days may be harder than the public ones; we want to know what breaks first.
+- Command (for every row; the baseline with the same params via `grader_b.py ../teachers_stage2/baseline_b.py --router team09.py ...`):
+  `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --params '<params>'`
+
+| test | params | days ours < baseline | ours vs baseline (static / dynamic, days 1-3) | problems |
+|---|---|---|---|---|
+| low battery | `{"campus": {"cap": 30}}` | 5/6 | -12% -33% -8% / -88% -84% +1% | none |
+| few chargers | `{"campus": {"charger_frac": 0.05}}` | 5/6 | -10% -47% -38% / -68% -76% **+26%** | none |
+| busy chargers | `{"robots": 6, "campus": {"charger_frac": 0.05}}` | 6/6 | -20% -6% -8% / -1% -47% -38% | none |
+| tight deadlines | `{"tightness": 0.4}` | 6/6 | -43% -43% -55% / -63% -47% -60% | none |
+| 35 orders + 3 breakdowns | `{"orders": 35, "downs": 3}` | 6/6 | -68% -59% -79% / -50% -59% -60% | none |
+
+- **Result:** 30 days, 0 stranded / 0 missed / 0 warnings / 0 router ERRORS; longest replan 2.14 s (35 orders);
+  schedule() 25.1 s on the 35-order days (the CPU guard, as on hidden days).
+- **Found (few chargers, day 3 dynamic, +26%, the same on 3 runs – `few_chargers_day3_runs3.txt`,
+  `few_chargers_day3_diag.txt`):** final 3,147; WAIT_PENALTY = 0 → 2,088; CHARGER_MARGIN off → 1,150; baseline 2,491.
+  With only 3 chargers the nearest *other* charger is far, so the margin makes robots carry big reserves and drive
+  extra charging trips (~2,900 s more work), and together with the waiting penalty it is worse than either alone.
+- **Decision (team):** keep the margin. On the 26 normal days of step 4 (12% / 8% chargers, like the grading days)
+  it was cost-neutral; the loss appears only with very few chargers (5%), as on the tiny days (B8).
+
+### B12. break_it_b against the final version – `measurements/step6/break_it_*.txt`
+- **Why:** random harsh days (2-6 robots, 10-35 orders, tight deadlines, 0-3 breakdowns, small batteries, few
+  chargers, one-way roads) – what another team will try against us.
+- `python ../teachers_stage2/break_it_b.py team09_b.py --tries 60 --start-seed 8000`
+- `python ../teachers_stage2/break_it_b.py team09_b.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
+- **Result:** tries 0-50: all ok. **Try 51 hung `break_it_b.py` for 20 minutes** – not in our code: with battery 40,
+  5% chargers and one-way roads (seed 8051) only 6 buildings are "serviceable" and no two are 200 m apart, so
+  `fleet.make_day` (course file) loops forever looking for an order pair. Found by: the output file stopped growing,
+  only the break_it main process was busy (no grader worker), and `fleet.serviceable()` on that campus returned
+  6 buildings / 0 pairs >= 200 m (`break_safe_60_from51.txt`).
+- **Changed:** wrote `tools/break_safe.py` = break_it_b with the same random settings and checks, but each day is
+  generated first in a separate process with a 20 s limit (days the generator cannot make are reported, not run).
+  `python tools/break_safe.py team09_b.py --tries 60 --start-seed 8000 --from-try 51` and the combined attack
+  `python tools/break_safe.py team09_b.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
+- **Result:** random: 59/60 ok, 1 not a valid day. Combined: 8/10 ok, 2 not valid days – a second generator problem:
+  with 6 robots and very few serviceable buildings `fleet.make_day` crashes (`ValueError: min() iterable argument is
+  empty` while placing robots). **67 valid harsh days, 0 failures** (no crash, no stranding, no missed order, no rule
+  violation, longest replan 2.98 s). Worth telling the lecturer: other teams' break_it runs can hang the same way.

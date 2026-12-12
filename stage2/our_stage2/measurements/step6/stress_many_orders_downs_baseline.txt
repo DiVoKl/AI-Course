@@ -1,0 +1,30 @@
+team file baseline_b.py, robots drive with team09.py
+
+=== public day 1, static {"orders": 35, "downs": 3}
+   cost 131617.1   late orders 26  missed 0   stranded robots 0   charger queues 370 s
+   schedule() 2.8 s | router: 14971 requests, 12613 cache hits, 2309 solver runs, 399 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 1, dynamic {"orders": 35, "downs": 3}
+   cost 254467.15  late orders 31  missed 0   stranded robots 0   charger queues 635 s
+   schedule() 1.5 s | router: 181570 requests, 178798 cache hits, 2703 solver runs, 488 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 21 calls, max 0.14 s
+
+=== public day 2, static {"orders": 35, "downs": 3}
+   cost 159784.95  late orders 24  missed 0   stranded robots 0   charger queues 1157 s
+   schedule() 3.5 s | router: 14994 requests, 12397 cache hits, 2559 solver runs, 419 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 2, dynamic {"orders": 35, "downs": 3}
+   cost 223240.2   late orders 28  missed 0   stranded robots 0   charger queues 1192 s
+   schedule() 2.1 s | router: 130015 requests, 127186 cache hits, 2766 solver runs, 442 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 16 calls, max 0.22 s
+
+=== public day 3, static {"orders": 35, "downs": 3}
+   cost 120964.25  late orders 26  missed 0   stranded robots 0   charger queues 546 s
+   schedule() 1.9 s | router: 15028 requests, 12618 cache hits, 2364 solver runs, 417 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 3, dynamic {"orders": 35, "downs": 3}
+   cost 232093.0   late orders 28  missed 0   stranded robots 0   charger queues 1227 s
+   schedule() 1.4 s | router: 160997 requests, 158226 cache hits, 2699 solver runs, 459 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 20 calls, max 0.16 s
+
+results written to measurements/step6/results_stress_many_orders_downs_baseline.json

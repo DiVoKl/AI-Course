@@ -1,0 +1,30 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static {"campus": {"cap": 30}}
+   cost 743.15     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 5.0 s | router: 52498 requests, 50830 cache hits, 1617 solver runs, 495 'no route', 0 ERRORS | what-if simulations 4
+
+=== public day 1, dynamic {"campus": {"cap": 30}}
+   cost 1030.3     late orders 0   missed 0   stranded robots 0   charger queues 112 s
+   schedule() 1.2 s | router: 78002 requests, 76723 cache hits, 1240 solver runs, 401 'no route', 0 ERRORS | what-if simulations 31
+   replan(): 11 calls, max 0.36 s
+
+=== public day 2, static {"campus": {"cap": 30}}
+   cost 762.8      late orders 0   missed 0   stranded robots 0   charger queues 89 s
+   schedule() 3.2 s | router: 30390 requests, 29036 cache hits, 1314 solver runs, 556 'no route', 0 ERRORS | what-if simulations 5
+
+=== public day 2, dynamic {"campus": {"cap": 30}}
+   cost 2149.2     late orders 3   missed 0   stranded robots 0   charger queues 974 s
+   schedule() 0.9 s | router: 71228 requests, 70118 cache hits, 1068 solver runs, 449 'no route', 0 ERRORS | what-if simulations 35
+   replan(): 12 calls, max 0.31 s
+
+=== public day 3, static {"campus": {"cap": 30}}
+   cost 484.45     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 3.5 s | router: 63041 requests, 61515 cache hits, 1474 solver runs, 589 'no route', 0 ERRORS | what-if simulations 5
+
+=== public day 3, dynamic {"campus": {"cap": 30}}
+   cost 549.35     late orders 0   missed 0   stranded robots 0   charger queues 1 s
+   schedule() 2.3 s | router: 92830 requests, 91594 cache hits, 1189 solver runs, 502 'no route', 0 ERRORS | what-if simulations 23
+   replan(): 7 calls, max 0.30 s
+
+results written to measurements/step6/results_stress_low_battery.json
