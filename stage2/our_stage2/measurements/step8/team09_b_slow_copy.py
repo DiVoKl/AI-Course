@@ -29,6 +29,9 @@ What changed compared with proto_b.py (see the review for the reasons):
      that disappears during the day (world_change) does not strand it. Cost-neutral on normal days.
   9. CROSS-EXCHANGE move (static days only): swap the tails of two robots' lists. Fixes a search failure found
      with the oracle (tiny day 5) and lowers the 13 static days' total by ~5%; on dynamic days it measured worse.
+ 10. SLOW-MACHINE SAFETY. Each restart gets a fair share of the remaining time, and its temperature follows the
+     larger of iteration progress and time progress. Same results on a fast machine; on a 2x slower one every
+     restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
 """
 import math
 
@@ -341,7 +344,12 @@ def _propose(rng, seqs, rids, cross_p=0.0):
     return {a: (sa, i), b: (sb, j)}
 
 
-def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_name=None, log_x0=0):
+def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_name=None, log_x0=0, time_budget=INF):
+    """Simulated annealing over the robots' order lists, at most `iters` iterations and `time_budget` CPU seconds.
+    Progress = the larger of (iterations done / iters) and (time used / time_budget); the temperature falls with the
+    progress and the run ends at 100%. On a fast machine the iterations finish first, so progress = it / iters
+    exactly (deterministic for a given seed). On a slow machine the clock leads, and the run still cools down fully
+    instead of being cut off while still hot."""
     rids = list(robots_now)
     tracks = {rid: decode_robot(ev, orders, robots_now[rid], start_seqs.get(rid, [])) for rid in rids}
     cur = sum(t.total for t in tracks.values())
@@ -351,11 +359,23 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
     if log_name:
         ctx.log.point(log_name, log_x0, best)
     T0 = max(1.0, cur * 0.02)
+    left0 = ctx.time_left()
+    timed = time_budget < INF and left0 < INF
+    tfrac = 0.0                                             # share of the time budget used (updated every 64 its)
     it = 0
     for it in range(1, iters + 1):
-        if (it & 255) == 0 and ctx.time_left() < min_left:
-            break                                           # safety net only; normally never reached
-        T = T0 * (1 - it / iters) + 1e-3                    # depends on the iteration, not on the clock
+        if (it & 63) == 0:
+            left = ctx.time_left()
+            if left < min_left:
+                break                                       # hard safety net
+            if timed:
+                tfrac = (left0 - left) / time_budget
+                if tfrac >= 1.0:
+                    break                                   # this restart's time is up (it has cooled down by now)
+        progress = it / iters
+        if tfrac > progress:
+            progress = tfrac
+        T = T0 * (1 - progress) + 1e-3
         prop = _propose(rng, {r: tracks[r].seq for r in rids}, rids, ev.cross_p)
         if prop is None:
             continue
@@ -391,11 +411,14 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
     starts_sorted = [(lab, s) for e, lab, s in sorted(scored, key=lambda x: x[0]) if e < INF] \
         or [(labels[0], start_seqs_list[0])]
     for k in range(restarts):
-        if ctx.time_left() < min_left:
+        left = ctx.time_left()
+        if left < min_left:
             break
+        budget = (left - min_left) / (restarts - k)         # fair share of the remaining time: all restarts run
         lab0, s0 = starts_sorted[k % len(starts_sorted)]
         seqs, est, it = anneal(ctx, ev, orders, robots_now, s0, per, min_left, rng,
-                               log_name=log_name and "%s (restart %d)" % (log_name, k), log_x0=0)
+                               log_name=log_name and "%s (restart %d)" % (log_name, k), log_x0=0,
+                               time_budget=budget)
         if VERBOSE:
             print("V2 restart %d: it=%d estimate=%.0f" % (k, it, est))
         cands.append(("search from %s" % lab0, seqs))
