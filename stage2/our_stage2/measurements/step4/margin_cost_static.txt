@@ -1,0 +1,17 @@
+day               baselineCHARGER_MARGIN=0CHARGER_MARGIN=1
+public 1              4687         2432          1770 
+public 2              8558         2495          2712 
+public 3              2645          976           976 
+public 4              5220         2506          2463 
+public 5             42686        12013         12016 
+public 1009            828          708           708 
+hidden 1              5658         2107          2464 
+hidden 2             41024        17702         18007 
+hidden 3              3760         2416          2107 
+hidden 4              6529         2172          2269 
+hidden 5             29048        13680         14209 
+hidden 77            14547         7797          5490 
+hidden 78            16277         4161          5021 
+(mean over rng offsets [0]; * = worse than baseline, ! = stranded/missed/violation/crash)
+CHARGER_MARGIN=0: total 71165 (baseline 181467, 60.8% lower), worse than baseline on 0 days, max sched 25.0s, max replan 0.00s, problems 0 | winners {'search from start0': 13}
+CHARGER_MARGIN=1: total 70212 (baseline 181467, 61.3% lower), worse than baseline on 0 days, max sched 25.0s, max replan 0.00s, problems 0 | winners {'search from start0': 13}

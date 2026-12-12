@@ -21,6 +21,12 @@ What changed compared with proto_b.py (see the review for the reasons):
   6. SAFETY. schedule() and replan() never raise: on any exception they fall back to the greedy plan (and, as a
      last resort in replan, to the robots' current task lists). The warm start stops when time runs short.
      The best estimate found by the search is logged with ctx.log.point (series "best cost").
+  7. WAIT PENALTY (dynamic days only). A robot that waits at a pickup for the release is locked into that task
+     (replan() cannot change a current task), so it cannot take an urgent order that arrives meanwhile. Each second
+     of such waiting costs WAIT_PENALTY in the estimate and in the final choice. 13 dynamic days: total cost
+     294,881 -> 203,007, and no day worse than the baseline any more (before: public 1 and hidden 3 were).
+  8. CHARGER MARGIN. A robot we send to a charger must arrive able to reach another charger too, so a charger
+     that disappears during the day (world_change) does not strand it. Cost-neutral on normal days.
 """
 import math
 
@@ -34,8 +40,18 @@ SCHEDULE_ITERS_PER_ORDER = 6000     # total iterations in schedule() = this * nu
 SCHEDULE_RESTARTS = 4
 SCHEDULE_MIN_LEFT = 5.0             # time guard: stop searching when fewer seconds are left
 REPLAN_ITERS_PER_ORDER = 1500
-REPLAN_MIN_LEFT = 1.0
+REPLAN_MIN_LEFT = 2.0               # stop the replan search with 2 s of the 5 s left (slower grader machine)
 VERBOSE = False                     # True -> prints iterations/estimates (turn off for the submission)
+# Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
+# but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
+# take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
+WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+_STATS = {"winners": []}            # which candidate won each search (for measurements only)
+# Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
+# charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
+# being stranded there. Options that break the margin are used only when no option keeps it (missing an order
+# costs 7200 x weight; a charger disappearing is rare).
+CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
 
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
 
@@ -55,7 +71,9 @@ class Evaluator:
         self.chargers = list(ctx.campus.chargers)
         self.S = day.service_time
         self.alpha = day.alpha
+        self.wait_pen = WAIT_PENALTY if getattr(day, "mode", "static") == "dynamic" else 0.0
         self._reserve = {}
+        self._reserve2 = {}
         self._opts = {}
 
     def reserve(self, building):
@@ -73,6 +91,24 @@ class Evaluator:
             self._reserve[building] = r
         return r
 
+    def reserve2(self, charger):
+        """Battery needed to get from `charger` to the nearest OTHER charger (the margin for CHARGER_MARGIN)."""
+        r = self._reserve2.get(charger)
+        if r is None:
+            best = None
+            for c in self.chargers:
+                if c != charger:
+                    leg = self.ctx.router.route(charger, c, self.cap)
+                    if leg is not None and (best is None or leg.energy < best):
+                        best = leg.energy
+            r = best if best is not None else 0          # only one charger: nothing to fall back to
+            self._reserve2[charger] = r
+        return r
+
+    def _safe_stop(self, frm, c, leg):
+        """True if arriving at charger c by `leg` (from building frm) keeps the margin. Already there: safe."""
+        return (not CHARGER_MARGIN) or frm == c or leg.end_battery >= self.reserve2(c)
+
     def _options(self, at, bat, order):
         """All (start, way) pairs of the template's try_order, without the clock.
         Each option: (before_tasks, task, work0, leg1_time, secs, end_battery)."""
@@ -82,51 +118,55 @@ class Evaluator:
             return opts
         route, cap, tc = self.ctx.router.route, self.cap, self.tc
         need = self.reserve(order.dropoff)
-        starts = [((), at, bat, 0)]
+        starts = [((), at, bat, 0, True)]
         for c in self.chargers:
             to_c = route(at, c, bat)
             if to_c is not None:
                 secs = to_c.time + (cap - to_c.end_battery) * tc
-                starts.append(((("charge", c, cap),), c, cap, secs))
-        opts = []
-        for before, a, b, work0 in starts:
+                starts.append(((("charge", c, cap),), c, cap, secs, self._safe_stop(at, c, to_c)))
+        opts, unsafe = [], []
+        for before, a, b, work0, safe0 in starts:
             leg1 = route(a, order.pickup, b)
             if leg1 is None:
                 continue
             ways = []
             leg2 = route(order.pickup, order.dropoff, leg1.end_battery)
             if leg2 is not None and leg2.end_battery >= need:
-                ways.append((("deliver", order.id), leg2.time, leg2.end_battery))
+                ways.append((("deliver", order.id), leg2.time, leg2.end_battery, True))
             for c in self.chargers:
                 to_c = route(order.pickup, c, leg1.end_battery)
                 to_d = route(c, order.dropoff, cap)
                 if to_c is not None and to_d is not None and to_d.end_battery >= need:
                     secs = to_c.time + (cap - to_c.end_battery) * tc + to_d.time
-                    ways.append((("deliver", order.id, c, cap), secs, to_d.end_battery))
-            for task, secs, end_battery in ways:
-                opts.append((before, task, work0, leg1.time, secs, end_battery))
-        opts = tuple(opts)
+                    ways.append((("deliver", order.id, c, cap), secs, to_d.end_battery,
+                                 self._safe_stop(order.pickup, c, to_c)))
+            for task, secs, end_battery, safe1 in ways:
+                (opts if safe0 and safe1 else unsafe).append((before, task, work0, leg1.time, secs, end_battery))
+        opts = tuple(opts or unsafe)                       # keep the margin when we can, never drop the order
         self._opts[key] = opts
         return opts
 
     def best(self, now, order):
         """Same answer as the template's try_order(ctx, day, now, order), plus the score.
-        Returns (tasks, after, t_drop, work, score) or None."""
+        Returns (tasks, after, t_drop, work, score, wait) or None.
+        On dynamic days the score also contains wait_pen * (seconds waiting at the pickup for the release)."""
         at, bat, t = now
-        S, alpha = self.S, self.alpha
+        S, alpha, pen = self.S, self.alpha, self.wait_pen
         best = None
         for before, task, work0, leg1_time, secs, end_battery in self._options(at, bat, order):
             t0 = t + work0
-            t_pick = max(t0 + leg1_time, order.release) + S
+            arrive = t0 + leg1_time
+            wait = order.release - arrive if order.release > arrive else 0
+            t_pick = arrive + wait + S
             t_drop = t_pick + secs + S
             work = work0 + leg1_time + secs + 2 * S
-            score = order.weight * max(0, t_drop - order.deadline) + alpha * work
+            score = order.weight * max(0, t_drop - order.deadline) + alpha * work + pen * wait
             if best is None or score < best[0]:
-                best = (score, before, task, end_battery, t_drop, work)
+                best = (score, before, task, end_battery, t_drop, work, wait)
         if best is None:
             return None
-        score, before, task, end_battery, t_drop, work = best
-        return list(before) + [task], (order.dropoff, end_battery, t_drop), t_drop, work, score
+        score, before, task, end_battery, t_drop, work, wait = best
+        return list(before) + [task], (order.dropoff, end_battery, t_drop), t_drop, work, score, wait
 
 
 def greedy_seqs(ev, robots_now, orders):
@@ -193,6 +233,20 @@ def plan_from_seqs(ev, orders, robots_now, seqs):
             now = r[1]
         plan[rid] = tasks
     return plan
+
+
+def plan_wait(ev, orders, robots_now, seqs):
+    """Total seconds the robots would wait at pickups for releases (our estimate)."""
+    total = 0.0
+    for rid, seq in seqs.items():
+        now = robots_now[rid]
+        for oid in seq:
+            r = ev.best(now, orders[oid])
+            if r is None:
+                break
+            now = r[1]
+            total += r[5]
+    return total
 
 
 def estimate(ev, orders, robots_now, seqs):
@@ -306,24 +360,26 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, min_left, state=None,
-           log_name=None):
+           log_name=None, labels=None):
     """Anneal from every start (restarts spread over them), then choose with ctx.simulate."""
     rng = ctx.rng
+    labels = labels or ["start%d" % i for i in range(len(start_seqs_list))]
     cands = []
-    for s in start_seqs_list:
-        cands.append(("start", s))
+    for lab, s in zip(labels, start_seqs_list):
+        cands.append((lab, s))
     per = max(1, total_iters // max(1, restarts))
-    scored = [(estimate(ev, orders, robots_now, s), s) for s in start_seqs_list]
-    starts_sorted = [s for e, s in sorted(scored, key=lambda x: x[0]) if e < INF] or [start_seqs_list[0]]
+    scored = [(estimate(ev, orders, robots_now, s), lab, s) for lab, s in zip(labels, start_seqs_list)]
+    starts_sorted = [(lab, s) for e, lab, s in sorted(scored, key=lambda x: x[0]) if e < INF] \
+        or [(labels[0], start_seqs_list[0])]
     for k in range(restarts):
         if ctx.time_left() < min_left:
             break
-        s0 = starts_sorted[k % len(starts_sorted)]
+        lab0, s0 = starts_sorted[k % len(starts_sorted)]
         seqs, est, it = anneal(ctx, ev, orders, robots_now, s0, per, min_left, rng,
                                log_name=log_name and "%s (restart %d)" % (log_name, k), log_x0=0)
         if VERBOSE:
             print("V2 restart %d: it=%d estimate=%.0f" % (k, it, est))
-        cands.append(("restart%d" % k, seqs))
+        cands.append(("search from %s" % lab0, seqs))
     # dedupe, then real evaluation
     seen, best = set(), None
     for name, seqs in cands:
@@ -336,11 +392,14 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
             cost = ctx.simulate(plan, state).cost if state is not None else ctx.simulate(plan).cost
         except Exception:
             cost = estimate(ev, orders, robots_now, seqs)
+        rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
         if VERBOSE:
-            print("V2 candidate %s: simulated %.0f" % (name, cost))
-        if best is None or cost < best[0]:
-            best = (cost, plan, seqs)
-    return best
+            print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
+        if best is None or rank < best[3]:
+            best = (cost, plan, seqs, rank, name)
+    if len(_STATS["winners"]) < 1000:
+        _STATS["winners"].append(best[4])
+    return best[:3]
 
 
 # ---------------------------------------------------------------------------------- the two functions you submit
@@ -413,12 +472,14 @@ def _replan(state, event, ctx):
     robots_now = _robots_now(state)
     pending = [state.orders[oid] for oid in state.pending]
     orders = {o.id: o for o in pending}
-    starts = [greedy_seqs(ev, robots_now, pending)]
+    starts, labels = [greedy_seqs(ev, robots_now, pending)], ["rebuild (greedy)"]
     w = _warm_start(ctx, ev, orders, robots_now, REPLAN_MIN_LEFT + 1.0)
     if w is not None:
         starts.append(w)
+        labels.append("repair (old plan)")
     cost, plan, seqs = search(ctx, ev, orders, robots_now, starts,
-                              REPLAN_ITERS_PER_ORDER * max(1, len(pending)), 2, REPLAN_MIN_LEFT, state)
+                              REPLAN_ITERS_PER_ORDER * max(1, len(pending)), 2, REPLAN_MIN_LEFT, state,
+                              labels=labels)
     _PREV["seqs"] = seqs
     return plan
 

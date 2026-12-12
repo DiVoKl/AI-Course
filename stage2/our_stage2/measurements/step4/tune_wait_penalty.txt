@@ -1,0 +1,20 @@
+day               baselineWAIT_PENALTY=0WAIT_PENALTY=0.05WAIT_PENALTY=0.1WAIT_PENALTY=0.2WAIT_PENALTY=0.5
+public 1             13200        14036*         7443          6997          7480          5780 
+public 2             33247        13708          9495         15017         15017         10193 
+public 3             55308        28458          5933          5641          6173          6173 
+public 4              9847         6808          4178          4178          4178          4178 
+public 5             76628        24699         24699         24978         26968         27027 
+public 1009          39070        27112          3235          2628          4766          2381 
+hidden 1             41690        17005         12628         12003         16211         15184 
+hidden 2             86232        57404         39680         35082         47976         41015 
+hidden 3             11053        13508*         9424          9222          5002          6550 
+hidden 4             20940         9975          9050         11412          9269          8884 
+hidden 5             63098        27069         25732         32074         33892         26373 
+hidden 77           117090        32702         24108         20742         24066         20318 
+hidden 78            54160        22398         31210         23033         27609         21899 
+(* = worse than baseline, ! = stranded/missed/violation/crash)
+WAIT_PENALTY=0: total 294881 (baseline 621563, 52.6% lower), worse than baseline on 2/13 days, max sched 18.5s, max replan 2.28s, problems 0 | winners {'search from start0': 11, 'repair (old plan)': 36, 'search from rebuild (greedy)': 66, 'rebuild (greedy)': 15, 'search from repair (old plan)': 73, 'start0': 2}
+WAIT_PENALTY=0.05: total 206816 (baseline 621563, 66.7% lower), worse than baseline on 0/13 days, max sched 20.7s, max replan 3.25s, problems 0 | winners {'search from start0': 12, 'repair (old plan)': 43, 'rebuild (greedy)': 23, 'search from rebuild (greedy)': 52, 'search from repair (old plan)': 72, 'start0': 1}
+WAIT_PENALTY=0.1: total 203007 (baseline 621563, 67.3% lower), worse than baseline on 0/13 days, max sched 19.4s, max replan 3.38s, problems 0 | winners {'search from start0': 11, 'search from rebuild (greedy)': 53, 'search from repair (old plan)': 84, 'repair (old plan)': 32, 'rebuild (greedy)': 21, 'start0': 2}
+WAIT_PENALTY=0.2: total 228606 (baseline 621563, 63.2% lower), worse than baseline on 0/13 days, max sched 19.2s, max replan 2.86s, problems 0 | winners {'search from start0': 12, 'search from repair (old plan)': 78, 'rebuild (greedy)': 22, 'search from rebuild (greedy)': 51, 'repair (old plan)': 39, 'start0': 1}
+WAIT_PENALTY=0.5: total 195956 (baseline 621563, 68.5% lower), worse than baseline on 0/13 days, max sched 16.2s, max replan 3.19s, problems 0 | winners {'search from start0': 12, 'search from repair (old plan)': 69, 'rebuild (greedy)': 25, 'repair (old plan)': 42, 'start0': 1, 'search from rebuild (greedy)': 54}

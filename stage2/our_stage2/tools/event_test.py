@@ -59,13 +59,15 @@ def busiest(day, logs, kind):
     return sorted(cnt, key=lambda x: -cnt[x])
 
 
-def run_day(team_path, router_path, seed, size, mode, extra_events, world_change, rng_seed):
+def run_day(team_path, router_path, seed, size, mode, extra_events, world_change, rng_seed, overrides=None):
     day = fleet.make_day(seed, size, mode)
     day.events = sorted(list(day.events) + extra_events, key=lambda e: (e["time"], e["kind"]))
     dref = [day.data]
     history = [(0, day.data)]
     rmod = load(router_path, "router_%d" % random.random().__hash__())
     mod = load(team_path, "team_%d" % random.random().__hash__())
+    for k, v in (overrides or {}).items():
+        setattr(mod, k, v)
     R = engine.Router(dref, rmod.solve, day.router_budget)
     ctx = engine.Context(day, R, random.Random(rng_seed), engine.Log(), dref)
     ctx._deadline = time.process_time() + 30.0
@@ -112,7 +114,8 @@ def run_day(team_path, router_path, seed, size, mode, extra_events, world_change
     return {"cost": chk["cost"], "ok": chk["ok"], "violations": chk["violations"][:2], "schedule_secs": round(sched, 1),
             "schedule_error": err, "replans": replans, "stranded": res.stranded, "missed": chk["missed"],
             "late": len(chk["late"]), "warnings": res.warnings[:3], "n_warnings": len(res.warnings),
-            "router_errors": R.stats["errors"], "logs": logs}
+            "router_errors": R.stats["errors"], "logs": logs,
+            "winners": list(getattr(mod, "_STATS", {}).get("winners", []))}
 
 
 def scenario(name, base_day, base_logs, t_change):
@@ -165,7 +168,9 @@ def main():
     ap.add_argument("--at", type=float, default=0.35, help="when the change happens, as a share of the day")
     ap.add_argument("--baseline", action="store_true", help="also run the official baseline on the same scenario")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--set", nargs="*", default=[], help="NAME=VALUE constants for OUR file (numbers or True/False)")
     a = ap.parse_args()
+    over = {k: eval(v) for k, v in (x.split("=", 1) for x in a.set)}
     names = SCENARIOS if a.scenarios == ["all"] else a.scenarios
     base_path = os.path.join(TEACH, "baseline_b.py")
     rows = []
@@ -175,7 +180,7 @@ def main():
         t_change = int(a.at * day.day_len) // 10 * 10
         for name in names:
             extra, wc = scenario(name, day, plain["logs"], t_change)
-            r = run_day(a.team_file, a.router, seed, a.size, a.mode, extra, wc, seed * 1000)
+            r = run_day(a.team_file, a.router, seed, a.size, a.mode, extra, wc, seed * 1000, over)
             b = run_day(base_path, a.router, seed, a.size, a.mode, extra, wc, 0) if a.baseline else None
             mx = max([x["secs"] for x in r["replans"]] or [0])
             bad = [x for x in r["replans"] if x["error"]]

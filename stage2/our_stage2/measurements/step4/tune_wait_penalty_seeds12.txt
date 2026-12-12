@@ -1,0 +1,18 @@
+day               baselineWAIT_PENALTY=0.1WAIT_PENALTY=0.3WAIT_PENALTY=0.5
+public 1             13200         6701          6944          6096 
+public 2             33247        13699          9536         11208 
+public 3             55308         5874          6173          6173 
+public 4              9847         4178          4178          4178 
+public 5             76628        25863         24978         24978 
+public 1009          39070         2227          3573          3096 
+hidden 1             41690        14722         17488         16345 
+hidden 2             86232        41929         43537         43352 
+hidden 3             11053        10520         15752*        13607*
+hidden 4             20940        12050          8290         10332 
+hidden 5             63098        29045         26041         27316 
+hidden 77           117090        32243         29336         30315 
+hidden 78            54160        23419         22512         22098 
+(mean over rng offsets [1, 2]; * = worse than baseline, ! = stranded/missed/violation/crash)
+WAIT_PENALTY=0.1: total 222470 (baseline 621563, 64.2% lower), worse than baseline on 1/13 days, max sched 17.9s, max replan 3.19s, problems 0 | winners {'search from start0': 23, 'search from rebuild (greedy)': 109, 'search from repair (old plan)': 145, 'rebuild (greedy)': 43, 'repair (old plan)': 83, 'start0': 3}
+WAIT_PENALTY=0.3: total 218338 (baseline 621563, 64.9% lower), worse than baseline on 1/13 days, max sched 18.2s, max replan 2.94s, problems 0 | winners {'search from start0': 25, 'search from repair (old plan)': 154, 'search from rebuild (greedy)': 106, 'rebuild (greedy)': 38, 'repair (old plan)': 82, 'start0': 1}
+WAIT_PENALTY=0.5: total 219092 (baseline 621563, 64.8% lower), worse than baseline on 2/13 days, max sched 19.5s, max replan 3.59s, problems 0 | winners {'search from start0': 24, 'search from rebuild (greedy)': 118, 'rebuild (greedy)': 39, 'repair (old plan)': 73, 'start0': 2, 'search from repair (old plan)': 150}

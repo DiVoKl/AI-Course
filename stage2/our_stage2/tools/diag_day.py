@@ -39,7 +39,7 @@ def run(size, seed, rng_seed, budget):
     for r in day.robots:
         now = (r.start, r.battery, 0)
         for oid in seqs.get(r.id, []):
-            tasks, now, t_drop, work, score = ev.best(now, orders[oid])
+            tasks, now, t_drop, work, score = ev.best(now, orders[oid])[:5]
             est[oid] = (r.id, t_drop, tasks)
             est_late += orders[oid].weight * max(0, t_drop - orders[oid].deadline)
             est_work += work
