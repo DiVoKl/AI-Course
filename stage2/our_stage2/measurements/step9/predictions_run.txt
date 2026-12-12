@@ -1,0 +1,47 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static
+   cost 1746.45    late orders 2   missed 0   stranded robots 0   charger queues 187 s
+   schedule() 10.0 s | router: 115310 requests, 111852 cache hits, 3432 solver runs, 482 'no route', 0 ERRORS | what-if simulations 2
+   baseline cost 4686.65 -> yours is 63% lower | best known 2070.4 | you got 112% of the way from the baseline to the best known
+
+=== public day 1, dynamic
+   cost 8029.9     late orders 6   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 3.5 s | router: 180776 requests, 178316 cache hits, 2426 solver runs, 362 'no route', 0 ERRORS | what-if simulations 30
+   replan(): 9 calls, max 0.94 s
+   baseline cost 13200.15 -> yours is 39% lower
+
+=== public day 2, static
+   cost 2685.85    late orders 4   missed 0   stranded robots 0   charger queues 400 s
+   schedule() 9.7 s | router: 114953 requests, 110945 cache hits, 3972 solver runs, 677 'no route', 0 ERRORS | what-if simulations 3
+   baseline cost 8557.95 -> yours is 69% lower | best known 2495.3 | you got 97% of the way from the baseline to the best known
+
+=== public day 2, dynamic
+   cost 7814.8     late orders 7   missed 0   stranded robots 0   charger queues 192 s
+   schedule() 3.3 s | router: 149337 requests, 146526 cache hits, 2778 solver runs, 482 'no route', 0 ERRORS | what-if simulations 28
+   replan(): 10 calls, max 0.66 s
+   baseline cost 33247.0 -> yours is 76% lower
+
+=== public day 3, static
+   cost 962.45     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 9.5 s | router: 116929 requests, 113595 cache hits, 3230 solver runs, 516 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 2644.65 -> yours is 64% lower | best known 976.4 | you got 101% of the way from the baseline to the best known
+
+=== public day 3, dynamic
+   cost 5331.3     late orders 6   missed 0   stranded robots 0   charger queues 155 s
+   schedule() 2.5 s | router: 68967 requests, 66884 cache hits, 2008 solver runs, 317 'no route', 0 ERRORS | what-if simulations 25
+   replan(): 10 calls, max 0.31 s
+   baseline cost 55307.5 -> yours is 90% lower
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on these 3 days together you got 101%  ->  MET
+
+=== predictions vs measurements (cost)
+  1:static: predicted 2200, measured 1746  (measured/predicted = 0.79) within 30%
+  1:dynamic: predicted 13000, measured 8030  (measured/predicted = 0.62) OFF by more than 30% - explain in the report
+  2:static: predicted 2500, measured 2686  (measured/predicted = 1.07) within 30%
+  2:dynamic: predicted 13000, measured 7815  (measured/predicted = 0.60) OFF by more than 30% - explain in the report
+  3:static: predicted 1000, measured 962  (measured/predicted = 0.96) within 30%
+  3:dynamic: predicted 27000, measured 5331  (measured/predicted = 0.20) OFF by more than 30% - explain in the report
+
+results written to measurements/step9/results_predictions.json
