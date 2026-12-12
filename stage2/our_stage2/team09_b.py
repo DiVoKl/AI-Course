@@ -27,6 +27,8 @@ What changed compared with proto_b.py (see the review for the reasons):
      294,881 -> 203,007, and no day worse than the baseline any more (before: public 1 and hidden 3 were).
   8. CHARGER MARGIN. A robot we send to a charger must arrive able to reach another charger too, so a charger
      that disappears during the day (world_change) does not strand it. Cost-neutral on normal days.
+  9. CROSS-EXCHANGE move (static days only): swap the tails of two robots' lists. Fixes a search failure found
+     with the oracle (tiny day 5) and lowers the 13 static days' total by ~5%; on dynamic days it measured worse.
 """
 import math
 
@@ -51,6 +53,10 @@ _STATS = {"winners": []}            # which candidate won each search (for measu
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
 # being stranded there. Options that break the margin are used only when no option keeps it (missing an order
 # costs 7200 x weight; a charger disappearing is rare).
+# Cross-exchange move: swap the tails of two robots' lists (both cuts at 0 = swap the whole lists). Lets the search
+# move several orders between robots in one step, through no worse intermediate plan (tiny day 5, step 5).
+# Static days only: 13 static days x 2 seeds -4.6% / -6.1%; 13 dynamic days x 3 seeds +7% (measurements/step5).
+CROSS_P = 0.1
 CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
 
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
@@ -71,7 +77,9 @@ class Evaluator:
         self.chargers = list(ctx.campus.chargers)
         self.S = day.service_time
         self.alpha = day.alpha
-        self.wait_pen = WAIT_PENALTY if getattr(day, "mode", "static") == "dynamic" else 0.0
+        dynamic = getattr(day, "mode", "static") == "dynamic"
+        self.wait_pen = WAIT_PENALTY if dynamic else 0.0
+        self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
         self._reserve2 = {}
         self._opts = {}
@@ -257,12 +265,23 @@ def estimate(ev, orders, robots_now, seqs):
 
 
 # ---------------------------------------------------------------------------------- annealing
-def _propose(rng, seqs, rids):
+def _propose(rng, seqs, rids, cross_p=0.0):
     """Returns {rid: (new_seq, first_changed_index)} or None."""
     k = rng.random()
     nonempty = [r for r in rids if seqs[r]]
     if not nonempty:
         return None
+    if cross_p > 0:
+        if k < cross_p and len(rids) >= 2:                  # cross-exchange: swap the tails of two robots' lists
+            a = rng.choice(nonempty)
+            b = rng.choice([r for r in rids if r != a])
+            i, j = rng.randrange(len(seqs[a]) + 1), rng.randrange(len(seqs[b]) + 1)
+            if i == len(seqs[a]) and j == len(seqs[b]):
+                return None                                 # both tails empty: nothing changes
+            sa = seqs[a][:i] + seqs[b][j:]
+            sb = seqs[b][:j] + seqs[a][i:]
+            return {a: (sa, i), b: (sb, j)}
+        k = (k - cross_p) / (1 - cross_p) if k >= cross_p else k / cross_p   # keep the old moves' proportions
     if k < 0.45:                                            # relocate one order
         a = rng.choice(nonempty)
         i = rng.randrange(len(seqs[a]))
@@ -337,7 +356,7 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
         if (it & 255) == 0 and ctx.time_left() < min_left:
             break                                           # safety net only; normally never reached
         T = T0 * (1 - it / iters) + 1e-3                    # depends on the iteration, not on the clock
-        prop = _propose(rng, {r: tracks[r].seq for r in rids}, rids)
+        prop = _propose(rng, {r: tracks[r].seq for r in rids}, rids, ev.cross_p)
         if prop is None:
             continue
         new_tracks, delta = {}, 0.0

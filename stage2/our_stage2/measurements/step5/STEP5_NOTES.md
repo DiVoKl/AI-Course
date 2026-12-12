@@ -41,3 +41,9 @@ python ../teachers_stage2/grader_b.py <copy with CHARGER_MARGIN = False> --route
    the two robots' lists swapped. Our own estimate rates the oracle's plan better (366.30 vs 378.80, exact here –
    no queues), but reaching it needs 2-3 single-order moves through worse plans, which the annealing does not make.
    Proposed fix for step 3: a "cross-exchange" move (swap the tails of two robots' lists; cut at 0 = swap whole lists).
+
+## Follow-up: cross-exchange move (step 3 change, triggered by day 5)
+
+Tiny day 5: 378.80 -> 366.30 (= oracle) with margin off; 366.90 -> 366.30 with margin on; the other 9 tiny days are
+unchanged (`tiny_oracle_cross.txt`). On full days it helps static days (-4.6% / -6.1% over 13 days, 2 rng runs) and
+hurts dynamic days (+14% / +3.7%, 3 rng runs), so it is used on static days only (`cross_*.txt`, `final_public.txt`).
