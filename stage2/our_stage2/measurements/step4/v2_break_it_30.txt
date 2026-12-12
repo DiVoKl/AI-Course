@@ -1,0 +1,32 @@
+try  0 seed 7000 {"robots": 4, "orders": 10, "tightness": 1.0, "downs": 1, "campus": {"cap": 80, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok
+try  1 seed 7001 {"robots": 3, "orders": 25, "tightness": 1.5, "downs": 0, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok
+try  2 seed 7002 {"robots": 6, "orders": 10, "tightness": 0.7, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok
+try  3 seed 7003 {"robots": 3, "orders": 35, "tightness": 0.4, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok
+try  4 seed 7004 {"robots": 2, "orders": 18, "tightness": 0.4, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok
+try  5 seed 7005 {"robots": 3, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok
+try  6 seed 7006 {"robots": 6, "orders": 35, "tightness": 0.4, "downs": 2, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try  7 seed 7007 {"robots": 3, "orders": 10, "tightness": 0.4, "downs": 2, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try  8 seed 7008 {"robots": 2, "orders": 25, "tightness": 1.5, "downs": 0, "campus": {"cap": 80, "charger_frac": 0.08, "one_way_frac": 0.15}} -> ok
+try  9 seed 7009 {"robots": 3, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.0}} -> ok
+try 10 seed 7010 {"robots": 3, "orders": 35, "tightness": 0.4, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try 11 seed 7011 {"robots": 2, "orders": 10, "tightness": 0.7, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok
+try 12 seed 7012 {"robots": 4, "orders": 18, "tightness": 0.7, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok
+try 13 seed 7013 {"robots": 4, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok
+try 14 seed 7014 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok
+try 15 seed 7015 {"robots": 3, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 80, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try 16 seed 7016 {"robots": 3, "orders": 35, "tightness": 1.0, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok
+try 17 seed 7017 {"robots": 6, "orders": 35, "tightness": 0.7, "downs": 0, "campus": {"cap": 80, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok
+try 18 seed 7018 {"robots": 6, "orders": 10, "tightness": 1.5, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok
+try 19 seed 7019 {"robots": 2, "orders": 25, "tightness": 1.5, "downs": 0, "campus": {"cap": 80, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok
+try 20 seed 7020 {"robots": 6, "orders": 18, "tightness": 0.7, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok
+try 21 seed 7021 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.0}} -> ok
+try 22 seed 7022 {"robots": 6, "orders": 25, "tightness": 1.5, "downs": 0, "campus": {"cap": 60, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok
+try 23 seed 7023 {"robots": 3, "orders": 25, "tightness": 0.7, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok
+try 24 seed 7024 {"robots": 2, "orders": 35, "tightness": 0.4, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try 25 seed 7025 {"robots": 2, "orders": 18, "tightness": 0.4, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok
+try 26 seed 7026 {"robots": 3, "orders": 10, "tightness": 0.7, "downs": 0, "campus": {"cap": 60, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok
+try 27 seed 7027 {"robots": 4, "orders": 10, "tightness": 1.0, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok
+try 28 seed 7028 {"robots": 4, "orders": 10, "tightness": 0.4, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok
+try 29 seed 7029 {"robots": 2, "orders": 10, "tightness": 0.4, "downs": 0, "campus": {"cap": 80, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok
+
+No failure in 30 tries. Think about what the other team's design ignores, and try --params.
