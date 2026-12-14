@@ -1,0 +1,36 @@
+try  0 seed 9000 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 1, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 2142.85, sched 0.9s, max replan 0.27s)
+Process Process-3:
+Traceback (most recent call last):
+  File "C:\Users\igal1\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\igal1\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\igal1\OneDrive\Documents\GitHub\AI-Course\stage2\our_stage2\tools\break_safe.py", line 21, in _make
+    fleet.make_day(seed, "public", "dynamic", params)
+  File "C:\Users\igal1\OneDrive\Documents\GitHub\AI-Course\stage2\teachers_stage2\fleet.py", line 148, in make_day
+    starts[i] = min((x for x in okset if x not in starts), key=lambda x: (math.dist(d.pos[x], d.pos[b]), x))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+try  1 seed 9001 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> NOT A VALID DAY (the course generator cannot make it)
+try  2 seed 9002 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 2, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 716.15, sched 0.6s, max replan 0.14s)
+try  3 seed 9003 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 2, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 1896.2, sched 0.8s, max replan 0.23s)
+try  4 seed 9004 {"robots": 6, "orders": 10, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 3012.0, sched 0.4s, max replan 0.02s)
+try  5 seed 9005 {"robots": 6, "orders": 10, "tightness": 0.4, "downs": 1, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 295.0, sched 0.2s, max replan 0.05s)
+Process Process-12:
+Traceback (most recent call last):
+  File "C:\Users\igal1\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\igal1\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\igal1\OneDrive\Documents\GitHub\AI-Course\stage2\our_stage2\tools\break_safe.py", line 21, in _make
+    fleet.make_day(seed, "public", "dynamic", params)
+  File "C:\Users\igal1\OneDrive\Documents\GitHub\AI-Course\stage2\teachers_stage2\fleet.py", line 148, in make_day
+    starts[i] = min((x for x in okset if x not in starts), key=lambda x: (math.dist(d.pos[x], d.pos[b]), x))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+try  6 seed 9006 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> NOT A VALID DAY (the course generator cannot make it)
+try  7 seed 9007 {"robots": 6, "orders": 35, "tightness": 0.4, "downs": 0, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 3865.1, sched 1.9s, max replan 0.48s)
+try  8 seed 9008 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 9241.25, sched 0.7s, max replan 0.17s)
+try  9 seed 9009 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 1380.15, sched 0.5s, max replan 0.06s)
+
+0 broken

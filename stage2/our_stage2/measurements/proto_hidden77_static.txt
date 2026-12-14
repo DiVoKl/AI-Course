@@ -1,0 +1,12 @@
+team file proto_b.py, robots drive with team09.py
+PROTO it=7064 greedy=14547 search=8600
+
+=== hidden day 77, static
+   cost 8599.7     late orders 11  missed 0   stranded robots 0   charger queues 1654 s
+   schedule() 24.0 s | router: 43882976 requests, 43877127 cache hits, 5793 solver runs, 1160 'no route', 0 ERRORS | what-if simulations 2
+   baseline cost 14547.3 -> yours is 41% lower | best known 6790.0 | you got 77% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 25% of the way from the baseline to the best known (static days)
+    on this day you got 77%  ->  MET
+
+results written to results_proto_b.json

@@ -1,0 +1,730 @@
+[
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 1,
+  "overrides": {},
+  "cost": 4686.65,
+  "late": 7,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 1.2,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 2,
+  "overrides": {},
+  "cost": 8557.95,
+  "late": 7,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 1.8,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 3,
+  "overrides": {},
+  "cost": 2644.65,
+  "late": 4,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 1.2,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 4,
+  "overrides": {},
+  "cost": 5219.65,
+  "late": 7,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 1.8,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 5,
+  "overrides": {},
+  "cost": 42686.4,
+  "late": 15,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 2.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "public",
+  "seed": 1009,
+  "overrides": {},
+  "cost": 828.45,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 0.4,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 1,
+  "overrides": {},
+  "cost": 5658.3,
+  "late": 8,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 3.9,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 2,
+  "overrides": {},
+  "cost": 41024.3,
+  "late": 17,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 4.6,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 3,
+  "overrides": {},
+  "cost": 3759.8,
+  "late": 7,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 3.4,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 4,
+  "overrides": {},
+  "cost": 6528.6,
+  "late": 9,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 3.2,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 5,
+  "overrides": {},
+  "cost": 29048.0,
+  "late": 22,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 6.5,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 77,
+  "overrides": {},
+  "cost": 14547.3,
+  "late": 16,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 5.3,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "baseline",
+  "size": "hidden",
+  "seed": 78,
+  "overrides": {},
+  "cost": 16277.2,
+  "late": 10,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 4.8,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": []
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 1,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 1770.45,
+  "late": 2,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 10.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 2,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 2712.25,
+  "late": 5,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 9.3,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 3,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 975.8,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 9.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 4,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 2463.05,
+  "late": 2,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 10.3,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 5,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 12016.05,
+  "late": 8,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 6.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 1009,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 707.5,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 8.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 1,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 2463.6,
+  "late": 3,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 23.4,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 2,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 18007.05,
+  "late": 14,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 22.7,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 3,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 2107.25,
+  "late": 1,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 21.4,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 4,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 2268.8,
+  "late": 2,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 22.7,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 5,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 14208.7,
+  "late": 12,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 25.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 77,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 5490.05,
+  "late": 9,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 22.8,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 78,
+  "overrides": {
+   "CROSS_P": 0.0
+  },
+  "cost": 5086.7,
+  "late": 6,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 25.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 1,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 1746.45,
+  "late": 2,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 10.2,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 2,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 2685.85,
+  "late": 4,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 9.4,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 3,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 962.45,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 9.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 4,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 2230.3,
+  "late": 2,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 10.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 5,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 12016.05,
+  "late": 8,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 6.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "public",
+  "seed": 1009,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 707.5,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 8.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 1,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 2101.75,
+  "late": 1,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 23.8,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 2,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 18165.1,
+  "late": 13,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 21.9,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 3,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 2348.35,
+  "late": 1,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 21.1,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 4,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 1876.0,
+  "late": 0,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 22.3,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 5,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 13288.45,
+  "late": 15,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 25.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 77,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 4457.65,
+  "late": 9,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 22.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ },
+ {
+  "team": "team09_b.py",
+  "size": "hidden",
+  "seed": 78,
+  "overrides": {
+   "CROSS_P": 0.1
+  },
+  "cost": 4480.6,
+  "late": 5,
+  "stranded": [],
+  "missed": [],
+  "warnings": 0,
+  "ok": true,
+  "sched": 25.0,
+  "replan_max": 0,
+  "replan_crash": 0,
+  "winners": [
+   "search from start0"
+  ]
+ }
+]

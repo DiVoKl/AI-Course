@@ -1,0 +1,21 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 4, dynamic
+   cost 6807.6     late orders 6   missed 0   stranded robots 0   charger queues 735 s
+   schedule() 3.1 s | router: 88323 requests, 85786 cache hits, 2504 solver runs, 471 'no route', 0 ERRORS | what-if simulations 25
+   replan(): 11 calls, max 0.64 s
+   baseline cost 9846.95 -> yours is 31% lower
+
+=== public day 5, dynamic
+   cost 24699.45   late orders 10  missed 0   stranded robots 0   charger queues 132 s
+   schedule() 2.2 s | router: 149956 requests, 148417 cache hits, 1501 solver runs, 226 'no route', 0 ERRORS | what-if simulations 34
+   replan(): 11 calls, max 0.70 s
+   baseline cost 76628.2 -> yours is 68% lower
+
+=== public day 1009, dynamic
+   cost 27112.4    late orders 10  missed 0   stranded robots 0   charger queues 40 s
+   schedule() 4.7 s | router: 649974 requests, 645948 cache hits, 3930 solver runs, 776 'no route', 0 ERRORS | what-if simulations 33
+   replan(): 9 calls, max 1.75 s
+   baseline cost 39070.15 -> yours is 31% lower
+
+results written to results_v2_public_dynamic_more.json

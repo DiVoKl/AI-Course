@@ -1,0 +1,4 @@
+tiny day 5, CROSS_P 0.0, margin False: cost 378.80 (oracle 366.30)
+tiny day 5, CROSS_P 0.0, margin True : cost 366.90 (oracle 366.30)
+tiny day 5, CROSS_P 0.1, margin False: cost 366.30 (oracle 366.30)
+tiny day 5, CROSS_P 0.1, margin True : cost 366.30 (oracle 366.30)

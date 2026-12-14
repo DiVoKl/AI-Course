@@ -1,0 +1,3 @@
+public day 1 static, 35 orders: cost 39357, 14 late orders, 0 more than 2 h late [] -> delivering them cost 0 more than missing them would
+public day 2 static, 35 orders: cost 64224, 16 late orders, 2 more than 2 h late [(25, 1, 7803), (13, 1, 9945)] -> delivering them cost 3348 more than missing them would
+public day 3 static, 35 orders: cost 27546, 16 late orders, 0 more than 2 h late [] -> delivering them cost 0 more than missing them would

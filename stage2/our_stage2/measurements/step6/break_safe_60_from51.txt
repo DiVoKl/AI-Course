@@ -1,0 +1,11 @@
+try 51 seed 8051 {"robots": 3, "orders": 35, "tightness": 0.4, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> NOT A VALID DAY (the course generator cannot make it)
+try 52 seed 8052 {"robots": 2, "orders": 35, "tightness": 1.0, "downs": 0, "campus": {"cap": 40, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 267767.6, sched 7.6s, max replan 2.98s)
+try 53 seed 8053 {"robots": 2, "orders": 18, "tightness": 1.5, "downs": 1, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 9183.25, sched 5.1s, max replan 0.75s)
+try 54 seed 8054 {"robots": 4, "orders": 25, "tightness": 1.0, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 20257.75, sched 8.4s, max replan 1.89s)
+try 55 seed 8055 {"robots": 6, "orders": 35, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 2610.0, sched 1.9s, max replan 0.34s)
+try 56 seed 8056 {"robots": 3, "orders": 25, "tightness": 0.7, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 37190.55, sched 3.4s, max replan 0.86s)
+try 57 seed 8057 {"robots": 6, "orders": 10, "tightness": 0.7, "downs": 2, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.0}} -> ok  (cost 1875.7, sched 4.0s, max replan 0.45s)
+try 58 seed 8058 {"robots": 6, "orders": 10, "tightness": 1.5, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 520.45, sched 2.1s, max replan 0.95s)
+try 59 seed 8059 {"robots": 2, "orders": 25, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 49356.4, sched 1.6s, max replan 0.38s)
+
+0 broken

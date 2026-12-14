@@ -1,0 +1,10 @@
+day 1 order 15 1->58: best charger 2 -> dropoff uses 8 units, dropoff -> nearest charger 8 units, total 16 | cap 60 ok, cap 42 ok
+day 3 order 8 5->48: best charger 39 -> dropoff uses 4 units, dropoff -> nearest charger 6 units, total 10 | cap 60 ok, cap 42 ok
+day 3 order 11 25->8: best charger 15 -> dropoff uses 13 units, dropoff -> nearest charger 12 units, total 25 | cap 60 ok, cap 42 ok
+
+Follow-up (Evaluator at t=6390, day 1, cap 42): order 15 has 0 options from chargers 26 and 2.
+Reason: the PICKUP (building 1) is the problem, not the dropoff: charger 2 -> building 1 costs 28 units
+(arrive with 14 of 42), and from building 1 no charger is reachable with 14 units, while going straight to the
+dropoff 58 costs 40. With cap 42 the order cannot be served without a robot getting stuck; with cap 60 it can.
+fleet.serviceable() only creates orders reachable-and-back within 75% of the ORIGINAL battery, so this test
+(cap cut to 70% mid-day) creates impossible orders. Not a bug in team09_b; the missed orders are unavoidable.

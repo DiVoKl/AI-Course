@@ -1,0 +1,20 @@
+
+=== campus seed 77   (call budget per query: 1200)
+  query 0: returned    calls=84     time= 0.02s  cost 1208 vs optimal 1208 (x1.000) OK
+  query 1: returned    calls=51     time= 0.02s  cost 893 vs optimal 893 (x1.000) OK
+  query 2: returned    calls=44     time= 0.02s  cost 881 vs optimal 881 (x1.000) OK
+  query 3: returned    calls=46     time= 0.02s  cost 890 vs optimal 890 (x1.000) OK
+  query 4: returned    calls=58     time= 0.02s  cost 1036 vs optimal 1036 (x1.000) OK
+  passed 5/5, mean calls 57
+  heuristic check: no overestimates in 150 sampled states
+
+=== campus seed 78   (call budget per query: 1200)
+  query 0: returned    calls=53     time= 0.02s  cost 1079 vs optimal 1079 (x1.000) OK
+  query 1: returned    calls=41     time= 0.01s  cost 910 vs optimal 910 (x1.000) OK
+  query 2: returned    calls=78     time= 0.02s  cost 1232 vs optimal 1232 (x1.000) OK
+  query 3: returned    calls=47     time= 0.01s  cost 723 vs optimal 723 (x1.000) OK
+  query 4: returned    calls=39     time= 0.01s  cost 766 vs optimal 766 (x1.000) OK
+  passed 5/5, mean calls 52
+  heuristic check: no overestimates in 150 sampled states
+
+results written to out/grader_hidden_team09.json

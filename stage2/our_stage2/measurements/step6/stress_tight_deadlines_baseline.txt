@@ -1,0 +1,30 @@
+team file baseline_b.py, robots drive with team09.py
+
+=== public day 1, static {"tightness": 0.4}
+   cost 10769.4    late orders 11  missed 0   stranded robots 0   charger queues 255 s
+   schedule() 1.7 s | router: 7711 requests, 6340 cache hits, 1360 solver runs, 200 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 1, dynamic {"tightness": 0.4}
+   cost 33322.75   late orders 15  missed 0   stranded robots 0   charger queues 833 s
+   schedule() 0.9 s | router: 29787 requests, 28283 cache hits, 1479 solver runs, 232 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 9 calls, max 0.30 s
+
+=== public day 2, static {"tightness": 0.4}
+   cost 17975.2    late orders 15  missed 0   stranded robots 0   charger queues 114 s
+   schedule() 2.1 s | router: 7698 requests, 6161 cache hits, 1531 solver runs, 272 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 2, dynamic {"tightness": 0.4}
+   cost 43274.05   late orders 15  missed 0   stranded robots 0   charger queues 140 s
+   schedule() 1.1 s | router: 34663 requests, 33070 cache hits, 1570 solver runs, 271 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.17 s
+
+=== public day 3, static {"tightness": 0.4}
+   cost 12300.85   late orders 9   missed 0   stranded robots 0   charger queues 672 s
+   schedule() 1.5 s | router: 7707 requests, 6218 cache hits, 1449 solver runs, 208 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 3, dynamic {"tightness": 0.4}
+   cost 57233.75   late orders 12  missed 0   stranded robots 0   charger queues 434 s
+   schedule() 0.6 s | router: 27979 requests, 26414 cache hits, 1516 solver runs, 240 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.16 s
+
+results written to measurements/step6/results_stress_tight_deadlines_baseline.json

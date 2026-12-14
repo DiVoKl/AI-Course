@@ -1,0 +1,3 @@
+building 43, robot 0 (order 3 dropoff): faulty reserve = 7, real reserve (router) = 12, battery left = 7
+building 40, robot 2 (order 4 dropoff): faulty reserve = 3, real reserve (router) = 15, battery left = 3
+all 53 non-charger buildings: faulty reserve below the real one on 48; average real/faulty = 1.61

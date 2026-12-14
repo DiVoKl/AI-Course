@@ -1,0 +1,53 @@
+team file team09_b_nomargin.py, robots drive with team09.py
+
+=== public day 1, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 353.65     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.2 s | router: 5447 requests, 5018 cache hits, 424 solver runs, 69 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 353.65000000000003  -> your cost is x1.000 of it
+
+=== public day 2, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 256.75     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.4 s | router: 5868 requests, 5321 cache hits, 535 solver runs, 78 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 256.75  -> your cost is x1.000 of it
+
+=== public day 3, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 345.45     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.6 s | router: 5736 requests, 5160 cache hits, 566 solver runs, 45 'no route', 0 ERRORS | what-if simulations 2
+   your oracle says the best cost is 345.45000000000005  -> your cost is x1.000 of it
+
+=== public day 4, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 360.7      late orders 0   missed 0   stranded robots 0   charger queues 343 s
+   schedule() 1.3 s | router: 4117 requests, 3565 cache hits, 552 solver runs, 112 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 360.70000000000005  -> your cost is x1.000 of it
+
+=== public day 5, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 378.8      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.4 s | router: 6009 requests, 5463 cache hits, 532 solver runs, 64 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 366.3  -> your cost is x1.034 of it
+
+=== public day 6, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 288.75     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.3 s | router: 6799 requests, 6191 cache hits, 604 solver runs, 118 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 288.75  -> your cost is x1.000 of it
+
+=== public day 7, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 272.1      late orders 0   missed 0   stranded robots 0   charger queues 56 s
+   schedule() 1.4 s | router: 7083 requests, 6520 cache hits, 551 solver runs, 48 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 272.1  -> your cost is x1.000 of it
+
+=== public day 8, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 330.3      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.4 s | router: 7232 requests, 6673 cache hits, 542 solver runs, 70 'no route', 0 ERRORS | what-if simulations 3
+   your oracle says the best cost is 330.3  -> your cost is x1.000 of it
+
+=== public day 9, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 370.8      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.4 s | router: 7080 requests, 6408 cache hits, 667 solver runs, 172 'no route', 0 ERRORS | what-if simulations 1
+   your oracle says the best cost is 370.8  -> your cost is x1.000 of it
+
+=== public day 10, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 265.9      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.5 s | router: 8035 requests, 7405 cache hits, 626 solver runs, 109 'no route', 0 ERRORS | what-if simulations 2
+   your oracle says the best cost is 265.90000000000003  -> your cost is x1.000 of it
+
+results written to measurements/step5/results_tiny_oracle_nomargin.json

@@ -1,0 +1,9 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 3, dynamic {"campus": {"charger_frac": 0.05}}
+   cost 3147.1     late orders 2   missed 0   stranded robots 0   charger queues 299 s
+   schedule() 1.7 s | router: 37635 requests, 36413 cache hits, 1196 solver runs, 300 'no route', 0 ERRORS | what-if simulations 28
+   replan(): 7 calls, max 0.17 s
+   3 runs: mean 3147, min 3147, max 3147, stdev 0
+
+results written to measurements/step6/results_few_chargers_day3_runs3.json

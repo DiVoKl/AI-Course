@@ -1,0 +1,1 @@
+84 campuses, 840 queries, 12600 heuristic states, 0 mismatches, 21.3s

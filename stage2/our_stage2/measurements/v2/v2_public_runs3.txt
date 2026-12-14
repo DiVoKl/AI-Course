@@ -1,0 +1,45 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static
+   cost 2432.15    late orders 3   missed 0   stranded robots 0   charger queues 536 s
+   schedule() 11.6 s | router: 91561 requests, 88597 cache hits, 2940 solver runs, 421 'no route', 0 ERRORS | what-if simulations 3
+   3 runs: mean 2170, min 2039, max 2432, stdev 227
+   baseline cost 4686.65 -> yours is 54% lower | best known 2070.4 | you got 96% of the way from the baseline to the best known
+
+=== public day 1, dynamic
+   cost 14036.45   late orders 12  missed 0   stranded robots 0   charger queues 376 s
+   schedule() 4.0 s | router: 133669 requests, 131264 cache hits, 2370 solver runs, 357 'no route', 0 ERRORS | what-if simulations 29
+   replan(): 9 calls, max 0.72 s
+   3 runs: mean 14036, min 14036, max 14036, stdev 0
+   baseline cost 13200.15 -> yours is 6% HIGHER
+
+=== public day 2, static
+   cost 2495.3     late orders 4   missed 0   stranded robots 0   charger queues 233 s
+   schedule() 11.4 s | router: 106677 requests, 102870 cache hits, 3770 solver runs, 606 'no route', 0 ERRORS | what-if simulations 3
+   3 runs: mean 2495, min 2495, max 2495, stdev 0
+   baseline cost 8557.95 -> yours is 71% lower | best known 2495.3 | you got 100% of the way from the baseline to the best known
+
+=== public day 2, dynamic
+   cost 13708.0    late orders 7   missed 0   stranded robots 0   charger queues 176 s
+   schedule() 3.5 s | router: 136741 requests, 134013 cache hits, 2692 solver runs, 427 'no route', 0 ERRORS | what-if simulations 31
+   replan(): 10 calls, max 0.50 s
+   3 runs: mean 13131, min 11991, max 13708, stdev 987
+   baseline cost 33247.0 -> yours is 60% lower
+
+=== public day 3, static
+   cost 975.8      late orders 0   missed 0   stranded robots 0   charger queues 211 s
+   schedule() 11.3 s | router: 111440 requests, 108157 cache hits, 3180 solver runs, 499 'no route', 0 ERRORS | what-if simulations 4
+   3 runs: mean 967, min 962, max 976, stdev 8
+   baseline cost 2644.65 -> yours is 63% lower | best known 976.4 | you got 101% of the way from the baseline to the best known
+
+=== public day 3, dynamic
+   cost 28457.65   late orders 9   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 3.1 s | router: 124004 requests, 121645 cache hits, 2283 solver runs, 372 'no route', 0 ERRORS | what-if simulations 27
+   replan(): 10 calls, max 0.89 s
+   3 runs: mean 28458, min 28458, max 28458, stdev 0
+   baseline cost 55307.5 -> yours is 48% lower
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on these 3 days together you got 99%  ->  MET
+
+results written to results_v2_public_runs3.json

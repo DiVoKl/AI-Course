@@ -1,60 +1,73 @@
 {
     // Run these from the "Run and Debug" panel (Ctrl+Shift+D) or with F5.
-    // The ▶ "Run Python File" button ignores this file and runs grader.py with no arguments,
-    // which fails with "the following arguments are required: team_file".
+    // Our files are in stage1/our_stage1; the lecturer's files stay untouched in stage1/teachers_stage1.
+    // grader.py / break_it.py there import "stage1.teachers_stage1.campus", so the repo root goes on PYTHONPATH.
     "version": "0.2.0",
     "configurations": [
         {
             "name": "Grader: public campuses 1-5",
             "type": "debugpy",
             "request": "launch",
-            "program": "grader.py",
-            "args": ["team09.py", "--seeds", "1", "2", "3", "4", "5"],
-            "cwd": "${workspaceFolder}/stage1",
+            "program": "${workspaceFolder}/stage1/teachers_stage1/grader.py",
+            "args": ["team09.py", "--seeds", "1", "2", "3", "4", "5", "--predictions", "predictions.json"],
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
+            "env": {"PYTHONPATH": "${workspaceFolder}"},
             "console": "integratedTerminal"
         },
         {
             "name": "Grader: personal campus 1009",
             "type": "debugpy",
             "request": "launch",
-            "program": "grader.py",
+            "program": "${workspaceFolder}/stage1/teachers_stage1/grader.py",
             "args": ["team09.py", "--seeds", "1009"],
-            "cwd": "${workspaceFolder}/stage1",
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
+            "env": {"PYTHONPATH": "${workspaceFolder}"},
             "console": "integratedTerminal"
         },
         {
             "name": "Grader: hidden campuses 77 78",
             "type": "debugpy",
             "request": "launch",
-            "program": "grader.py",
+            "program": "${workspaceFolder}/stage1/teachers_stage1/grader.py",
             "args": ["team09.py", "--size", "hidden", "--seeds", "77", "78"],
-            "cwd": "${workspaceFolder}/stage1",
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
+            "env": {"PYTHONPATH": "${workspaceFolder}"},
             "console": "integratedTerminal"
         },
         {
             "name": "Unit tests (test_team.py)",
             "type": "debugpy",
             "request": "launch",
-            "program": "test_team.py",
+            "program": "${workspaceFolder}/stage1/our_stage1/test_team.py",
             "args": ["team09.py"],
-            "cwd": "${workspaceFolder}/stage1",
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Unit tests (test_team.py, relaxed)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/stage1/our_stage1/test_team.py",
+            "args": ["team09.py", "--mode", "relaxed"],
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
             "console": "integratedTerminal"
         },
         {
             "name": "Check oracle vs reference.json",
             "type": "debugpy",
             "request": "launch",
-            "program": "check_oracle.py",
-            "cwd": "${workspaceFolder}/stage1",
+            "program": "${workspaceFolder}/stage1/our_stage1/check_oracle.py",
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
             "console": "integratedTerminal"
         },
         {
             "name": "break_it on team09.py",
             "type": "debugpy",
             "request": "launch",
-            "program": "break_it.py",
+            "program": "${workspaceFolder}/stage1/teachers_stage1/break_it.py",
             "args": ["team09.py", "--oracle", "my_oracle.py", "--tries", "40"],
-            "cwd": "${workspaceFolder}/stage1",
+            "cwd": "${workspaceFolder}/stage1/our_stage1",
+            "env": {"PYTHONPATH": "${workspaceFolder}"},
             "console": "integratedTerminal"
         }
     ]

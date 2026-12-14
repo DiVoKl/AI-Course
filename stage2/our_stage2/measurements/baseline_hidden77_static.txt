@@ -1,0 +1,11 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 77, static
+   cost 14547.3    late orders 16  missed 0   stranded robots 0   charger queues 1979 s
+   schedule() 5.6 s | router: 31262 requests, 28225 cache hits, 3009 solver runs, 611 'no route', 0 ERRORS | what-if simulations 1
+   baseline cost 14547.3 -> yours is 0% lower | best known 6790.0 | you got 0% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 25% of the way from the baseline to the best known (static days)
+    on this day you got 0%  ->  NOT MET
+
+results written to results_team09_b.json

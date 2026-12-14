@@ -1,0 +1,17 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static
+   cost 2432.15    late orders 3   missed 0   stranded robots 0   charger queues 536 s
+   schedule() 12.8 s | router: 91561 requests, 88597 cache hits, 2940 solver runs, 421 'no route', 0 ERRORS | what-if simulations 3
+   baseline cost 4686.65 -> yours is 48% lower | best known 2070.4 | you got 86% of the way from the baseline to the best known
+
+=== public day 1, dynamic
+   cost 14036.45   late orders 12  missed 0   stranded robots 0   charger queues 376 s
+   schedule() 6.3 s | router: 133669 requests, 131264 cache hits, 2370 solver runs, 357 'no route', 0 ERRORS | what-if simulations 29
+   replan(): 9 calls, max 1.25 s
+   baseline cost 13200.15 -> yours is 6% HIGHER
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on this day you got 86%  ->  MET
+
+results written to measurements/merge_check/results_merged_day1.json

@@ -1,0 +1,19 @@
+public day 1 mystery       cost    8029.9  (baseline   13200.1) | sched 3.2s, replans 10 (max 0.84s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 1 fake_strand   cost    8029.9  (baseline   13200.1) | sched 3.2s, replans 10 (max 0.86s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 1 no_charger    cost   11157.9  (baseline  107812.6) | sched 3.2s, replans 10 (max 0.86s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 1 no_road       cost   10522.5  (baseline   17259.9) | sched 3.2s, replans 10 (max 0.84s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 1 slow_charge   cost   12535.2  (baseline   32799.3) | sched 3.3s, replans 10 (max 0.88s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 1 small_battery cost   22509.2  (baseline   19240.7) | sched 3.2s, replans 10 (max 0.86s, 0 crashed) | stranded [] missed [15] warnings 0 router_err 0 checker ok
+public day 2 mystery       cost    7814.8  (baseline   33247.0) | sched 3.3s, replans 11 (max 0.66s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 2 fake_strand   cost    7814.8  (baseline   33247.0) | sched 3.3s, replans 11 (max 0.64s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 2 no_charger    cost    8286.8  (baseline   59520.7) | sched 3.3s, replans 11 (max 0.94s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 2 no_road       cost    8171.4  (baseline   39101.7) | sched 3.3s, replans 11 (max 1.11s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 2 slow_charge   cost   16969.2  (baseline   53231.0) | sched 3.2s, replans 11 (max 1.14s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 2 small_battery cost   15708.5  (baseline   52585.9) | sched 3.2s, replans 11 (max 0.72s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 mystery       cost    5331.3  (baseline   55307.5) | sched 2.4s, replans 11 (max 0.28s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 fake_strand   cost    5331.3  (baseline   55307.5) | sched 2.4s, replans 11 (max 0.31s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 no_charger    cost   25534.8  (baseline   66825.8) | sched 2.4s, replans 12 (max 0.28s, 0 crashed) | stranded [1] missed [5] warnings 1 router_err 0 checker ok
+      warning: t=5242: robot 1 STRANDED at building 15 (battery 0): router failed from 15 to 13 with battery 0
+public day 3 no_road       cost    9552.0  (baseline   57158.9) | sched 2.4s, replans 11 (max 0.36s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 slow_charge   cost   17788.8  (baseline   75776.6) | sched 2.4s, replans 11 (max 0.41s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 small_battery cost   60435.7  (baseline  103761.8) | sched 2.4s, replans 11 (max 0.28s, 0 crashed) | stranded [] missed [8, 9, 11, 16] warnings 0 router_err 0 checker ok

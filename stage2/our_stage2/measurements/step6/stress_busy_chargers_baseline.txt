@@ -1,0 +1,30 @@
+team file baseline_b.py, robots drive with team09.py
+
+=== public day 1, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 921.1      late orders 1   missed 0   stranded robots 0   charger queues 1539 s
+   schedule() 0.3 s | router: 4208 requests, 3494 cache hits, 705 solver runs, 167 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 1, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 884.6      late orders 0   missed 0   stranded robots 0   charger queues 448 s
+   schedule() 0.3 s | router: 11764 requests, 10925 cache hits, 809 solver runs, 153 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 7 calls, max 0.06 s
+
+=== public day 2, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 1051.75    late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 0.6 s | router: 4154 requests, 3513 cache hits, 621 solver runs, 115 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 2, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 3109.5     late orders 5   missed 0   stranded robots 0   charger queues 1020 s
+   schedule() 0.4 s | router: 11753 requests, 11049 cache hits, 672 solver runs, 102 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 11 calls, max 0.08 s
+
+=== public day 3, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 941.4      late orders 0   missed 0   stranded robots 0   charger queues 380 s
+   schedule() 0.4 s | router: 4166 requests, 3553 cache hits, 604 solver runs, 111 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 3, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 2044.6     late orders 2   missed 0   stranded robots 0   charger queues 580 s
+   schedule() 0.3 s | router: 10715 requests, 10022 cache hits, 669 solver runs, 139 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 7 calls, max 0.03 s
+
+results written to measurements/step6/results_stress_busy_chargers_baseline.json

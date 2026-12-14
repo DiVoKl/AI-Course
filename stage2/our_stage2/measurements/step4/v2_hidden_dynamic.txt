@@ -1,0 +1,45 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, dynamic
+   cost 17004.6    late orders 12  missed 0   stranded robots 0   charger queues 828 s
+   schedule() 5.7 s | router: 955302 requests, 949660 cache hits, 5569 solver runs, 1249 'no route', 0 ERRORS | what-if simulations 86
+   replan(): 23 calls, max 1.05 s
+   baseline cost 41689.55 -> yours is 59% lower
+
+=== hidden day 2, dynamic
+   cost 57403.8    late orders 20  missed 0   stranded robots 0   charger queues 1206 s
+   schedule() 11.2 s | router: 1208623 requests, 1202938 cache hits, 5610 solver runs, 1274 'no route', 0 ERRORS | what-if simulations 64
+   replan(): 16 calls, max 1.45 s
+   baseline cost 86232.0 -> yours is 33% lower
+
+=== hidden day 3, dynamic
+   cost 13507.9    late orders 13  missed 0   stranded robots 0   charger queues 653 s
+   schedule() 7.6 s | router: 769656 requests, 764032 cache hits, 5546 solver runs, 1315 'no route', 0 ERRORS | what-if simulations 70
+   replan(): 21 calls, max 1.08 s
+   baseline cost 11052.8 -> yours is 22% HIGHER
+
+=== hidden day 4, dynamic
+   cost 9975.1     late orders 8   missed 0   stranded robots 0   charger queues 351 s
+   schedule() 12.2 s | router: 1149197 requests, 1143083 cache hits, 6014 solver runs, 1281 'no route', 0 ERRORS | what-if simulations 65
+   replan(): 16 calls, max 1.53 s
+   baseline cost 20939.6 -> yours is 52% lower
+
+=== hidden day 5, dynamic
+   cost 27069.3    late orders 19  missed 0   stranded robots 0   charger queues 1220 s
+   schedule() 11.4 s | router: 992797 requests, 987596 cache hits, 5132 solver runs, 1145 'no route', 0 ERRORS | what-if simulations 74
+   replan(): 18 calls, max 1.56 s
+   baseline cost 63098.15 -> yours is 57% lower
+
+=== hidden day 77, dynamic
+   cost 32701.7    late orders 18  missed 0   stranded robots 0   charger queues 1447 s
+   schedule() 8.9 s | router: 1168892 requests, 1163564 cache hits, 5259 solver runs, 1043 'no route', 0 ERRORS | what-if simulations 74
+   replan(): 19 calls, max 1.50 s
+   baseline cost 117090.45 -> yours is 72% lower
+
+=== hidden day 78, dynamic
+   cost 22397.5    late orders 16  missed 0   stranded robots 0   charger queues 197 s
+   schedule() 13.6 s | router: 777793 requests, 771152 cache hits, 6547 solver runs, 1437 'no route', 0 ERRORS | what-if simulations 65
+   replan(): 17 calls, max 1.56 s
+   baseline cost 54160.4 -> yours is 59% lower
+
+results written to results_v2_hidden_dynamic.json

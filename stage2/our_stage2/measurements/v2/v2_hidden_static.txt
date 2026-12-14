@@ -1,0 +1,41 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, static
+   cost 2106.85    late orders 1   missed 0   stranded robots 0   charger queues 694 s
+   schedule() 25.1 s | router: 402058 requests, 394824 cache hits, 7178 solver runs, 1532 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 5658.3 -> yours is 63% lower | best known 2031.2 | you got 98% of the way from the baseline to the best known
+
+=== hidden day 2, static
+   cost 17702.05   late orders 12  missed 0   stranded robots 0   charger queues 1425 s
+   schedule() 24.0 s | router: 329388 requests, 322866 cache hits, 6467 solver runs, 1447 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 41024.3 -> yours is 57% lower | best known 18621.05 | you got 104% of the way from the baseline to the best known
+
+=== hidden day 3, static
+   cost 2579.2     late orders 3   missed 0   stranded robots 0   charger queues 1533 s
+   schedule() 25.1 s | router: 366529 requests, 359000 cache hits, 7477 solver runs, 1814 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 3759.8 -> yours is 31% lower | best known 1869.15 | you got 62% of the way from the baseline to the best known
+
+=== hidden day 4, static
+   cost 2171.85    late orders 3   missed 0   stranded robots 0   charger queues 787 s
+   schedule() 25.1 s | router: 413756 requests, 406445 cache hits, 7218 solver runs, 1539 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 6528.6 -> yours is 67% lower | best known 1855.35 | you got 93% of the way from the baseline to the best known
+
+=== hidden day 5, static
+   cost 13679.9    late orders 14  missed 0   stranded robots 0   charger queues 1739 s
+   schedule() 25.1 s | router: 322516 requests, 316189 cache hits, 6256 solver runs, 1308 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 29048.0 -> yours is 53% lower | best known 13026.2 | you got 96% of the way from the baseline to the best known
+
+=== hidden day 77, static
+   cost 6678.65    late orders 9   missed 0   stranded robots 0   charger queues 1882 s
+   schedule() 25.0 s | router: 285004 requests, 278826 cache hits, 6117 solver runs, 1223 'no route', 0 ERRORS | what-if simulations 5
+   baseline cost 14547.3 -> yours is 54% lower | best known 6790.0 | you got 101% of the way from the baseline to the best known
+
+=== hidden day 78, static
+   cost 4161.35    late orders 6   missed 0   stranded robots 0   charger queues 1084 s
+   schedule() 25.1 s | router: 452102 requests, 443512 cache hits, 8493 solver runs, 1896 'no route', 0 ERRORS | what-if simulations 4
+   baseline cost 16277.2 -> yours is 74% lower | best known 5238.3 | you got 110% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on these 7 days together you got 101%  ->  MET
+
+results written to results_v2_hidden_static.json

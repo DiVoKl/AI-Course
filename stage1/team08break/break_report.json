@@ -1,0 +1,277 @@
+{
+ "breaker": "team 08",
+ "target": "team09.py",
+ "oracle": "my_oracle.py",
+ "generated_by": "tools/make_break_report_team09.py (written by team 08). NOT written by break_it.py: break_it found no failure on generated campuses. Each entry in 'failures' uses break_it.py's keys (seed, params, problems) plus extra fields for a hand-made world.",
+ "failures": [
+  {
+   "seed": null,
+   "params": {
+    "hand_made_world": "A (route changes)",
+    "positions": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ],
+     [
+      200,
+      0
+     ]
+    ],
+    "capacity": 20,
+    "chargers": [],
+    "speed_max": 2.0,
+    "charge_time": 6,
+    "min_energy_per_meter": 0.04
+   },
+   "problems": [
+    "query 0: returned cost 350 vs optimal 150 (x2.333) MISSES CONTRACT"
+   ],
+   "hand_made": true,
+   "hand_made_note": "Built by hand with tests/helpers.py ToyWorld (public World API only). campus.generate_data never creates parallel roads (one road per direction per building pair; 0 found in 240 generated worlds), so break_it.py itself cannot trigger this failure.",
+   "roads_added": [
+    {
+     "u": 0,
+     "v": 1,
+     "time": 300,
+     "both": false
+    },
+    {
+     "u": 0,
+     "v": 1,
+     "time": 50,
+     "both": false
+    },
+    {
+     "u": 1,
+     "v": 2
+    },
+    {
+     "u": 0,
+     "v": 2,
+     "time": 150
+    }
+   ],
+   "edges_from": {
+    "0": [
+     [
+      1,
+      100,
+      300,
+      4
+     ],
+     [
+      1,
+      100,
+      50,
+      4
+     ],
+     [
+      2,
+      200,
+      150,
+      8
+     ]
+    ],
+    "1": [
+     [
+      2,
+      100,
+      50,
+      4
+     ]
+    ],
+    "2": [
+     [
+      1,
+      100,
+      50,
+      4
+     ],
+     [
+      0,
+      200,
+      150,
+      8
+     ]
+    ]
+   },
+   "edge_fields": [
+    "to",
+    "length",
+    "time",
+    "energy"
+   ],
+   "query": {
+    "start": 0,
+    "goal": 2,
+    "battery": 20
+   },
+   "team09_plan": [
+    [
+     "move",
+     1
+    ],
+    [
+     "move",
+     2
+    ]
+   ],
+   "team09_cost_plan_validator": 350,
+   "plan_validator_error": null,
+   "grader_simulator": [
+    true,
+    350,
+    "ok"
+   ],
+   "optimal_cost_my_oracle": 150,
+   "symptom": "contract missed (CONTRACT optimal)",
+   "cause": "team09.py lines 31-36, 47-49, 114-117, 159-167: every parallel road is a separate successor priced with its own time/energy, but the plan only records ('move', v); the grader executes the FIRST road u -> v. With only the first road visible, team09 answers correctly.",
+   "reproduce": "py repro_parallel_team09.py team09.py   (self-contained: needs only campus.py, team09.py and this script, all in one folder; the optimum is computed there by brute force judged by campus.validate_plan)"
+  },
+  {
+   "seed": null,
+   "params": {
+    "hand_made_world": "B (battery)",
+    "positions": [
+     [
+      0,
+      0
+     ],
+     [
+      100,
+      0
+     ]
+    ],
+    "capacity": 20,
+    "chargers": [],
+    "speed_max": 2.0,
+    "charge_time": 6,
+    "min_energy_per_meter": 0.04
+   },
+   "problems": [
+    "query 0: returned action 0: battery 5 is not enough for 10"
+   ],
+   "hand_made": true,
+   "hand_made_note": "Built by hand with tests/helpers.py ToyWorld (public World API only). campus.generate_data never creates parallel roads (one road per direction per building pair; 0 found in 240 generated worlds), so break_it.py itself cannot trigger this failure.",
+   "roads_added": [
+    {
+     "u": 0,
+     "v": 1,
+     "energy": 10,
+     "both": false
+    },
+    {
+     "u": 0,
+     "v": 1,
+     "energy": 4,
+     "both": false
+    }
+   ],
+   "edges_from": {
+    "0": [
+     [
+      1,
+      100,
+      50,
+      10
+     ],
+     [
+      1,
+      100,
+      50,
+      4
+     ]
+    ],
+    "1": []
+   },
+   "edge_fields": [
+    "to",
+    "length",
+    "time",
+    "energy"
+   ],
+   "query": {
+    "start": 0,
+    "goal": 1,
+    "battery": 5
+   },
+   "team09_plan": [
+    [
+     "move",
+     1
+    ]
+   ],
+   "team09_cost_plan_validator": null,
+   "plan_validator_error": "action 0: battery 5 < energy 10 on road 0->1",
+   "grader_simulator": [
+    false,
+    0,
+    "action 0: battery 5 is not enough for 10"
+   ],
+   "optimal_cost_my_oracle": null,
+   "symptom": "illegal plan",
+   "cause": "team09.py lines 31-36, 47-49, 114-117, 159-167: every parallel road is a separate successor priced with its own time/energy, but the plan only records ('move', v); the grader executes the FIRST road u -> v. With only the first road visible, team09 answers correctly.",
+   "reproduce": "py repro_parallel_team09.py team09.py   (self-contained: needs only campus.py, team09.py and this script, all in one folder; the optimum is computed there by brute force judged by campus.validate_plan)"
+  }
+ ],
+ "runs": [
+  {
+   "command": "py break_it.py team09.py --oracle my_oracle.py --tries 40",
+   "official": true,
+   "campuses": 40,
+   "seeds": "5000-5039",
+   "queries": 120,
+   "result": "no failure (40/40 ok, heuristic check passed on every campus)",
+   "output": "break_team09_output.txt"
+  },
+  {
+   "command": "py break_it.py team09.py --oracle my_oracle.py --tries 150 --start-seed 6000 --queries 5",
+   "campuses": 150,
+   "seeds": "6000-6149",
+   "queries": 750,
+   "result": "no failure (heuristic check passed on every campus)",
+   "output": "break_team09_extra_s6000_t150_q5.txt"
+  },
+  {
+   "command": "py break_it.py team09.py --oracle my_oracle.py --tries 150 --start-seed 9000 --queries 5",
+   "campuses": 150,
+   "seeds": "9000-9149",
+   "queries": 750,
+   "result": "no failure (heuristic check passed on every campus)",
+   "output": "break_team09_extra_s9000_t150_q5.txt"
+  },
+  {
+   "command": "py tools/probe_team09_changes.py .",
+   "campuses": 12,
+   "seeds": "7000-7011 (hidden size, n=110)",
+   "queries": 144,
+   "changes": [
+    "charge_time=2.5",
+    "charge_time=20",
+    "6 random other chargers",
+    "capacity=20"
+   ],
+   "result": "no failure: 144/144 legal and optimal (plan_validator + my_oracle), max 104 calls (budget 1200)",
+   "output": "probe_team09_changes.txt"
+  },
+  {
+   "command": "py repro_parallel_team09.py team09.py",
+   "campuses": "2 hand-made worlds (self-contained script; optimum by brute force over all plans, judged by campus.validate_plan; tested in a folder with only campus.py, team09.py and the script)",
+   "queries": 2,
+   "result": "FAIL on both worlds: A cost 350 vs optimum 150 (contract missed); B illegal plan (battery 5 < energy 10), no legal plan exists",
+   "output": "repro_parallel_team09_standalone.txt"
+  },
+  {
+   "command": "py tools/repro_parallel.py team09.py   (team 08's internal tool, uses my_oracle)",
+   "campuses": "2 hand-made worlds + parallel-road count on 240 generated worlds",
+   "queries": 2,
+   "result": "FAIL on both worlds (A: contract missed, B: illegal plan); generated worlds: 0 parallel roads",
+   "output": "repro_parallel_team09.txt"
+  }
+ ]
+}

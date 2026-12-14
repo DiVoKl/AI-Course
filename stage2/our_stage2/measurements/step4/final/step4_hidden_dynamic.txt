@@ -1,0 +1,15 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 3, dynamic
+   cost 10191.9    late orders 10  missed 0   stranded robots 0   charger queues 905 s
+   schedule() 6.5 s | router: 1051449 requests, 1045662 cache hits, 5719 solver runs, 1380 'no route', 0 ERRORS | what-if simulations 79
+   replan(): 21 calls, max 1.00 s
+   baseline cost 11052.8 -> yours is 8% lower
+
+=== hidden day 77, dynamic
+   cost 24393.85   late orders 19  missed 0   stranded robots 0   charger queues 1441 s
+   schedule() 8.9 s | router: 1248352 requests, 1243071 cache hits, 5206 solver runs, 1060 'no route', 0 ERRORS | what-if simulations 78
+   replan(): 19 calls, max 1.36 s
+   baseline cost 117090.45 -> yours is 79% lower
+
+results written to results_step4_hidden_dynamic.json

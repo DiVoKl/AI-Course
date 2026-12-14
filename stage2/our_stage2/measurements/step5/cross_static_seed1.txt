@@ -1,0 +1,17 @@
+day               baseline     CROSS_P=0   CROSS_P=0.1
+public 1              4687         1770          1746 
+public 2              8558         2712          2686 
+public 3              2645          966           962 
+public 4              5220         2236          2236 
+public 5             42686        12317         12016 
+public 1009            828          708           708 
+hidden 1              5658         2059          2385 
+hidden 2             41024        18934         15866 
+hidden 3              3760         1922          2620 
+hidden 4              6529         1906          2146 
+hidden 5             29048        15336         13024 
+hidden 77            14547         6308          6659 
+hidden 78            16277         5077          4763 
+(mean over rng offsets [1]; * = worse than baseline, ! = stranded/missed/violation/crash)
+CROSS_P=0: total 72251 (baseline 181467, 60.2% lower), worse than baseline on 0 days, max sched 25.0s, max replan 0.00s, problems 0 | winners {'search from start0': 13}
+CROSS_P=0.1: total 67818 (baseline 181467, 62.6% lower), worse than baseline on 0 days, max sched 25.0s, max replan 0.00s, problems 0 | winners {'search from start0': 13}

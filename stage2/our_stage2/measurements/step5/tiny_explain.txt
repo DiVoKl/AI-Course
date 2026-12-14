@@ -1,0 +1,15 @@
+
+===== tiny day 1
+ours, margin True : cost 351.80 (queue wait 0 s, work 7036, lateness 0) plan {0: [('deliver', 0), ('charge', 6, 60), ('deliver', 1)], 1: [('charge', 2, 60), ('deliver', 2), ('charge', 24, 60), ('deliver', 4, 49, 60), ('charge', 4, 60), ('deliver', 3, 26, 60)]}
+ours, margin False: cost 353.65 (queue wait 0 s, work 7073, lateness 0) plan {0: [('deliver', 0)], 1: [('deliver', 1, 6, 60), ('charge', 26, 60), ('deliver', 2), ('charge', 2, 60), ('deliver', 4), ('deliver', 3, 2, 60)]}
+oracle best      : cost 353.65 (queue wait 0 s) plan {0: [('deliver', 0)], 1: [('deliver', 1, 6, 60), ('charge', 26, 60), ('deliver', 2), ('charge', 2, 60), ('deliver', 4), ('deliver', 3, 2, 60)]}
+
+===== tiny day 5
+ours, margin True : cost 366.90 (queue wait 0 s, work 7338, lateness 0) plan {0: [('charge', 19, 60), ('deliver', 0, 35, 60), ('charge', 32, 60), ('deliver', 1, 19, 60), ('charge', 18, 60), ('deliver', 2), ('charge', 6, 60), ('deliver', 3)], 1: [('charge', 39, 60), ('deliver', 4, 18, 60)]}
+ours, margin False: cost 378.80 (queue wait 0 s, work 7576, lateness 0) plan {0: [('deliver', 0, 35, 60), ('charge', 32, 60), ('deliver', 2), ('charge', 6, 60), ('deliver', 3)], 1: [('charge', 6, 60), ('deliver', 1, 19, 60), ('charge', 39, 60), ('deliver', 4, 18, 60)]}
+oracle best      : cost 366.30 (queue wait 0 s) plan {0: [('deliver', 1, 19, 60), ('charge', 39, 60), ('deliver', 4, 18, 60)], 1: [('deliver', 0, 35, 60), ('charge', 32, 60), ('deliver', 2), ('charge', 6, 60), ('deliver', 3)]}
+
+day 5, margin off - our estimate of each plan:
+  ours   {0: [0, 2, 3], 1: [1, 4]}: estimate 378.80, simulated 378.80
+  oracle {0: [1, 4], 1: [0, 2, 3]}: estimate 366.30, simulated 366.30
+robots: [(0, 38, 58), (1, 51, 50)]

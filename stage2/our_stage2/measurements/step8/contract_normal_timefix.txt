@@ -1,0 +1,48 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, static
+   cost 2056.15    late orders 2   missed 0   stranded robots 0   charger queues 775 s
+   schedule() 20.8 s | router: 408410 requests, 401047 cache hits, 7307 solver runs, 1534 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 2106, min 2056, max 2163, stdev 54
+   baseline cost 5658.3 -> yours is 63% lower | best known 2031.2 | you got 98% of the way from the baseline to the best known
+
+=== hidden day 2, static
+   cost 18135.05   late orders 15  missed 0   stranded robots 0   charger queues 1514 s
+   schedule() 19.2 s | router: 345411 requests, 338717 cache hits, 6636 solver runs, 1465 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 17903, min 17524, max 18135, stdev 331
+   baseline cost 41024.3 -> yours is 56% lower | best known 18621.05 | you got 103% of the way from the baseline to the best known
+
+=== hidden day 3, static
+   cost 2326.35    late orders 3   missed 0   stranded robots 0   charger queues 1775 s
+   schedule() 17.9 s | router: 371006 requests, 363386 cache hits, 7568 solver runs, 1850 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 2262, min 2091, max 2368, stdev 149
+   baseline cost 3759.8 -> yours is 40% lower | best known 1869.15 | you got 79% of the way from the baseline to the best known
+
+=== hidden day 4, static
+   cost 2312.1     late orders 2   missed 0   stranded robots 0   charger queues 1738 s
+   schedule() 25.0 s | router: 414331 requests, 406987 cache hits, 7250 solver runs, 1538 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 2034, min 1887, max 2312, stdev 241
+   baseline cost 6528.6 -> yours is 69% lower | best known 1855.35 | you got 96% of the way from the baseline to the best known
+
+=== hidden day 5, static
+   cost 11609.45   late orders 11  missed 0   stranded robots 0   charger queues 1622 s
+   schedule() 21.9 s | router: 326311 requests, 319952 cache hits, 6289 solver runs, 1317 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 12650, min 11609, max 13200, stdev 902
+   baseline cost 29048.0 -> yours is 56% lower | best known 13026.2 | you got 102% of the way from the baseline to the best known
+
+=== hidden day 77, static
+   cost 8104.65    late orders 10  missed 0   stranded robots 0   charger queues 1820 s
+   schedule() 18.6 s | router: 291185 requests, 284937 cache hits, 6189 solver runs, 1233 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 6099, min 3696, max 8105, stdev 2231
+   baseline cost 14547.3 -> yours is 58% lower | best known 6790.0 | you got 109% of the way from the baseline to the best known
+
+=== hidden day 78, static
+   cost 4125.0     late orders 5   missed 0   stranded robots 0   charger queues 464 s
+   schedule() 20.7 s | router: 463338 requests, 454711 cache hits, 8528 solver runs, 1887 'no route', 0 ERRORS | what-if simulations 5
+   3 runs: mean 4033, min 3751, max 4224, stdev 249
+   baseline cost 16277.2 -> yours is 75% lower | best known 5238.3 | you got 111% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on these 7 days together you got 103%  ->  MET
+
+results written to results_contract_normal_timefix.json

@@ -1,0 +1,26 @@
+solver: team10.py  CONTRACT: {'optimal': True}
+
+== world A  query (start=0, goal=2, battery=30)  capacity=30 chargers=[]
+   roads from 0 (in order): [(1, 150, 400, 6), (1, 150, 75, 6), (2, 300, 200, 12)]
+   roads from 1 (in order): [(2, 150, 75, 6)]
+   roads from 2 (in order): []
+   brute-force optimum (every plan of length <= 5, 17 judged by campus.validate_plan): 200 [('move', 2)]
+   length bound: no charger, so the battery never goes up and every move costs >= 6: at most 30 // 6 = 5 actions
+   by hand: [move 2] = 200; [move 1, move 2] = 400 (first road 0->1) + 75 = 475. Optimum 200.
+   team10.py plan: [('move', 1), ('move', 2)]
+   campus.validate_plan: (True, 475, 'ok')
+   VERDICT: FAIL - CONTRACT MISSED: cost 475 vs optimum 200 (x2.375)
+   control (same world WITHOUT the parallel road): plan [('move', 2)] -> OK (cost 200 = optimum)
+
+== world B  query (start=0, goal=1, battery=4)  capacity=20 chargers=[0]
+   roads from 0 (in order): [(1, 100, 50, 9), (1, 100, 50, 4)]
+   roads from 1 (in order): []
+   brute-force optimum (every plan of length <= 17, 85 judged by campus.validate_plan): 80 [('charge',), ('charge',), ('charge',), ('charge',), ('charge',), ('move', 1)]
+   length bound: building 1 has no roads out, so a plan has at most 1 move; before it the robot is at 0 and can charge at most capacity - battery = 16 times: at most 17 actions
+   by hand: the grader drives the first road 0->1 (energy 9), so charge 5 units (5*6 = 30) and drive (50). Optimum 80. Driving at once with battery 4 is illegal.
+   team10.py plan: [('move', 1)]
+   campus.validate_plan: (False, 0, 'action 0: battery 4 is not enough for 9')
+   VERDICT: FAIL - ILLEGAL PLAN (action 0: battery 4 is not enough for 9)
+   control (same world WITHOUT the parallel road): plan [('charge',), ('charge',), ('charge',), ('charge',), ('charge',), ('move', 1)] -> OK (cost 80 = optimum)
+
+2 of 2 worlds failed.
