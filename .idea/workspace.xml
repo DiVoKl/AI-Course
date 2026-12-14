@@ -4,7 +4,15 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c9fb4e9e-fa1f-4f76-add7-516865e8b572" name="Changes" comment="" />
+    <list default="true" id="c9fb4e9e-fa1f-4f76-add7-516865e8b572" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/stage2/check/break_it_b.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stage2/check/fleet.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/stage2/check/grader_b.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stage2/teachers_stage2/break_it_b.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/teachers_stage2/break_it_b.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stage2/teachers_stage2/fleet.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/teachers_stage2/fleet.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stage2/teachers_stage2/grader_b.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/teachers_stage2/grader_b.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -68,6 +76,7 @@
     "copilot.chat.legacySessionMetadata.migrated": "true",
     "git-widget-placeholder": "main",
     "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/dkorn/PycharmProjects/NumericalAnalisis/AI-Course/stage2/check",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -78,6 +87,11 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\dkorn\PycharmProjects\NumericalAnalisis\AI-Course\stage2\check" />
+    </key>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -95,6 +109,7 @@
       <workItem from="1795420523274" duration="642000" />
       <workItem from="1795425301000" duration="874000" />
       <workItem from="1796197029366" duration="45000" />
+      <workItem from="1797233052147" duration="967000" />
     </task>
     <servers />
   </component>
