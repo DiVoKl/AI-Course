@@ -50,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -400,9 +400,9 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3, static days only: dynamic days keep the old final choice)."""
+    """Evaluator variants for the final choice (V3 + F4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin and getattr(ev.day, "mode", "static") == "static":   # static days only (100 seeds: 0 losses)
+    if ev.margin:   # static + dynamic (F4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
         out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
     return out
 

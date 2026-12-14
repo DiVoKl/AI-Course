@@ -101,15 +101,15 @@ def _grader():
 
 
 # ------------------------------------------------------------------ one day (calls the grader, nothing else)
-def one_day(team, seed, mode, rng):
+def one_day(team, seed, mode, rng, size="public"):
     grader_b, fleet, validate_b = _grader()
-    out = {"seed": seed, "mode": mode, "rng": rng}
+    out = {"seed": seed, "mode": mode if size == "public" else "%s@%s" % (mode, size), "rng": rng}
     try:
-        day = fleet.make_day(seed, "public", mode, None)
+        day = fleet.make_day(seed, size, mode, None)
     except fleet.DayError as ex:
         out.update(status="skipped", error=str(ex)); return out
     t0 = time.time()
-    r = grader_b.run_once(team, ROUTER, seed, "public", mode, None, rng_seed=seed * 1000 + rng, events=len(day.events))
+    r = grader_b.run_once(team, ROUTER, seed, size, mode, None, rng_seed=seed * 1000 + rng, events=len(day.events))
     out.update(status=r.get("status"), error=r.get("error"), wall=round(time.time() - t0, 1),
                events=day.events, load1=(os.getloadavg()[0] if hasattr(os, "getloadavg") else None))
     if r.get("status") != "ok":
@@ -164,20 +164,21 @@ def store(con, vid, env, x, rep, source="bench"):
     con.commit()
 
 
-def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None):
+def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None, size="public"):
     path = os.path.abspath(path)
     vid, env = version_id(con, tag, path, notes), env_hash()
     have = {(s, m, rp) for s, m, rp in con.execute(
         "SELECT seed, mode, repeat FROM runs WHERE version_id=? AND env_hash=? AND rng=? AND status IN ('ok','skipped')",
         (vid, env, rng))}
+    key = lambda m: m if size == "public" else "%s@%s" % (m, size)
     todo = [(s, m, rp) for rp in range(repeats) for s in range(seeds[0], seeds[1] + 1) for m in modes
-            if (s, m, rp) not in have]
+            if (s, key(m), rp) not in have]
     print("%s [%s, file %s, env %s]: %d day-runs to do, %d already in the database"
           % (tag, os.path.basename(path), file_hash(path), env, len(todo), len(have)), flush=True)
     if not todo:
         return
     with ThreadPoolExecutor(jobs) as ex:
-        futs = {ex.submit(one_day, path, s, m, rng): rp for s, m, rp in todo}
+        futs = {ex.submit(one_day, path, s, m, rng, size): rp for s, m, rp in todo}
         for k, f in enumerate(as_completed(futs), 1):
             x = f.result()
             store(con, vid, env, x, futs[f])
@@ -186,9 +187,9 @@ def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None):
                   flush=True)
 
 
-def ensure_lecturer(con, seeds, modes, jobs):
+def ensure_lecturer(con, seeds, modes, jobs, size="public"):
     """The lecturer's solution is deterministic: run once per environment, re-run only if a teacher file changed."""
-    run_version(con, LECTURER, "lecturer", seeds, modes, 0, 1, jobs, notes="baseline_b.py (lecturer)")
+    run_version(con, LECTURER, "lecturer", seeds, modes, 0, 1, jobs, notes="baseline_b.py (lecturer)", size=size)
 
 
 # ------------------------------------------------------------------ report
@@ -200,9 +201,15 @@ def latest_vid(con, tag):
     return row
 
 
+ONLY_REPEAT = None
+
+
 def per_day(con, vid, env, mode):
     """{seed: [costs of every ok repeat]} and the run rows."""
-    rows = con.execute("SELECT * FROM v_runs WHERE version_id=? AND env_hash=? AND mode=?", (vid, env, mode)).fetchall()
+    q, args = "SELECT * FROM v_runs WHERE version_id=? AND env_hash=? AND mode=?", [vid, env, mode]
+    if ONLY_REPEAT is not None:
+        q += " AND repeat=?"; args.append(ONLY_REPEAT)
+    rows = con.execute(q, args).fetchall()
     cols = [d[0] for d in con.execute("SELECT * FROM v_runs LIMIT 0").description]
     rows = [dict(zip(cols, r)) for r in rows]
     days = {}
@@ -297,15 +304,19 @@ def compare(name_a, A, rows_a, name_b, B, rows_b):
 
 
 def cmd_report(a):
+    global ONLY_REPEAT
+    ONLY_REPEAT = a.only_repeat
     con, env = db(), env_hash()
     modes = ["static", "dynamic"] if a.mode == "both" else [a.mode]
     vid, h = latest_vid(con, a.tag)
-    seeds = sorted({s for (s,) in con.execute("SELECT DISTINCT seed FROM runs WHERE version_id=? AND env_hash=?", (vid, env))})
+    mk = [m if a.size == "public" else "%s@%s" % (m, a.size) for m in modes]
+    seeds = sorted({s for (s,) in con.execute("SELECT DISTINCT seed FROM runs WHERE version_id=? AND env_hash=? AND mode IN (%s)"
+                                                % ",".join("?" * len(mk)), [vid, env] + mk)})
     if not seeds:
         raise SystemExit("version %r has no runs with the current teacher files/router (env %s)" % (a.tag, env))
-    ensure_lecturer(con, (min(seeds), max(seeds)), modes, a.jobs)
+    ensure_lecturer(con, (min(seeds), max(seeds)), modes, a.jobs, a.size)
     lvid, _ = latest_vid(con, "lecturer")
-    for mode in modes:
+    for mode in [m if a.size == "public" else "%s@%s" % (m, a.size) for m in modes]:
         A, ra = per_day(con, vid, env, mode)
         if not A:
             continue
@@ -325,7 +336,7 @@ def cmd_report(a):
 def cmd_run(a):
     con = db()
     modes = ["static", "dynamic"] if a.mode == "both" else [a.mode]
-    run_version(con, a.team_file, a.tag, a.seeds, modes, a.rng, a.repeat, a.jobs, a.notes)
+    run_version(con, a.team_file, a.tag, a.seeds, modes, a.rng, a.repeat, a.jobs, a.notes, a.size)
 
 
 def cmd_sql(a):
@@ -358,11 +369,14 @@ def main():
     r.add_argument("--rng", type=int, default=0, help="random-seed index (the grader uses seed*1000 + this)")
     r.add_argument("--jobs", type=int, default=4)
     r.add_argument("--notes", default=None)
+    r.add_argument("--size", choices=["public", "hidden"], default="public", help="hidden = like the grading days")
     p = sub.add_parser("report", help="compare a version with the lecturer (and with --vs)")
     p.add_argument("tag")
     p.add_argument("--vs", default=None)
     p.add_argument("--mode", choices=["static", "dynamic", "both"], default="dynamic")
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument("--only-repeat", type=int, default=None, help="use only this repeat (e.g. 0)")
+    p.add_argument("--size", choices=["public", "hidden"], default="public")
     q = sub.add_parser("sql", help="run any SQL query on the database")
     q.add_argument("query")
     q.add_argument("--limit", type=int, default=200)
