@@ -4,3 +4,6 @@ stage1/results_*.json
 stage1/break_report.json
 stage1/our_stage1/results_*.json
 stage1/our_stage1/break_report.json
+stage2/bench/results.db
+stage2/bench/runs/
+stage2/bench/team09_b_before_static_upgrade.py

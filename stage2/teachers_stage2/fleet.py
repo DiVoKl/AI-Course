@@ -28,6 +28,10 @@ MISSED_PENALTY = 7200      # an order that is never delivered costs like 2 hours
 KNOWN_FRACTION = 0.5       # dynamic mode: share of the orders that are known at the start of the day
 
 
+class DayError(Exception):
+    """The campus cannot give a fair day with these settings (too few reachable buildings)."""
+
+
 class Order:
     __slots__ = ("id", "pickup", "dropoff", "release", "deadline", "weight", "known_at")
 
@@ -141,8 +145,11 @@ def make_day(seed, size="public", mode="static", params=None):
     tight = p.get("tightness", 1.0)          # < 1 makes deadlines tighter
 
     ok = serviceable(d)
-    starts = rng.sample([b for b in range(n) if b not in d.chargers], p["robots"])
     okset = set(ok) - set(d.chargers)
+    if len(okset) < p["robots"] or not any(math.dist(d.pos[a], d.pos[b]) >= 200 for a in ok for b in ok):
+        raise DayError("seed %s: with these settings only %d buildings are reachable on a real battery, "
+                       "too few for a day of orders - this campus/settings combination is skipped" % (seed, len(ok)))
+    starts = rng.sample([b for b in range(n) if b not in d.chargers], p["robots"])
     for i, b in enumerate(starts):                 # a start outside the reachable region moves to the nearest good one
         if b not in okset:
             starts[i] = min((x for x in okset if x not in starts), key=lambda x: (math.dist(d.pos[x], d.pos[b]), x))

@@ -310,6 +310,11 @@ def main():
     if a.params:
         params = dict(params or {}); params.update(json.loads(a.params))
     for seed in a.seeds:
+        try:
+            fleet.make_day(seed, a.size, modes[0], params)
+        except fleet.DayError as ex:
+            print("\n=== %s day %s: %s" % (a.size, seed, ex))
+            continue
         for mode in modes:
             entries.append(grade_day(team, rpath, seed, a.size, mode, params, a.runs, ref, bcache,
                                      False, a.show, tag, a.oracle))

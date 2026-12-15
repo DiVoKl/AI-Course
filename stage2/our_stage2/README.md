@@ -26,8 +26,11 @@
 | `tools/break_safe.py` | test tool: `break_it_b.py` with a time limit on creating each day (see test log B12) |
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
+| `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `TEST_LOG.md` B16 |
+| `../check/` | 14.12: results of the 100-day comparison (`compare_8001_8100/results.jsonl`), the dynamic-loss diagnosis, the static-upgrade test copy (`upgrade/team09_b_v3b.py`), the final contract and charger-removal checks (`contract/`) |
+| `../rejected/` | experiments measured and rejected (F1 future-order scorer, spike rules, ...), each with its result; see `../rejected/README.md` and `TEST_LOG.md` B17-B18 |
 
-The official course files stay untouched in `../teachers_stage2/`. There is no need to copy them: run the grader
+The official course files stay untouched in `../teachers_stage2/` (updated on 14.12 to the lecturer's new `fleet.py`, `grader_b.py`, `break_it_b.py`; the previous versions are in git, before commit 1103020). There is no need to copy them: run the grader
 from there, with this folder as the current directory (the grader finds `team09.py` next to `team09_b.py`):
 
 ```

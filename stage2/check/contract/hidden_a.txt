@@ -1,0 +1,26 @@
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, static
+   cost 2735.75    late orders 5   missed 0   stranded robots 0   charger queues 1691 s
+   schedule() 25.2 s | router: 425663 requests, 418524 cache hits, 7084 solver runs, 1533 'no route', 0 ERRORS | what-if simulations 10
+   baseline cost 5658.3 -> yours is 52% lower | best known 2031.2 | you got 81% of the way from the baseline to the best known
+
+=== hidden day 2, static
+   cost 18047.15   late orders 11  missed 0   stranded robots 0   charger queues 1017 s
+   schedule() 25.1 s | router: 365058 requests, 358474 cache hits, 6526 solver runs, 1456 'no route', 0 ERRORS | what-if simulations 12
+   baseline cost 41024.3 -> yours is 56% lower | best known 18621.05 | you got 103% of the way from the baseline to the best known
+
+=== hidden day 3, static
+   cost 1937.7     late orders 2   missed 0   stranded robots 0   charger queues 766 s
+   schedule() 25.1 s | router: 394603 requests, 387069 cache hits, 7483 solver runs, 1849 'no route', 0 ERRORS | what-if simulations 12
+   baseline cost 3759.8 -> yours is 48% lower | best known 1869.15 | you got 96% of the way from the baseline to the best known
+
+=== hidden day 4, static
+   cost 2154.1     late orders 2   missed 0   stranded robots 0   charger queues 1194 s
+   schedule() 25.1 s | router: 429513 requests, 422380 cache hits, 7042 solver runs, 1509 'no route', 0 ERRORS | what-if simulations 10
+   baseline cost 6528.6 -> yours is 67% lower | best known 1855.35 | you got 94% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 50% of the way from the baseline to the best known (static days)
+    on these 4 days together you got 98%  ->  MET
+
+results written to ../check/contract/hidden_a.json

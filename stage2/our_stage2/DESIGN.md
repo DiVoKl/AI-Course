@@ -7,12 +7,15 @@ grader or our test tools; the commands and raw outputs are in `TEST_LOG.md` and 
 
 | | ours | baseline |
 |---|---|---|
-| public static days 1 / 2 / 3 | 1,746 / 2,686 / 962 (share 101%) | 4,687 / 8,558 / 2,645 |
-| hidden-size static, 7 days x 3 runs | share 101-106% (mean 103%) | 0% |
-| 13 dynamic days (public 1-5, 1009, hidden 1-5, 77, 78), total | ~203,000, no day worse than the baseline* | 621,563 |
+| public static days 1 / 2 / 3 | 1,652 / 2,489 / 962 (share 104%) | 4,687 / 8,558 / 2,645 |
+| hidden-size static days 1-5, 77, 78 (each day run alone) | share 98% (79-107% per day) | 0% |
+| 100 public days 8001-8100, **static**, total | 274,611 – 88 better / 12 within 10% / **0 worse** | 786,467 |
+| 100 public days 8001-8100, **dynamic**, total (mean of 2 runs) | 1,063,649 – 92 better / 4 within 10% / 4 worse | 2,835,651 |
+| 10 hidden-size days 8001-8010, static / dynamic | 93,020 / 216,261 – better on 10 of 10 / 10 of 10 | 177,465 / 625,181 |
 | stranded robots / missed orders / warnings / router errors | 0 on every grader day | – |
 
-\* with the grader's random seed; hidden day 3 dynamic is above the baseline on 1 of 3 seeds (see g).
+Measured on 14.12 with the test bench `stage2/bench/bench.py` (every run stored in `bench/results.db`; noise between
+two identical runs of 100 dynamic days: +-0.4% on the total). The numbers of the earlier steps are in `TEST_LOG.md`.
 
 ## a. How we defined the problem
 
@@ -32,6 +35,8 @@ grader or our test tools; the commands and raw outputs are in `TEST_LOG.md` and 
 
 - **Algorithm:** simulated annealing (lesson 4), started from the template's greedy plan, 4 restarts; the final
   plan is chosen among greedy + every restart's best by `ctx.simulate` (the real cost, including charger queues).
+  Every candidate is checked twice in that final choice – decoded **with** the charger margin (question c) and
+  **without** it – plus a greedy plan without the margin; `ctx.simulate` picks the cheapest (see c, "final choice").
 - **Neighbours:** relocate one order (any robot, any position), swap two orders, reverse a segment (2-opt), move a
   block of 2-3 orders (or-opt), and on static days a **cross-exchange** (swap the tails of two robots' lists).
   Cross-exchange was added after the oracle showed a plan we could not reach: on tiny day 5 the better plan was ours
@@ -60,6 +65,15 @@ grader or our test tools; the commands and raw outputs are in `TEST_LOG.md` and 
   charger that disappears (world_change) does not strand it; unsafe options are used only if no safe one exists.
   It removed 2 of 3 strandings in our charger-removal test and was cost-neutral on 26 normal days (+1.9% dynamic,
   -1.3% static). **Known cost:** with very few chargers (5%) it costs more (one stress day +26% vs baseline).
+- **Final choice with and without the margin (14.12):** on 100 days (seeds 8001-8100) we still lost 2 static days to
+  the plain greedy baseline (8049 +18%, 8061 +66%): the margin added charging stops the baseline did not need, and its
+  plan was never one of our candidates. The search still uses the margin, but the final choice now also decodes every
+  candidate without it and lets `ctx.simulate` pick. Static: 2 losses -> 0, total -3.0% (hidden-size days -9.0%).
+  Dynamic (`F4`, same rule): total -5.0% (2 x 100 days; noise +-1%), losses to the baseline 8 -> 4, but 4 days get
+  more than 2x worse than before (8031, 8054, 8059, 8030 – all still better than the baseline). Two rules against
+  those days (no switch at the start of the day; ignore small gains) lost more than they saved (`TEST_LOG.md` B18).
+  The charger-removal test gives the same result as with the margin alone (days 1-2 no stranding; day 3 the
+  isolated charger 15 – the known limit).
 - **Result:** 0 stranded robots on all grader days, 30 stress days and 67 random break_it days.
 
 ## d. What the router does not know, and how we compensate
@@ -90,12 +104,14 @@ let a robot skip a charge – lower cost bought with the risk of a trapped robot
 - Plans all still-pending orders from where each robot will be free (each robot finishes its current task).
 - Two starts: **rebuild** (greedy from scratch) and **repair** (the previous lists with finished orders removed and
   new orders inserted at their cheapest place); 2 annealing restarts (1,500 iterations per order); the best of the
-  starts and results is chosen by `ctx.simulate(plan, state)`. Over 13 dynamic days repair-based plans won 116
+  starts and results is chosen by `ctx.simulate(plan, state)` (with and without the charger margin, see c). Over 13 dynamic days repair-based plans won 116
   replans and rebuild-based plans 74 – neither dominates, so we keep both.
-- **Waiting penalty (dynamic days):** each second a robot would wait at a pickup costs 0.1. Found on dynamic day 1:
+- **Waiting penalty (dynamic days):** each second a robot would wait at a pickup costs 0.05 (re-tuned on 14.12, see below; first 0.1). Found on dynamic day 1:
   a robot waited 68 minutes at a pickup for the release, locked into that task (replan() cannot change a current
   task) while two urgent orders needed it. Tuned on 13 days x 3 seeds: total 294,881 -> ~203,000; before, public 1
-  and hidden 3 were worse than the baseline, after, no day is (with the grader's seed).
+  and hidden 3 were worse than the baseline, after, no day is (with the grader's seed). Re-tuned on 14.12 on
+  100 dynamic days: 0 -> +56% (the penalty is essential), 0.05 -> -2.9% vs 0.1 (2 runs, noise +-0.7%), 0.2 -> -1.4%,
+  0.3 -> -0.2% (1 run each); on 10 hidden-size days 0.05 was +2.2% (5 days better, 5 worse, 1 run - not conclusive).
 - **Same code for every event kind**, including unknown ones (tested: unknown kind, fake `robot_stranded`, road
   removed, slower charging). A safety net returns the greedy plan if anything raises.
 - **Why 5 s is enough:** longest replan measured 1.4 s on the grader days and 3.0 s on the hardest break_it day;
@@ -109,6 +125,9 @@ Measured on the 7 hidden-size static days, 3 runs each (`measurements/step8`), p
 |---|---|---|---|
 | ours | 101% | 106% | 104% |
 | simulated 2x slower (search stops after 12.5 s) | 75% | 73% | 63% |
+
+Re-checked on 14.12 with the final version (with and without the margin in the final choice), each day run alone:
+98% together (95 / 107 / 100 / 96 / 98 / 103 / 79%); with two graders running at the same time (a busy machine) 81%.
 
 The rule we fixed *before* measuring: promise 0.75 only if the slow machine is clearly above 75%. It is not (days 5
 and 77 need more search time than half the budget), so we promise 0.5 – met at both speeds. **Rejected:** 0.9 /

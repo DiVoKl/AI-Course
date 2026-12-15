@@ -16,7 +16,7 @@ Prints the first day that breaks it; reproduce it with:
   py grader_b.py other_team_b.py --seeds <seed> --mode dynamic --params "<the params>" --show
 """
 import argparse, json, random
-import grader_b
+import grader_b, fleet
 
 
 def main():
@@ -37,6 +37,11 @@ def main():
                   "campus": {"cap": rng.choice([40, 50, 60, 80]), "charger_frac": rng.choice([0.05, 0.08, 0.12, 0.2]),
                              "one_way_frac": rng.choice([0.0, 0.15, 0.3])}}
         params.update(fixed)
+        try:
+            fleet.make_day(seed, "public", "dynamic", params)
+        except fleet.DayError as ex:
+            print("try %2d seed %d %s -> skipped: %s" % (t, seed, json.dumps(params), ex))
+            continue
         e = grader_b.grade_day(a.team_file, rpath, seed, "public", "dynamic", params, 1, {}, {}, True, False, "break")
         r = e["runs"][0]
         problems = []

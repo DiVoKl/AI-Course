@@ -50,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -73,15 +73,16 @@ def known_orders(day):
 class Evaluator:
     """Memoised version of the template's reserve() + try_order()."""
 
-    def __init__(self, ctx, day):
+    def __init__(self, ctx, day, margin=None, wait_pen=None):
         self.ctx, self.day = ctx, day
+        self.margin = CHARGER_MARGIN if margin is None else margin
         self.cap = ctx.campus.capacity
         self.tc = ctx.campus.charge_time
         self.chargers = list(ctx.campus.chargers)
         self.S = day.service_time
         self.alpha = day.alpha
         dynamic = getattr(day, "mode", "static") == "dynamic"
-        self.wait_pen = WAIT_PENALTY if dynamic else 0.0
+        self.wait_pen = (WAIT_PENALTY if dynamic else 0.0) if wait_pen is None else wait_pen
         self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
         self._reserve2 = {}
@@ -118,7 +119,7 @@ class Evaluator:
 
     def _safe_stop(self, frm, c, leg):
         """True if arriving at charger c by `leg` (from building frm) keeps the margin. Already there: safe."""
-        return (not CHARGER_MARGIN) or frm == c or leg.end_battery >= self.reserve2(c)
+        return (not self.margin) or frm == c or leg.end_battery >= self.reserve2(c)
 
     def _options(self, at, bat, order):
         """All (start, way) pairs of the template's try_order, without the clock.
@@ -398,6 +399,14 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
     return best_seqs, estimate(ev, orders, robots_now, best_seqs), it
 
 
+def _variants(ctx, ev):
+    """Evaluator variants for the final choice (V3 + F4: with and without the charger margin; ctx.simulate picks)."""
+    out = []
+    if ev.margin:   # static + dynamic (F4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
+        out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
+    return out
+
+
 def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, min_left, state=None,
            log_name=None, labels=None):
     """Anneal from every start (restarts spread over them), then choose with ctx.simulate."""
@@ -422,23 +431,29 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
         if VERBOSE:
             print("V2 restart %d: it=%d estimate=%.0f" % (k, it, est))
         cands.append(("search from %s" % lab0, seqs))
-    # dedupe, then real evaluation
+    # V3 portfolio: same lists, decoded by other evaluators (margin off = the lecturer's charging rule),
+    # plus each variant's own greedy. Nothing is tuned per day: ctx.simulate picks.
+    variants = [("", ev)] + [(n, v) for n, v in _variants(ctx, ev)]
+    for vn, vev in variants[1:]:
+        cands.append(("greedy" + vn, greedy_seqs(vev, robots_now, list(orders.values()))))
     seen, best = set(), None
-    for name, seqs in cands:
-        key = tuple((r, tuple(seqs.get(r, []))) for r in sorted(robots_now))
-        if key in seen:
-            continue
-        seen.add(key)
-        plan = plan_from_seqs(ev, orders, robots_now, seqs)
-        try:
-            cost = ctx.simulate(plan, state).cost if state is not None else ctx.simulate(plan).cost
-        except Exception:
-            cost = estimate(ev, orders, robots_now, seqs)
-        rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
-        if VERBOSE:
-            print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
-        if best is None or rank < best[3]:
-            best = (cost, plan, seqs, rank, name)
+    for (vn, vev) in variants:
+      if ctx.time_left() < 0.5: break
+      for name, seqs in cands:
+          key = (vn,) + tuple((r, tuple(seqs.get(r, []))) for r in sorted(robots_now))
+          if key in seen:
+              continue
+          seen.add(key)
+          plan = plan_from_seqs(vev, orders, robots_now, seqs)
+          try:
+              cost = ctx.simulate(plan, state).cost if state is not None else ctx.simulate(plan).cost
+          except Exception:
+              cost = estimate(ev, orders, robots_now, seqs)
+          rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
+          if VERBOSE:
+              print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
+          if best is None or rank < best[3]:
+              best = (cost, plan, seqs, rank, name + vn)
     if len(_STATS["winners"]) < 1000:
         _STATS["winners"].append(best[4])
     return best[:3]
