@@ -50,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.05                  # F6 test copy
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -66,6 +66,23 @@ _PREV = {"seqs": None}              # last plan's order lists, used to warm-star
 
 
 # ---------------------------------------------------------------------------------- helpers
+# Plan B6 (dynamic days only, test copy): availability cost. A robot kept busy for D more seconds while new orders can
+# still arrive misses them with probability 1 - exp(-lam * D); such an order costs on average AVAIL_LATE (measured:
+# weighted lateness of orders that arrived while no robot was free, 100 dynamic days). Cost per robot:
+# AVAIL_P * AVAIL_LATE * (1 - exp(-lam * D)), D counted only until the last release seen (later work costs nothing).
+# lam = orders known at the start / release window seen (about as many unknown orders arrive over the window).
+AVAIL_P = 1.0
+AVAIL_LATE = 680.0
+
+
+def _set_avail(ev, known, now):
+    known = list(known)
+    W = max([o.release for o in known] + [now])
+    n_start = sum(1 for o in known if o.known_at <= 0)
+    ev.avail_on = AVAIL_P > 0 and W > now and n_start > 0
+    ev.now, ev.W, ev.lam = now, W, (n_start / W if W > 0 else 0.0)
+
+
 def known_orders(day):
     return [o for o in day.orders if o.known_at == 0]
 
@@ -85,8 +102,13 @@ class Evaluator:
         self.wait_pen = (WAIT_PENALTY if dynamic else 0.0) if wait_pen is None else wait_pen
         self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
+        self.avail_on, self.now, self.W, self.lam = False, 0, 0, 0.0
         self._reserve2 = {}
         self._opts = {}
+
+    def avail_cost(self, end_time):
+        d = min(end_time, self.W) - self.now
+        return AVAIL_P * AVAIL_LATE * (1.0 - math.exp(-self.lam * d)) if d > 0 else 0.0
 
     def reserve(self, building):
         r = self._reserve.get(building)
@@ -203,14 +225,15 @@ def greedy_seqs(ev, robots_now, orders):
 # ---------------------------------------------------------------------------------- per-robot decoding
 class RobotTrack:
     """Prefix states of one robot: states[i] = robot state before its i-th order, cum[i] = score of orders < i."""
-    __slots__ = ("seq", "states", "cum")
+    __slots__ = ("seq", "states", "cum", "extra")
 
     def __init__(self, seq, states, cum):
         self.seq, self.states, self.cum = seq, states, cum
+        self.extra = 0.0                                    # plan B6: availability cost of this robot's plan
 
     @property
     def total(self):
-        return self.cum[-1]
+        return self.cum[-1] + self.extra
 
 
 def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
@@ -230,7 +253,10 @@ def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
         acc += r[4]
         states.append(now)
         cum.append(acc)
-    return RobotTrack(seq, states, cum)
+    tr = RobotTrack(seq, states, cum)
+    if ev.avail_on:
+        tr.extra = ev.avail_cost(states[-1][2])
+    return tr
 
 
 def plan_from_seqs(ev, orders, robots_now, seqs):
@@ -400,10 +426,12 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3 + F4: with and without the charger margin; ctx.simulate picks)."""
+    """Evaluator variants for the final choice (V3 + A4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin:   # static + dynamic (F4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
-        out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
+    if ev.margin:   # static + dynamic (A4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
+        v = Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)
+        v.avail_on, v.now, v.W, v.lam = ev.avail_on, ev.now, ev.W, ev.lam
+        out.append((" [no margin]", v))
     return out
 
 
@@ -450,6 +478,8 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
           except Exception:
               cost = estimate(ev, orders, robots_now, seqs)
           rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
+          if ev.avail_on:                                  # plan B6: the same availability cost in the final choice
+              rank += sum(decode_robot(ev, orders, robots_now[r], seqs.get(r, [])).extra for r in robots_now)
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
           if best is None or rank < best[3]:
@@ -474,6 +504,8 @@ def _schedule(day, ctx):
     robots_now = {r.id: (r.start, r.battery, 0) for r in day.robots}
     ks = known_orders(day)
     orders = {o.id: o for o in ks}
+    if getattr(day, "mode", "static") == "dynamic":
+        _set_avail(ev, ks, 0)
     g = greedy_seqs(ev, robots_now, ks)
     cost, plan, seqs = search(ctx, ev, orders, robots_now, [g],
                               SCHEDULE_ITERS_PER_ORDER * max(1, len(ks)), SCHEDULE_RESTARTS, SCHEDULE_MIN_LEFT,
@@ -529,6 +561,8 @@ def _replan(state, event, ctx):
     robots_now = _robots_now(state)
     pending = [state.orders[oid] for oid in state.pending]
     orders = {o.id: o for o in pending}
+    if getattr(day, "mode", "static") == "dynamic":
+        _set_avail(ev, state.orders.values(), state.time)
     starts, labels = [greedy_seqs(ev, robots_now, pending)], ["rebuild (greedy)"]
     w = _warm_start(ctx, ev, orders, robots_now, REPLAN_MIN_LEFT + 1.0)
     if w is not None:

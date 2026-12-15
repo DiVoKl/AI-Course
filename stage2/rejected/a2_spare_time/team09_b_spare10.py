@@ -50,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.2                  # F6 test copy
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -60,6 +60,9 @@ _STATS = {"winners": []}            # which candidate won each search (for measu
 # move several orders between robots in one step, through no worse intermediate plan (tiny day 5, step 5).
 # Static days only: 13 static days x 2 seeds -4.6% / -6.1%; 13 dynamic days x 3 seeds +7% (measurements/step5).
 CROSS_P = 0.1
+# A2 (dynamic days only): plan as if each deadline were earlier by SPARE_SHARE x (deadline - release) of that order,
+# so plans keep spare time for breakdowns and new orders. Used in the search AND in the final choice.
+SPARE_SHARE = 0.1
 CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
 
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
@@ -83,6 +86,7 @@ class Evaluator:
         self.alpha = day.alpha
         dynamic = getattr(day, "mode", "static") == "dynamic"
         self.wait_pen = (WAIT_PENALTY if dynamic else 0.0) if wait_pen is None else wait_pen
+        self.spare = SPARE_SHARE if dynamic else 0.0
         self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
         self._reserve2 = {}
@@ -172,7 +176,8 @@ class Evaluator:
             t_pick = arrive + wait + S
             t_drop = t_pick + secs + S
             work = work0 + leg1_time + secs + 2 * S
-            score = order.weight * max(0, t_drop - order.deadline) + alpha * work + pen * wait
+            dl = order.deadline - self.spare * max(0, order.deadline - order.release)   # A2
+            score = order.weight * max(0, t_drop - dl) + alpha * work + pen * wait
             if best is None or score < best[0]:
                 best = (score, before, task, end_battery, t_drop, work, wait)
         if best is None:
@@ -400,9 +405,9 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3 + F4: with and without the charger margin; ctx.simulate picks)."""
+    """Evaluator variants for the final choice (V3 + A4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin:   # static + dynamic (F4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
+    if ev.margin:   # static + dynamic (A4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
         out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
     return out
 
@@ -445,11 +450,22 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
               continue
           seen.add(key)
           plan = plan_from_seqs(vev, orders, robots_now, seqs)
+          spare_extra = 0.0
           try:
-              cost = ctx.simulate(plan, state).cost if state is not None else ctx.simulate(plan).cost
+              res = ctx.simulate(plan, state) if state is not None else ctx.simulate(plan)
+              cost = res.cost
+              spare_extra = 0.0                           # A2: the same spare-time rule in the final choice
+              if ev.spare:
+                  for oid, o in orders.items():
+                      t = res.delivered.get(oid)
+                      if t is not None:
+                          dl = o.deadline - ev.spare * max(0, o.deadline - o.release)
+                          spare_extra += o.weight * (max(0, t - dl) - max(0, t - o.deadline))
           except Exception:
               cost = estimate(ev, orders, robots_now, seqs)
           rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
+          if ev.spare:
+              rank += spare_extra
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
           if best is None or rank < best[3]:

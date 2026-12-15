@@ -34,6 +34,9 @@ What changed compared with proto_b.py (see the review for the reasons):
      restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
 """
 import math
+import os
+_F4_DEBUG = os.environ.get("F4_DEBUG")
+_F4_RULE = "R1"   # testrun: A4 + R1 (no no-margin switch in schedule() at the start of a dynamic day)
 
 PART_A_FILE = "team09.py"
 CONTRACT = {"improve": 0.5}
@@ -44,13 +47,13 @@ INF = float("inf")
 SCHEDULE_ITERS_PER_ORDER = 6000     # total iterations in schedule() = this * number of orders (split over restarts)
 SCHEDULE_RESTARTS = 4
 SCHEDULE_MIN_LEFT = 5.0             # time guard: stop searching when fewer seconds are left
-REPLAN_ITERS_PER_ORDER = 3000   # F6 test copy
+REPLAN_ITERS_PER_ORDER = 1500
 REPLAN_MIN_LEFT = 2.0               # stop the replan search with 2 s of the 5 s left (slower grader machine)
 VERBOSE = False                     # True -> prints iterations/estimates (turn off for the submission)
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
+WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -400,9 +403,9 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3 + F4: with and without the charger margin; ctx.simulate picks)."""
+    """Evaluator variants for the final choice (V3, static days only: dynamic days keep the old final choice)."""
     out = []
-    if ev.margin:   # static + dynamic (F4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
+    if ev.margin:   # A4: the no-margin variant on dynamic days too
         out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
     return out
 
@@ -436,7 +439,7 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
     variants = [("", ev)] + [(n, v) for n, v in _variants(ctx, ev)]
     for vn, vev in variants[1:]:
         cands.append(("greedy" + vn, greedy_seqs(vev, robots_now, list(orders.values()))))
-    seen, best = set(), None
+    seen, best, bm = set(), None, None
     for (vn, vev) in variants:
       if ctx.time_left() < 0.5: break
       for name, seqs in cands:
@@ -453,7 +456,24 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
           if best is None or rank < best[3]:
-              best = (cost, plan, seqs, rank, name + vn)
+              best = (cost, plan, seqs, rank, name + vn, vev)
+          if vn == "" and (bm is None or rank < bm[3]):
+              bm = (cost, plan, seqs, rank, name, vev)
+    if best is not None and bm is not None and best is not bm and getattr(ev.day, "mode", "") == "dynamic":
+        if "R1" in _F4_RULE and state is None:
+            best = bm                                     # R1: no switch at the start of the day
+        elif "R2" in _F4_RULE and bm[3] - best[3] < ev.S:
+            best = bm                                     # R2: gain must be worth one service time of lateness
+    if _F4_DEBUG and getattr(ev.day, "mode", "") == "dynamic":
+        def endbat(c):
+            return sum(decode_robot(c[5], orders, robots_now[r], q).states[-1][1] for r, q in c[2].items())
+        def startbat():
+            return sum(v[1] for v in robots_now.values())
+        t = state.time if state is not None else 0
+        sw = "[no margin]" in best[4]
+        print("A4 t=%5d %-6s gain %6.0f (%.1f%%)  end battery: chosen %4d  margin-plan %4d  (robots now %d)  orders %d"
+              % (t, "SWITCH" if sw else "keep", bm[3] - best[3], 100 * (bm[3] - best[3]) / max(1, bm[3]),
+                 endbat(best), endbat(bm), startbat(), len(orders)))
     if len(_STATS["winners"]) < 1000:
         _STATS["winners"].append(best[4])
     return best[:3]

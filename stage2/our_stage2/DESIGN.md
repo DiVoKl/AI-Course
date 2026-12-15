@@ -8,14 +8,16 @@ grader or our test tools; the commands and raw outputs are in `TEST_LOG.md` and 
 | | ours | baseline |
 |---|---|---|
 | public static days 1 / 2 / 3 | 1,652 / 2,489 / 962 (share 104%) | 4,687 / 8,558 / 2,645 |
-| hidden-size static days 1-5, 77, 78 (each day run alone) | share 98% (79-107% per day) | 0% |
-| 100 public days 8001-8100, **static**, total | 274,611 – 88 better / 12 within 10% / **0 worse** | 786,467 |
-| 100 public days 8001-8100, **dynamic**, total (mean of 2 runs) | 1,063,649 – 92 better / 4 within 10% / 4 worse | 2,835,651 |
-| 10 hidden-size days 8001-8010, static / dynamic | 93,020 / 216,261 – better on 10 of 10 / 10 of 10 | 177,465 / 625,181 |
+| hidden-size static days 1-5, 77, 78 (each day run alone) | share 108% (91-143% per day) | 0% |
+| 100 public days 8001-8100, **static**, total | 274,903 – 88 better / 12 within 10% / **0 worse** | 786,467 |
+| 100 public days 8001-8100, **dynamic**, total | 1,036,072 – 90 better / 7 within 10% / 3 worse | 2,835,651 |
+| 10 hidden-size days 8001-8010, static / dynamic | 60,302 / 217,439 – better on 10 of 10 / 10 of 10 | 177,465 / 625,181 |
 | stranded robots / missed orders / warnings / router errors | 0 on every grader day | – |
 
-Measured on 14.12 with the test bench `stage2/bench/bench.py` (every run stored in `bench/results.db`; noise between
-two identical runs of 100 dynamic days: +-0.4% on the total). The numbers of the earlier steps are in `TEST_LOG.md`.
+Measured on 15.12 with the test bench `stage2/bench/bench.py` on a quiet machine, one day at a time, like the grader
+(every run stored in `bench/results.db`; noise between two identical runs of 100 dynamic days: +-0.4% on the total).
+This is the version with plans B12 (fast router) and B6 (availability cost), adopted 15.12: over the same 240 runs it
+is 2.7% cheaper than the version before (TEST_LOG B30). The numbers of the earlier steps are in `TEST_LOG.md`.
 
 ## a. How we defined the problem
 
@@ -47,6 +49,10 @@ two identical runs of 100 dynamic days: +-0.4% on the total). The numbers of the
   evaluation**: a move changes at most two robots from a given position, so only those tails are re-decoded.
   The router legs depend on (building, battery, order), not on the clock, so they are memoised: after the first
   second almost no router calls are needed. **Rejected:** `ctx.simulate` inside the loop – exact but far too slow.
+- **Availability cost (dynamic days only, plan B6):** each robot also pays 680 x (1 - exp(-lam x D)) when its plan
+  keeps it busy D more seconds while new orders can still arrive (lam = orders known at the start / release window
+  seen; 680 = measured average cost of an order that arrives while no robot is free). Used in the search and in the
+  final choice. It makes the search prefer plans that leave robots free for the orders that have not arrived yet.
 - **The estimate's blind spot (measured):** it ignores charger queues. On hidden day 3 three restarts found plans it
   rated ~1,900 that really cost 2,711-3,273 (`measurements/diag`). The final `ctx.simulate` choice protects us.
 - **Time:** temperature follows the larger of iteration progress and time progress, and each restart gets a fair
@@ -69,7 +75,7 @@ two identical runs of 100 dynamic days: +-0.4% on the total). The numbers of the
   the plain greedy baseline (8049 +18%, 8061 +66%): the margin added charging stops the baseline did not need, and its
   plan was never one of our candidates. The search still uses the margin, but the final choice now also decodes every
   candidate without it and lets `ctx.simulate` pick. Static: 2 losses -> 0, total -3.0% (hidden-size days -9.0%).
-  Dynamic (`F4`, same rule): total -5.0% (2 x 100 days; noise +-1%), losses to the baseline 8 -> 4, but 4 days get
+  Dynamic (`A4`, same rule): total -5.0% (2 x 100 days; noise +-1%), losses to the baseline 8 -> 4, but 4 days get
   more than 2x worse than before (8031, 8054, 8059, 8030 – all still better than the baseline). Two rules against
   those days (no switch at the start of the day; ignore small gains) lost more than they saved (`TEST_LOG.md` B18).
   The charger-removal test gives the same result as with the margin alone (days 1-2 no stranding; day 3 the
@@ -89,6 +95,12 @@ The router finds the fastest route for *one* robot from A to B with a given batt
 
 We also had to change the router itself: part A required "never return None", so it returned `[]` for "no route",
 which part B counts as an invalid plan (215-295 router errors per day). It now returns `None` (0 errors since).
+
+Since 15.12 the router is also about 4x faster with the same answers (plan B12; 2,500 random routes compared with
+the old router: same time on every one, 0 errors): it keeps the campus map across requests (it still reads all roads
+on every request and rebuilds the map when they changed, so world_change is safe) and uses the exact "relaxed" A*
+guess of part A design B, kept per goal. The scheduler also reuses a route computed at a higher battery when it has
+no charging stop and the battery is enough. More search fits in the same time: hidden static share 104% -> 108%.
 
 ## e. A case where a lower cost does not mean better service
 
@@ -128,6 +140,8 @@ Measured on the 7 hidden-size static days, 3 runs each (`measurements/step8`), p
 
 Re-checked on 14.12 with the final version (with and without the margin in the final choice), each day run alone:
 98% together (95 / 107 / 100 / 96 / 98 / 103 / 79%); with two graders running at the same time (a busy machine) 81%.
+In the official results file (15.12, `results_team09_b_hidden_static.json`, with B12 + B6): 108% (95 / 103 / 91 / 100 /
+108 / 143 / 107%); the weakest day rose from 69% to 91% because the faster router leaves more time for the search.
 
 The rule we fixed *before* measuring: promise 0.75 only if the slow machine is clearly above 75%. It is not (days 5
 and 77 need more search time than half the budget), so we promise 0.5 – met at both speeds. **Rejected:** 0.9 /

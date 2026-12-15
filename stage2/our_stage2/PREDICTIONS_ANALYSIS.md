@@ -76,3 +76,47 @@ know future orders.
 1 dynamic (`predictions_b_v1.json`); the submitted file has 2,500 / 1,000 / 13,000. TO CONFIRM BY THE TEAM – our
 reading of the change: 2,500 and 1,000 follow the prototype's best runs (2,495 and 962, both at the best known), and
 13,000 for day 1 dynamic was set just below the baseline (13,200) because the prototype was still 6% worse there.
+
+## Update 15.12 – the same measurement with the code we submit
+
+After this analysis the scheduler changed in two places (`TEST_LOG.md` B15, B18, B20): the final choice also tries
+every candidate plan without the charger margin (static and dynamic days), and the waiting penalty went from 0.1 to
+0.05. `predictions_b.json` stays as submitted on 09.12. Same command, final code
+(`results_team09_b.json`; all commands in `TEST_LOG.md` B24):
+
+| day | predicted (09.12) | measured 12.12 | **measured 15.12 (final)** | final / predicted | verdict |
+|---|---|---|---|---|---|
+| 1 static | 2,200 | 1,746 | **1,652** | 0.75 | within 30% |
+| 2 static | 2,500 | 2,686 | **2,489** | 1.00 | within 30% |
+| 3 static | 1,000 | 962 | **962** | 0.96 | within 30% |
+| 1 dynamic | 13,000 | 8,030 | **7,995** | 0.61 | off by > 30% |
+| 2 dynamic | 13,000 | 7,815 | **9,808** | 0.75 | within 30% |
+| 3 dynamic | 27,000 | 5,331 | **5,922** | 0.22 | off by > 30% |
+
+- **2 static (2,686 -> 2,489):** exactly the effect described above – the charger margin removed a charging choice
+  the best plan uses. The final choice now also tries the plan without the margin, and the result is at the best
+  known (2,495).
+- **1 and 3 dynamic** are still off by more than 30% for the reason explained above (the waiting penalty, found
+  after the predictions); the final changes did not move them much.
+- **2 dynamic (7,815 -> 9,808)** is now inside 30%, but that is the run-to-run spread of this day (7,815-13,857 over
+  5 runs on 12.12), not a real change: on 100 dynamic days (seeds 8001-8100, 2 runs each) the final code is 7.6%
+  cheaper than the 12.12 code (1,063,649 vs 1,150,711).
+
+## Update 15.12 (evening) – after adopting plans B12 + B6
+
+The scheduler now uses the fast router (B12) and, on dynamic days, the availability cost (B6) (`TEST_LOG.md` B30).
+Static days are unchanged; the dynamic days moved. Same command, `results_team09_b.json`:
+
+| day | predicted (09.12) | measured 15.12 (before) | **measured 15.12 (B12 + B6)** | final / predicted | verdict |
+|---|---|---|---|---|---|
+| 1 static | 2,200 | 1,652 | **1,652** | 0.75 | within 30% |
+| 2 static | 2,500 | 2,489 | **2,489** | 1.00 | within 30% |
+| 3 static | 1,000 | 962 | **962** | 0.96 | within 30% |
+| 1 dynamic | 13,000 | 7,995 | **11,816** | 0.91 | within 30% |
+| 2 dynamic | 13,000 | 9,808 | **15,649** | 1.20 | within 30% |
+| 3 dynamic | 27,000 | 5,922 | **5,004** | 0.19 | off by > 30% |
+
+- **1 and 2 dynamic** are now inside 30%, but not because the predictions were good: these two days got worse with
+  B6 (the availability cost keeps robots free for orders that, on these two days, do not need them). Over 100 public
+  dynamic days the new code is 5.1% cheaper (1,036,072 vs 1,091,611), so we accept the loss on these two days.
+- **3 dynamic** is still far below the prediction, for the reason given above (the waiting penalty).

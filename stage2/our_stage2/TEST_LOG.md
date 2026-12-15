@@ -178,24 +178,24 @@ and what we changed because of it. Raw outputs are in `measurements/` (folder gi
   a few swing a lot (8045: 1,004 / 6,870 – the search stops on the CPU clock). Rule since then: judge a change on the
   100-day total (difference must exceed the noise band), the number of losses and the worst days, never on one day.
 
-### B17. F1 – final choice scored against made-up future orders (REJECTED) – `stage2/rejected/f1_future_orders/`
+### B17. A1 – final choice scored against made-up future orders (REJECTED) – `stage2/rejected/a1_future_orders/`
 - **Idea:** 65% of the dynamic gap comes from orders not yet known. In the final choice, add to each candidate the
   extra cost of serving a few made-up future orders (buildings, slack and weights drawn from the day's own known
   orders, arrival rate from the orders seen so far), inserted at their cheapest place.
-- **F1 (4 scenarios):** dynamic +2.0% vs the solution, 3 replans over the 5 s limit (old plan kept: 8064 1,313 ->
+- **A1 (4 scenarios):** dynamic +2.0% vs the solution, 3 replans over the 5 s limit (old plan kept: 8064 1,313 ->
   11,508). Why: (1) the time check was only between candidates; (2) 4 scenarios are noisy, and the "future gain" was
   often larger than the real difference (8043 1,512 -> 6,880); (3) one made-up order that fits nowhere counted as a
   missed order (7,200 x weight) and decided the choice alone.
-- **F1 fixed:** hard time stop inside the scoring; up to 40 scenarios while time allows; switch only if the mean gain
+- **A1 fixed:** hard time stop inside the scoring; up to 40 scenarios while time allows; switch only if the mean gain
   is more than 2 standard errors; scenarios with an unfittable made-up order are dropped for everyone; made-up orders
   use real pickup -> dropoff pairs. **Result:** +0.2% (no gain), 0 time failures, 20 days better / 23 worse.
-- **F1 as the judge for F4 (B18):** -4.3% vs the solution but +2.6% worse than F4 alone.
+- **A1 as the judge for A4 (B18):** -4.3% vs the solution but +2.6% worse than A4 alone.
 - **Why it cannot work like this:** the made-up futures can only be scored with our fast estimate (the simulator
   cannot run made-up orders); the estimate ignores charger queues and cannot know where real orders will come from,
   so the judge is calm but not predictive. **Kept for later:** it would need a better model of the future (e.g. the
   real arrival pattern of grading days) or a simulator that accepts extra orders.
 
-### B18. F4 – the same final choice on dynamic days (ADOPTED) – `stage2/rejected/f4_judges_and_spike_rules/`
+### B18. A4 – the same final choice on dynamic days (ADOPTED) – `stage2/rejected/a4_judges_and_spike_rules/`
 - **Changed:** the with/without-margin final choice of B15 is used on dynamic days too (one condition removed).
 - **Result (2 x 100 dynamic days):** 1,152,656 -> 1,094,976 (**-5.0%**, noise band +-1% -> a real difference);
   losses to the baseline 8 -> 4; replan max 3.1 s; 0 errors. Hidden size, 10 days: static -9.0%, dynamic -4.7% vs
@@ -204,8 +204,8 @@ and what we changed because of it. Raw outputs are in `measurements/` (folder gi
   the baseline. Diagnosis (debug run): not low batteries (robots end with the same or more battery); many switches
   are near-ties early in the day that change the rest of the day.
 - **Rules tried against those days (rejected):** R1 no switch in schedule() at the start of the day: -4.2% (+2.6%
-  vs F4 alone, removed 1 of 4 bad days, lost 8045 / 8051 / 8064); R2 switch only if the gain is at least one service
-  time of lateness: worse than before F4 on the 12 test days; R1+R2: worse still.
+  vs A4 alone, removed 1 of 4 bad days, lost 8045 / 8051 / 8064); R2 switch only if the gain is at least one service
+  time of lateness: worse than before A4 on the 12 test days; R1+R2: worse still.
 
 ### B19. Final checks of the submitted version (14.12) – `stage2/check/contract/`
 - `python ../teachers_stage2/grader_b.py team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78`
@@ -215,14 +215,14 @@ and what we changed because of it. Raw outputs are in `measurements/` (folder gi
   stranded at the isolated charger 15 – the same as with the margin alone (B7), so the final choice without the
   margin did not weaken the protection in this test.
 
-### B20. WAIT_PENALTY re-tuned on 100 days (ADOPTED: 0.1 -> 0.05) – `stage2/check/f6/`
+### B20. WAIT_PENALTY re-tuned on 100 days (ADOPTED: 0.1 -> 0.05) – `stage2/check/a6/`
 - **Why:** the waiting penalty was tuned on 13 days (B6); the bench now allows 100 days with a noise verdict.
-- `py bench.py run ../check/f6/team09_b_wp005.py --tag f6_wp005 --repeat 2` (and wp000 / wp020 / wp030, 1 run each)
+- `py bench.py run ../check/a6/team09_b_wp005.py --tag a6_wp005 --repeat 2` (and wp000 / wp020 / wp030, 1 run each)
 - **Result (100 dynamic days, vs 0.1 = 1,091,313 in the same kind of run):** 0 -> 1,699,103 (+56%, 15 losses to the
   baseline); 0.05 -> 1,064,566 (-2.5%); 0.2 -> 1,076,606 (-1.4%); 0.3 -> 1,089,053 (-0.2%). Second run of 0.05:
   mean 1,063,649 vs 1,094,976 (both 2 runs) = **-2.9%, noise band +-0.7% -> real**; losses to the baseline 4 = 4
   (8082, 8038, 8036, 8009 instead of 8048, 8036, 8038, 8016); late orders 7.2 -> 6.9 per day. Big swings on single
-  days both ways (8048 -76%, 8022 +809%), as with F4.
+  days both ways (8048 -76%, 8022 +809%), as with A4.
 - **Hidden size (10 days 8001-8010, 1 run):** 221,011 vs 216,261 (+2.2%), 5 days better / 5 worse, 10/10 better than
   the baseline – not conclusive (single days swing +-40%); to be re-checked on more hidden-size days.
 - **Decision (team):** adopt 0.05 – a real gain on 2 x 100 public days for a one-number change.
@@ -230,11 +230,142 @@ and what we changed because of it. Raw outputs are in `measurements/` (folder gi
   same / 10 worse; resampling the days: -8.4% .. +6.8% (90%) -> no sign that 0.05 is worse on grading-size days (the
   +2.2% on 10 days above was noise: the same 10 days gave -4.6% in this run). replan() max 3.1 s for both. Kept 0.05.
 
-### B21. More replan() search (REJECTED) – `stage2/rejected/f6_tuning/`
+### B21. More replan() search (REJECTED) – `stage2/rejected/a6_tuning/`
 - **Why:** replan() used at most 3.2 s of its 5 s; more search per event might plan new orders better.
-- `py bench.py run ../check/f6/team09_b_rp2250.py --tag f6_rp2250` (and rp3000), 100 dynamic days each
+- `py bench.py run ../check/a6/team09_b_rp2250.py --tag a6_rp2250` (and rp3000), 100 dynamic days each
 - **Result:** REPLAN_ITERS_PER_ORDER 1,500 -> 2,250: 1,072,595 (+0.8% vs the solution); -> 3,000: 1,064,753 (+0.1%);
   the solution itself moves 0.2% between two runs. Losses to the baseline 4 in all three. replan() max stays 3.1 s.
 - **Found:** on the hard events the time guard (stop with 2 s left) ends the search before the step count; on the easy
   ones 1,500 steps already find the same plan. More steps change nothing. **Kept 1,500.**
+
+### B22. A2 – spare time before deadlines (REJECTED) – `stage2/rejected/a2_spare_time/`
+- **Idea:** 35% of the dynamic lateness is on orders known at the start whose tight plan was broken by a breakdown.
+  On dynamic days, plan as if each deadline were earlier by SPARE_SHARE x (deadline - release) of that order, in the
+  search and in the final choice (simulated cost + the same rule on the simulated delivery times).
+- **Result (100 dynamic days, 1 run each, vs the solution's mean of 2 runs 1,063,649):** 0.1 -> 1,053,224 (-1.0%,
+  6 losses to the baseline instead of 4-5); 0.2 -> +4.7%; 0.3 -> +6.4%. Lateness of orders known at the start fell
+  (321,927 -> 287,984 at 0.3) but lateness of orders arriving later rose more (619,367 -> 718,552): robots busy
+  finishing known orders early are not free for new ones. **Kept the solution without spare time.**
+- **Why 0.3 is bad (analysis):** (1) racing the earlier "fake" deadlines, the search books the robots back-to-back on
+  the known orders, so when a new order arrives every robot is inside a task replan() cannot change, and the new
+  order waits (+16% lateness on late arrivals, which are 65% of all lateness); (2) the buffer is a share of each
+  order's own window, so relaxed orders get the biggest buffer (2,700 s window -> 810 s, 900 s window -> 270 s) and
+  are served before tight ones - the urgency order is distorted; (3) the final choice uses the same rule, so it also
+  prefers plans that look good against the fake deadlines even when their real simulated cost is higher; (4) the only
+  upside is fewer extreme days (losses to the baseline 5 -> 3), but the average day gets worse (34 better / 46 worse).
+
+### B23. A3 – fairness: long delays cost more than linearly (REJECTED) – `stage2/rejected/a3_fairness/`
+- **Idea:** normal orders carry 75% of the dynamic lateness and some were pushed back at every replan until hours
+  late. On dynamic days, count lateness as late x (1 + k x late / window), window = the order's deadline - release,
+  in the search and in the final choice, so one very late order costs more than spreading the delay.
+- **Result (100 dynamic days, 1 run each, vs the solution's mean of 2 runs 1,063,649):** k = 1 -> 1,148,881 (+8.0%,
+  6 losses to the baseline); k = 1 on top of A2 (share 0.1) -> 1,141,754 (+7.3%, 7 losses).
+- **Why:** (1) normal-order lateness went up (712,595 -> 739,241), not down; (2) priority orders paid most
+  (228,699 -> 285,738, +25%): one long-late normal order can outweigh a slightly late priority order although the
+  real cost weighs priority x3; (3) the final choice adds a penalty the grader does not have, so it often picks a plan
+  that is dearer in real cost; (4) A2 and A3 together add their weaknesses. k = 0.5 / 2 not run (expected 0..+8%).
+- **End of the A plan:** adopted A4 (-5.0%) and WAIT_PENALTY 0.05 (-2.9%); rejected A1, A2, A3, the spike rules and
+  more replan() steps; A5 (moving idle robots ahead) was not built, it depended on A1's model of future orders.
+
+### B24. Official results files regenerated with the final code (15.12) – `our_stage2/results_*.json`, `replay_*.html`
+- **Why:** the grader keeps `results_<file>.json` for grading; ours were from the 12.12 code.
+- `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json --show --no-open`
+  (-> `results_team09_b.json`, copied to `results_team09_b_public.json`, and the 6 replays):
+  static 1,652 / 2,489 / 962, dynamic 7,995 / 9,808 / 5,922; predictions: see `PREDICTIONS_ANALYSIS.md` (update).
+- `--size hidden --mode dynamic --seeds 1 2 3`: 11,794 / 42,925 / 6,870 (baseline 41,690 / 86,232 / 11,053).
+- `--size hidden --mode static --seeds 1 2 3 4` and `--seeds 5 77 78` (one after the other, merged into
+  `results_team09_b_hidden_static.json`): contract share **104%** together (93 / 109 / 69 / 96 / 96 / 132 / 97%).
+- `--seeds 1009`: static 707.5 (= best known), dynamic 2,577 (baseline 39,070).
+- `--tiny --seeds 1 2 3 4 5 --oracle my_oracle_b.py`: 351.80 / 256.75 / 345.45 / **360.70** / 366.30; tiny day 4
+  improved from 387.25 to the oracle's 360.70 (the oracle uses the template charging rule = no margin, which the final
+  choice now also tries); day 1 still beats the oracle by 1.85, as explained in `measurements/step5/STEP5_NOTES.md`.
+- `results_baseline_public.json` (template baseline) not re-run: not our code.
+
+### B25. Measuring where the next upgrade can pay (plans B1-B14, 15.12) – `stage2/check/calc/`
+- **Plan B3 (REJECTED, `stage2/rejected/b3_more_start_search/`):** 3x the schedule() search at the start of dynamic
+  days: 1,067,020 vs 1,063,649 on 100 dynamic days (+0.3%), losses to the baseline 4. The first plan is replanned at
+  the first event, so a better start plan does not last.
+- **Idle robots when an order arrives** (`b2_measure.py`, 12 dynamic days, 105 orders known only during the day): in
+  89% of the cases NO robot was idle at that moment, and those cases carry 100% of the lateness of such orders (wait
+  until pickup 1,737 s vs 946 s when a robot was idle). The 43% idle robot time is mostly late in the day, after the
+  last orders (releases end at 60% of the day). Plan B2 (positioning idle robots) therefore has almost nothing to work
+  with: dynamic gains must come from doing the work faster (charging, search), not from where idle robots wait.
+- **More search time on hidden static days** (`tools/diag_day.py --budget 2`): hidden day 3: 2,413 -> 1,892 (-22%),
+  hidden day 78: 4,942 -> 4,621 (-6.5%). The search is short of time on the grading-size days; the router takes about
+  half of schedule() (`b1_measure.py`: 10.6 s of 20 s on hidden day 3). Reusing a route computed at a higher battery
+  when it fits would save 36% of the route computations; full-battery reuse alone only 10%.
+- **Charging** (`b5_measure.py`, public days 1-3): 41,790 s of charging, of which only 6% is unused at the end of the
+  day - partial charging can only help through timing.
+
+### B26. Plan B12 – faster router (tested, decision pending) and B12 + A2 (REJECTED) – `stage2/rejected/b12_alone/`
+- **Change (test copy):** the part B router keeps the campus map across route requests (read and compared on every
+  request, so a changed campus is detected) and uses the exact "relaxed" A* guess (fastest time / least energy /
+  time + charging to the goal) once per (campus, goal); the scheduler reuses a route computed with a higher battery
+  when it has no charging stop and its energy fits (exact). `check/b12/router_check.py`: 2,500 random routes on 5
+  campuses -> identical travel times and no-route answers, 0 router errors, 4.2x faster.
+- **Result vs the solution:** hidden static 10 days (4 at once) -34.5%, 0 days worse; contract days each alone 102%
+  (solution 104%), weakest day 83% (solution 69%); hidden dynamic -0.4%; public static -0.3%; public dynamic +1.4%
+  (2 runs, identical: 1,078,718 / 1,079,245), losses to the baseline 6 instead of 4.
+- **B12 + A2 (spare share 0.3) – REJECTED (`stage2/rejected/b12_with_a2/`):** public dynamic +9.9%, hidden dynamic
+  +8.3%, 7 losses to the baseline: lateness of orders arriving later rose to 732,172 (solution 628,604).
+
+### B27. Plan B14 – ruin-and-recreate move (REJECTED) – `stage2/rejected/b14_ruin_recreate/`
+- **Change:** in 1% of the annealing iterations, remove a random order and its nearest orders by pickup (2-5 in all)
+  from every robot and re-insert them one by one at their cheapest place; accepted with the annealing rule.
+- **Result (vs the solution; same days, 4 days at a time):** hidden static 10 days +3.5% (B12 + B14: -28.9%, B12
+  alone -34.5%); hidden dynamic -5.1% (B12 + B14: +2.0%); public static -0.2% (+0.6%); public dynamic 100 days +3.0%
+  (+4.0%), 24 days worse / 16 better. No errors or time failures.
+- **Why:** one move costs about 40 normal moves, so on the time-limited hidden static days the search makes fewer
+  moves; the hidden-dynamic gain (10 days, 1 run) did not hold on 100 public dynamic days.
+
+### B28. Plan B6 – availability cost, on the solution and on B12 – `stage2/check/candidate_b12_b6/`, `stage2/rejected/b6_availability/`
+- **Idea:** a robot kept busy for D more seconds while new orders can still arrive misses them with probability
+  1 - exp(-lam x D); such an order costs about 680 (measured: weighted lateness of orders that arrived while no robot
+  was free). Per robot: p x 680 x (1 - exp(-lam x D)), D counted only until the last release seen, lam = orders known
+  at the start / release window. Dynamic days only, in the search (per-robot term in the estimate) and in the final
+  choice.
+- **Result, public dynamic 100 days vs the solution (1,063,649):** on the solution p = 50 / 100 / 200%: +0.4% / +1.6% /
+  +1.5%; on B12 (+1.4% alone): +1.1% / **-1.9%** / -1.0%. B12 + B6 100%, second run identical (1,043,390 /
+  1,043,038): -1.9%, 3 losses to the baseline (solution 4, B12 6).
+- **Hidden dynamic 30 days (8001-8030) vs the solution (758,246):** B12 -5.1% (90% range -11.6% .. +2.0%), B12 + B6
+  100% -0.9% (-8.4% .. +7.5%); the first 10 days alone had shown +6.2% for B12 + B6.
+- **Against the baseline (all days):** B12 + B6 100% public static -65.2%, public dynamic -63.2%, hidden static (10
+  days, 4 at once) -65.7%, hidden dynamic (30 days) -61.3%; solution -65.1% / -62.5% / -47.6% / -60.9%.
+- **Kept as a candidate (not adopted yet):** `stage2/check/candidate_b12_b6/` (team09_b.py + team09.py). Rejected: B6
+  on the solution and B6 50% / 200% on B12. Dropped from the plan: B13 (B12's router already keeps the map).
+
+### B29. Plan B12 alone – scrapped as a stand-alone option (15.12) – `stage2/rejected/b12_alone/`
+- B12 alone and the candidate B12 + B6 have the same static results; on public dynamic days B12 alone is +1.4% with 6
+  losses to the baseline, the candidate -1.9% with 3. The router and route reuse stay in the candidate
+  (`stage2/check/candidate_b12_b6/`). Remaining choice: the candidate or the current solution.
+
+### B30. Final check on a quiet machine and adoption of B12 + B6 (15.12)
+- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in `stage2/bench/SUMMARY_before_reset.md`
+  and was erased. New runs: one day at a time (`--jobs 1`), 1 run per day, lecturer / solution / candidate, on public
+  days 1-3 and 8001-8100 and hidden-size days 1-5, 77, 78, 8001-8010, static and dynamic (240 runs per version).
+- **Result (lower is better; W/T/L vs the lecturer, +-10%):**
+
+| days | lecturer | solution | candidate B12 + B6 | candidate vs solution |
+|---|---|---|---|---|
+| public 8001-8100 static | 786,467 | 279,080 (88/12/0) | 274,903 (88/12/0) | -1.5% |
+| public 8001-8100 dynamic | 2,835,651 | 1,091,611 (93/2/5) | 1,036,072 (90/7/3) | -5.1% (30 better / 37 tie / 33 worse) |
+| public 1-3 static | 15,889 | 5,104 | 5,104 | 0% |
+| public 1-3 dynamic | 101,755 | 24,135 | 32,469 | +34.5% (days 1 and 2) |
+| hidden 17 days static | 294,308 | 113,660 (17/0/0) | 107,141 (17/0/0) | -5.7% |
+| hidden 17 days dynamic | 1,019,444 | 391,685 (17/0/0) | 398,494 (17/0/0) | +1.7% |
+| **all 240** | 5,053,514 | 1,905,275 (221/14/5) | 1,854,183 (218/19/3) | **-2.7%** |
+
+- Largest single-day swings (public dynamic): 8004 -25,267 for the candidate; 8057 +9,663, 8059 +6,676. Without
+  day 8004 the candidate is still -2.9% on public dynamic. Losses to the lecturer: solution 8009, 8030, 8036, 8038,
+  8082; candidate 8016, 8036, 8080. No errors, no violations; longest schedule() 23.5 s, longest replan() 3.04 s.
+- **Decision: ADOPTED** (team decision 15.12). `our_stage2/team09_b.py` and `our_stage2/team09.py` are now the
+  candidate's files; the previous official files are kept in `stage2/check/previous_official_15_12/`.
+- **Checks after the swap:** router vs the previous router, 2,500 random routes on 5 days: same time on every
+  route, same no-route answers, 0 errors, x4.0 faster. Official grader runs (results files regenerated): public static
+  1,652 / 2,489 / 962 (share 104%), public dynamic 11,816 / 15,649 / 5,004 (same as the bench, deterministic), hidden
+  dynamic 1-3 18,597 / 51,028 / 8,529, hidden static 1-5, 77, 78 share 108% (95 / 103 / 91 / 100 / 108 / 143 / 107%),
+  day 1009 707.5 / 2,577, tiny days 1-5 unchanged (= oracle; day 1 below the oracle as before). break_it_b 8 tries:
+  no failure.
+- **Known weak spot:** public dynamic days 1 and 2 (11,816 / 15,649; before 7,995 / 9,808). Day 1 is now only 10%
+  below the baseline (13,200).
 
