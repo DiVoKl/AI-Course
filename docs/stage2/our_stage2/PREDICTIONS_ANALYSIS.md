@@ -79,10 +79,10 @@ reading of the change: 2,500 and 1,000 follow the prototype's best runs (2,495 a
 
 ## Update 15.12 – the same measurement with the code we submit
 
-After this analysis the scheduler changed in two places (`TEST_LOG.md` B15, B18, B20): the final choice also tries
+After this analysis the scheduler changed in two places (`archive/TEST_LOG.md` B15, B18, B20): the final choice also tries
 every candidate plan without the charger margin (static and dynamic days), and the waiting penalty went from 0.1 to
 0.05. `predictions_b.json` stays as submitted on 09.12. Same command, final code
-(`results_team09_b.json`; all commands in `TEST_LOG.md` B24):
+(`results/results_team09_b_public.json`; all commands in `archive/TEST_LOG.md` B24):
 
 | day | predicted (09.12) | measured 12.12 | **measured 15.12 (final)** | final / predicted | verdict |
 |---|---|---|---|---|---|
@@ -104,8 +104,8 @@ every candidate plan without the charger margin (static and dynamic days), and t
 
 ## Update 15.12 (evening) – after adopting plans B12 + B6
 
-The scheduler now uses the fast router (B12) and, on dynamic days, the availability cost (B6) (`TEST_LOG.md` B30).
-Static days are unchanged; the dynamic days moved. Same command, `results_team09_b.json`:
+The scheduler now uses the fast router (B12) and, on dynamic days, the availability cost (B6) (`archive/TEST_LOG.md` B30).
+Static days are unchanged; the dynamic days moved. Same command, `results/results_team09_b_public.json`:
 
 | day | predicted (09.12) | measured 15.12 (before) | **measured 15.12 (B12 + B6)** | final / predicted | verdict |
 |---|---|---|---|---|---|

@@ -1,1 +1,0 @@
-public day 2 no_charger    cost    8038.6 | sched 4.7s, replans 11 (max 1.81s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok

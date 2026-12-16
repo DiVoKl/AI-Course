@@ -89,6 +89,6 @@ Lecturer total on these days: 1939474 (30 days).
 ## Kept after the reset
 
 - current solution: `our_stage2/team09_b.py` + `our_stage2/team09.py`
-- candidate B12 + B6: `check/candidate_b12_b6/` (public dynamic -1.9%, hidden static -34.5% with 4 days at a time,
+- candidate B12 + B6: `backups/b12_b6/` (public dynamic -1.9%, hidden static -34.5% with 4 days at a time,
   hidden dynamic 30 days -0.9%, contract 102% each day alone)
-- everything else: `rejected/` (see its README) and `our_stage2/TEST_LOG.md` B13-B29
+- everything else: `rejected/` (see its README) and `our_stage2/archive/TEST_LOG.md` B13-B29
