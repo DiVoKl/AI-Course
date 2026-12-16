@@ -15,42 +15,42 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 2692.8,
+     "official_cost": 2208.25,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 18.91,
+     "schedule_secs": 18.83,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
-      14,
-      21,
-      33
+      8,
+      9,
+      27
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 1106.0,
+     "queue_wait": 1370.0,
      "replans": [],
      "router": {
-      "requests": 409830,
-      "cache_hits": 402498,
-      "solver_runs": 7277,
-      "edge_calls": 157895,
-      "no_route": 1543,
+      "requests": 207056,
+      "cache_hits": 200604,
+      "solver_runs": 6431,
+      "edge_calls": 707410,
+      "no_route": 1553,
       "errors": 0,
-      "solver_secs": 10.751304799741774,
-      "max_calls": 93
+      "solver_secs": 2.6334282770485515,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 4,
+     "what_ifs": 12,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 2692.8,
+   "cost": 2208.25,
    "baseline": 5658.3,
-   "vs_baseline": 0.524,
+   "vs_baseline": 0.61,
    "best_known": 2031.2,
-   "improvement": 0.818
+   "improvement": 0.951
   },
   {
    "seed": 2,
@@ -61,51 +61,52 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 17745.35,
+     "official_cost": 18013.9,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 17.53,
+     "schedule_secs": 17.17,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
       1,
-      3,
       13,
-      16,
+      14,
+      15,
       19,
-      21,
+      23,
       24,
-      26,
       29,
+      30,
       31,
       32,
+      33,
       34
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 1093.0,
+     "queue_wait": 1406.0,
      "replans": [],
      "router": {
-      "requests": 344576,
-      "cache_hits": 337881,
-      "solver_runs": 6637,
-      "edge_calls": 169907,
+      "requests": 202096,
+      "cache_hits": 196078,
+      "solver_runs": 5996,
+      "edge_calls": 659560,
       "no_route": 1465,
       "errors": 0,
-      "solver_secs": 10.964418199942884,
-      "max_calls": 100
+      "solver_secs": 3.635202692963503,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 12,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 17745.35,
+   "cost": 18013.9,
    "baseline": 41024.3,
-   "vs_baseline": 0.567,
+   "vs_baseline": 0.561,
    "best_known": 18621.05,
-   "improvement": 1.039
+   "improvement": 1.027
   },
   {
    "seed": 3,
@@ -116,42 +117,41 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 2174.4,
+     "official_cost": 2044.8,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 16.25,
+     "schedule_secs": 17.79,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
-      4,
-      27,
-      33
+      7,
+      15
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 1310.0,
+     "queue_wait": 1081.0,
      "replans": [],
      "router": {
-      "requests": 369821,
-      "cache_hits": 362226,
-      "solver_runs": 7543,
-      "edge_calls": 171630,
+      "requests": 193960,
+      "cache_hits": 187159,
+      "solver_runs": 6787,
+      "edge_calls": 746570,
       "no_route": 1849,
       "errors": 0,
-      "solver_secs": 9.241467000047123,
-      "max_calls": 102
+      "solver_secs": 2.841702377000729,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 12,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 2174.4,
+   "cost": 2044.8,
    "baseline": 3759.8,
-   "vs_baseline": 0.422,
+   "vs_baseline": 0.456,
    "best_known": 1869.15,
-   "improvement": 0.839
+   "improvement": 0.907
   },
   {
    "seed": 4,
@@ -162,38 +162,38 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 1891.05,
+     "official_cost": 1880.45,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 17.12,
+     "schedule_secs": 18.66,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
      "missed": [],
      "stranded": [],
-     "queue_wait": 911.0,
+     "queue_wait": 940.0,
      "replans": [],
      "router": {
-      "requests": 426565,
-      "cache_hits": 419106,
-      "solver_runs": 7362,
-      "edge_calls": 153811,
-      "no_route": 1565,
+      "requests": 201992,
+      "cache_hits": 195502,
+      "solver_runs": 6470,
+      "edge_calls": 711700,
+      "no_route": 1546,
       "errors": 0,
-      "solver_secs": 9.371915199932118,
-      "max_calls": 94
+      "solver_secs": 3.0759539549953843,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 10,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 1891.05,
-   "baseline": 6528.6,
-   "vs_baseline": 0.71,
+   "cost": 1880.45,
+   "baseline": 6552.6,
+   "vs_baseline": 0.713,
    "best_known": 1855.35,
-   "improvement": 0.992
+   "improvement": 0.995
   },
   {
    "seed": 5,
@@ -204,56 +204,53 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 15322.65,
+     "official_cost": 11801.25,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 19.84,
+     "schedule_secs": 18.51,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
       8,
-      14,
-      15,
+      10,
+      17,
       18,
       19,
       20,
       22,
-      23,
       24,
       26,
       27,
-      28,
       29,
       30,
       31,
-      32,
-      34
+      32
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 3109.0,
+     "queue_wait": 1404.0,
      "replans": [],
      "router": {
-      "requests": 323251,
-      "cache_hits": 316910,
-      "solver_runs": 6271,
-      "edge_calls": 222179,
+      "requests": 194306,
+      "cache_hits": 188521,
+      "solver_runs": 5764,
+      "edge_calls": 634040,
       "no_route": 1317,
       "errors": 0,
-      "solver_secs": 14.414908099894092,
-      "max_calls": 109
+      "solver_secs": 4.678289544023755,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 10,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 15322.65,
+   "cost": 11801.25,
    "baseline": 29048.0,
-   "vs_baseline": 0.473,
+   "vs_baseline": 0.594,
    "best_known": 13026.2,
-   "improvement": 0.857
+   "improvement": 1.076
   },
   {
    "seed": 77,
@@ -264,48 +261,44 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 6589.15,
+     "official_cost": 3438.5,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 16.66,
+     "schedule_secs": 18.43,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
-      11,
-      15,
+      10,
       21,
-      24,
-      26,
-      29,
       31,
       32,
       33
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 2018.0,
+     "queue_wait": 1133.0,
      "replans": [],
      "router": {
-      "requests": 304434,
-      "cache_hits": 297994,
-      "solver_runs": 6376,
-      "edge_calls": 192674,
+      "requests": 189113,
+      "cache_hits": 183401,
+      "solver_runs": 5691,
+      "edge_calls": 626010,
       "no_route": 1251,
       "errors": 0,
-      "solver_secs": 11.196888200043759,
-      "max_calls": 105
+      "solver_secs": 4.590587014008634,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 12,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 6589.15,
+   "cost": 3438.5,
    "baseline": 14547.3,
-   "vs_baseline": 0.547,
+   "vs_baseline": 0.764,
    "best_known": 6790.0,
-   "improvement": 1.026
+   "improvement": 1.432
   },
   {
    "seed": 78,
@@ -316,47 +309,51 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 3646.45,
+     "official_cost": 4498.05,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 18.64,
+     "schedule_secs": 18.22,
      "schedule_error": null,
      "schedule_over": false,
      "late": [
+      22,
       28,
       29,
-      33
+      32,
+      33,
+      34
      ],
      "missed": [],
      "stranded": [],
-     "queue_wait": 286.0,
+     "queue_wait": 667.0,
      "replans": [],
      "router": {
-      "requests": 469293,
-      "cache_hits": 460604,
-      "solver_runs": 8589,
-      "edge_calls": 213481,
+      "requests": 244442,
+      "cache_hits": 236630,
+      "solver_runs": 7776,
+      "edge_calls": 855360,
       "no_route": 1905,
       "errors": 0,
-      "solver_secs": 12.076170699900104,
-      "max_calls": 106
+      "solver_secs": 3.4525296869887825,
+      "max_calls": 110
      },
      "router_failures": [],
-     "what_ifs": 5,
+     "what_ifs": 12,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 3646.45,
+   "cost": 4498.05,
    "baseline": 16277.2,
-   "vs_baseline": 0.776,
+   "vs_baseline": 0.724,
    "best_known": 5238.3,
-   "improvement": 1.144
+   "improvement": 1.067
   }
  ],
  "contract_check": {
   "promise": 0.5,
-  "share": 0.991,
+  "share": 1.082,
   "met": true
- }
+ },
+ "note": "seeds 1-4 and 5, 77, 78 run one after the other (two grader calls), merged; contract_check recomputed for all 7 days"
 }

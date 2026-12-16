@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 B = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "bench"))
 sys.path.insert(0, B)
 import bench
-team = os.path.join(os.path.dirname(os.path.abspath(__file__)), "team09_b_f4.py")
+team = os.path.join(os.path.dirname(os.path.abspath(__file__)), "team09_b_a4.py")
 rule, seeds = sys.argv[1], [int(x) for x in sys.argv[2:]]
 os.environ["F4_RULE"] = rule
 with ThreadPoolExecutor(4) as ex:

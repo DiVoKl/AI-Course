@@ -34,8 +34,6 @@ What changed compared with proto_b.py (see the review for the reasons):
      restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
 """
 import math
-import os
-import random as _random
 
 PART_A_FILE = "team09.py"
 CONTRACT = {"improve": 0.5}
@@ -52,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -63,13 +61,6 @@ _STATS = {"winners": []}            # which candidate won each search (for measu
 # Static days only: 13 static days x 2 seeds -4.6% / -6.1%; 13 dynamic days x 3 seeds +7% (measurements/step5).
 CROSS_P = 0.1
 CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
-
-# F1 (dynamic days only): the final choice also scores every candidate against a few made-up FUTURE orders, drawn
-# from the day's own known orders (buildings, slack, weights) at the arrival rate seen so far. A plan that leaves
-# robots free / well placed for orders that are not known yet then wins. Static days: unchanged.
-FUTURE_ORDERS = True
-FUTURE_SCENARIOS = 40               # upper bound only: scenarios are scored while the time allows (FIX 2b)
-_F1_DEBUG = os.environ.get("F1_DEBUG")
 
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
 
@@ -408,87 +399,10 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
     return best_seqs, estimate(ev, orders, robots_now, best_seqs), it
 
 
-class _Future:
-    """A made-up future order (same fields as a real one)."""
-    __slots__ = ("id", "pickup", "dropoff", "release", "deadline", "weight", "known_at")
-
-    def __init__(self, **kw):
-        for k, v in kw.items():
-            setattr(self, k, v)
-
-
-def future_scenarios(known, now, k, rng):
-    """k lists of made-up orders that may still arrive after `now`.
-    Everything comes from the day itself: arrival rate = orders that arrived during the day so far plus the orders
-    known at the start, spread over (time so far + release window seen so far); buildings, slack (deadline - release)
-    and weights are sampled from the known orders."""
-    known = [o for o in known if o.pickup != o.dropoff]
-    if len(known) < 2:
-        return []
-    window = max(max(o.release for o in known), now)
-    if window <= now:
-        return []
-    n_start = sum(1 for o in known if o.known_at <= 0)
-    n_arrived = len(known) - n_start
-    rate = (n_start + n_arrived) / (window + now) if window + now > 0 else 0.0
-    expected = rate * (window - now)
-    pairs = [(o.pickup, o.dropoff) for o in known]          # FIX 3a: only routes real orders used
-    out = []
-    for s in range(k):
-        n = int(expected) + (1 if rng.random() < expected - int(expected) else 0)
-        ph = []
-        for i in range(n):
-            a, b = rng.choice(pairs)
-            like = rng.choice(known)
-            rel = int(rng.uniform(now, window))
-            ph.append(_Future(id=-(1 + s * 1000 + i), pickup=a, dropoff=b, release=rel,
-                              deadline=rel + (like.deadline - like.release), weight=like.weight, known_at=rel))
-        out.append(ph)
-    return out
-
-
-def _insert_cheapest(ev, orders, robots_now, seqs, o):
-    best = None
-    for rid in robots_now:
-        base = decode_robot(ev, orders, robots_now[rid], seqs[rid]).total
-        for j in range(len(seqs[rid]) + 1):
-            trial = seqs[rid][:j] + [o.id] + seqs[rid][j:]
-            d = decode_robot(ev, orders, robots_now[rid], trial).total - base
-            if best is None or d < best[0]:
-                best = (d, rid, j)
-    if best is not None and best[0] < INF:
-        seqs[best[1]].insert(best[2], o.id)
-        return best[0]
-    return None
-
-
-class _OutOfTime(Exception):
-    pass
-
-
-def future_cost(ctx, ev, orders, robots_now, seqs, phantoms, stop_at):
-    """Extra estimated cost of serving one scenario's made-up orders on top of `seqs` (cheapest insertion).
-    Returns (extra, fits): fits=False if some made-up order could not be placed (FIX 3b: then the scenario says
-    nothing reliable). Raises _OutOfTime when fewer than `stop_at` seconds are left (FIX 1: hard stop)."""
-    s2 = {r: list(q) for r, q in seqs.items()}
-    allo = dict(orders)
-    for p in phantoms:
-        allo[p.id] = p
-    extra = 0.0
-    for p in sorted(phantoms, key=lambda p: p.deadline):
-        if ctx.time_left() < stop_at:
-            raise _OutOfTime()
-        d = _insert_cheapest(ev, allo, robots_now, s2, p)
-        if d is None:
-            return extra, False
-        extra += d
-    return extra, True
-
-
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3, static days only: dynamic days keep the old final choice)."""
+    """Evaluator variants for the final choice (V3 + A4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin and getattr(ev.day, "mode", "static") == "static":   # static days only (100 seeds: 0 losses)
+    if ev.margin:   # static + dynamic (A4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
         out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
     return out
 
@@ -522,7 +436,7 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
     variants = [("", ev)] + [(n, v) for n, v in _variants(ctx, ev)]
     for vn, vev in variants[1:]:
         cands.append(("greedy" + vn, greedy_seqs(vev, robots_now, list(orders.values()))))
-    seen, best, scored_all = set(), None, []
+    seen, best = set(), None
     for (vn, vev) in variants:
       if ctx.time_left() < 0.5: break
       for name, seqs in cands:
@@ -538,61 +452,11 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
           rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
-          scored_all.append((cost, plan, seqs, rank, name + vn))
-    best = min(scored_all, key=lambda x: x[3]) if scored_all else None
-    dynamic = getattr(ev.day, "mode", "static") == "dynamic"
-    if FUTURE_ORDERS and dynamic and len(scored_all) > 1:
-        best = _future_choice(ctx, ev, orders, robots_now, scored_all, state, best)
+          if best is None or rank < best[3]:
+              best = (cost, plan, seqs, rank, name + vn)
     if len(_STATS["winners"]) < 1000:
         _STATS["winners"].append(best[4])
     return best[:3]
-
-
-def _future_choice(ctx, ev, orders, robots_now, scored_all, state, fallback):
-    """F1 (fixed): keep the usual choice unless another candidate is CLEARLY better once made-up future orders are
-    added. Per scenario s: diff_c(s) = (rank_c + future_c(s)) - (rank_pick + future_pick(s)); switch to the candidate
-    with the lowest mean diff only if  mean < -2 * standard error  over the scenarios (FIX 2: no switching on noise).
-    Same scenarios for every candidate; a scenario in which a made-up order does not fit some plan is dropped for
-    everyone (FIX 3b); scenarios are scored only while there is clearly time for one more (FIX 1)."""
-    now = state.time if state is not None else 0
-    known = list(state.orders.values()) if state is not None else list(orders.values())
-    rng = _random.Random(ctx.rng.random())
-    scen = future_scenarios(known, now, FUTURE_SCENARIOS, rng)
-    if not scen:
-        return fallback
-    guard = 1.0 if state is not None else 2.5             # seconds that must stay unused (as before)
-    per_scen, used, dropped = 0.0, [], 0                  # FIX 1: measured seconds per scenario
-    for ph in scen:
-        if ctx.time_left() < guard + per_scen:
-            break
-        t0 = ctx.time_left()
-        try:
-            res = [future_cost(ctx, ev, orders, robots_now, c[2], ph, guard * 0.5) for c in scored_all]
-        except _OutOfTime:
-            break
-        per_scen = max(per_scen, t0 - ctx.time_left())
-        if all(fits for _, fits in res):
-            used.append([x for x, _ in res])
-        else:
-            dropped += 1
-    if len(used) < 2:                                       # one scenario cannot show what is noise
-        return fallback
-    k = next(i for i, c in enumerate(scored_all) if c is fallback)
-    best_i, best_mean = k, 0.0
-    for i, c in enumerate(scored_all):
-        if i == k:
-            continue
-        diffs = [(c[3] + u[i]) - (fallback[3] + u[k]) for u in used]
-        m = sum(diffs) / len(diffs)
-        sd = (sum((x - m) ** 2 for x in diffs) / (len(diffs) - 1)) ** 0.5
-        if m < -2 * sd / len(diffs) ** 0.5 and m < best_mean:
-            best_i, best_mean = i, m
-    pick = scored_all[best_i]
-    if _F1_DEBUG:
-        print("F1b t=%s scenarios used %d, dropped %d, of %d; candidates %d -> %s (mean gain %.0f), %.3fs/scenario, left %.2fs"
-              % (now, len(used), dropped, len(scen), len(scored_all),
-                 "KEEP" if best_i == k else "SWITCH", -best_mean, per_scen, ctx.time_left()))
-    return pick
 
 
 # ---------------------------------------------------------------------------------- the two functions you submit

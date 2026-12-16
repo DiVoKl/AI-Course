@@ -34,9 +34,6 @@ What changed compared with proto_b.py (see the review for the reasons):
      restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
 """
 import math
-import os
-_F4_DEBUG = os.environ.get("F4_DEBUG")
-_F4_RULE = "R1"   # testrun: F4 + R1 (no no-margin switch in schedule() at the start of a dynamic day)
 
 PART_A_FILE = "team09.py"
 CONTRACT = {"improve": 0.5}
@@ -53,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -63,6 +60,9 @@ _STATS = {"winners": []}            # which candidate won each search (for measu
 # move several orders between robots in one step, through no worse intermediate plan (tiny day 5, step 5).
 # Static days only: 13 static days x 2 seeds -4.6% / -6.1%; 13 dynamic days x 3 seeds +7% (measurements/step5).
 CROSS_P = 0.1
+# A2 (dynamic days only): plan as if each deadline were earlier by SPARE_SHARE x (deadline - release) of that order,
+# so plans keep spare time for breakdowns and new orders. Used in the search AND in the final choice.
+SPARE_SHARE = 0.3
 CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
 
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
@@ -86,6 +86,7 @@ class Evaluator:
         self.alpha = day.alpha
         dynamic = getattr(day, "mode", "static") == "dynamic"
         self.wait_pen = (WAIT_PENALTY if dynamic else 0.0) if wait_pen is None else wait_pen
+        self.spare = SPARE_SHARE if dynamic else 0.0
         self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
         self._reserve2 = {}
@@ -175,7 +176,8 @@ class Evaluator:
             t_pick = arrive + wait + S
             t_drop = t_pick + secs + S
             work = work0 + leg1_time + secs + 2 * S
-            score = order.weight * max(0, t_drop - order.deadline) + alpha * work + pen * wait
+            dl = order.deadline - self.spare * max(0, order.deadline - order.release)   # A2
+            score = order.weight * max(0, t_drop - dl) + alpha * work + pen * wait
             if best is None or score < best[0]:
                 best = (score, before, task, end_battery, t_drop, work, wait)
         if best is None:
@@ -403,9 +405,9 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
 
 
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3, static days only: dynamic days keep the old final choice)."""
+    """Evaluator variants for the final choice (V3 + A4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin:   # F4: the no-margin variant on dynamic days too
+    if ev.margin:   # static + dynamic (A4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
         out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
     return out
 
@@ -439,7 +441,7 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
     variants = [("", ev)] + [(n, v) for n, v in _variants(ctx, ev)]
     for vn, vev in variants[1:]:
         cands.append(("greedy" + vn, greedy_seqs(vev, robots_now, list(orders.values()))))
-    seen, best, bm = set(), None, None
+    seen, best = set(), None
     for (vn, vev) in variants:
       if ctx.time_left() < 0.5: break
       for name, seqs in cands:
@@ -448,32 +450,26 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
               continue
           seen.add(key)
           plan = plan_from_seqs(vev, orders, robots_now, seqs)
+          spare_extra = 0.0
           try:
-              cost = ctx.simulate(plan, state).cost if state is not None else ctx.simulate(plan).cost
+              res = ctx.simulate(plan, state) if state is not None else ctx.simulate(plan)
+              cost = res.cost
+              spare_extra = 0.0                           # A2: the same spare-time rule in the final choice
+              if ev.spare:
+                  for oid, o in orders.items():
+                      t = res.delivered.get(oid)
+                      if t is not None:
+                          dl = o.deadline - ev.spare * max(0, o.deadline - o.release)
+                          spare_extra += o.weight * (max(0, t - dl) - max(0, t - o.deadline))
           except Exception:
               cost = estimate(ev, orders, robots_now, seqs)
           rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
+          if ev.spare:
+              rank += spare_extra
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
           if best is None or rank < best[3]:
-              best = (cost, plan, seqs, rank, name + vn, vev)
-          if vn == "" and (bm is None or rank < bm[3]):
-              bm = (cost, plan, seqs, rank, name, vev)
-    if best is not None and bm is not None and best is not bm and getattr(ev.day, "mode", "") == "dynamic":
-        if "R1" in _F4_RULE and state is None:
-            best = bm                                     # R1: no switch at the start of the day
-        elif "R2" in _F4_RULE and bm[3] - best[3] < ev.S:
-            best = bm                                     # R2: gain must be worth one service time of lateness
-    if _F4_DEBUG and getattr(ev.day, "mode", "") == "dynamic":
-        def endbat(c):
-            return sum(decode_robot(c[5], orders, robots_now[r], q).states[-1][1] for r, q in c[2].items())
-        def startbat():
-            return sum(v[1] for v in robots_now.values())
-        t = state.time if state is not None else 0
-        sw = "[no margin]" in best[4]
-        print("F4 t=%5d %-6s gain %6.0f (%.1f%%)  end battery: chosen %4d  margin-plan %4d  (robots now %d)  orders %d"
-              % (t, "SWITCH" if sw else "keep", bm[3] - best[3], 100 * (bm[3] - best[3]) / max(1, bm[3]),
-                 endbat(best), endbat(bm), startbat(), len(orders)))
+              best = (cost, plan, seqs, rank, name + vn)
     if len(_STATS["winners"]) < 1000:
         _STATS["winners"].append(best[4])
     return best[:3]

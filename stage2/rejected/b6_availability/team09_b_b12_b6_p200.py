@@ -34,8 +34,6 @@ What changed compared with proto_b.py (see the review for the reasons):
      restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
 """
 import math
-import os
-import random as _random
 
 PART_A_FILE = "team09.py"
 CONTRACT = {"improve": 0.5}
@@ -52,7 +50,7 @@ VERBOSE = False                     # True -> prints iterations/estimates (turn 
 # Dynamic days only: cost per second a robot would wait at a pickup for the release. Waiting is free on paper,
 # but a robot that waits is locked into that task (replan cannot change a robot's current task), so it cannot
 # take an urgent order that arrives meanwhile. The penalty makes the search prefer plans that keep robots free.
-WAIT_PENALTY = 0.1                  # tuned on 13 dynamic days x 3 seeds (measurements/step4/tune_wait_penalty*.txt)
+WAIT_PENALTY = 0.05                 # re-tuned 14.12 on 100 dynamic days x 2 runs: -2.9% vs 0.1 (TEST_LOG B20)
 _STATS = {"winners": []}            # which candidate won each search (for measurements only)
 # Charger margin: when our plan sends a robot to a charger, it must ARRIVE with enough battery to reach another
 # charger too. If that charger disappears (world_change), the router can still find a way out instead of the robot
@@ -64,19 +62,52 @@ _STATS = {"winners": []}            # which candidate won each search (for measu
 CROSS_P = 0.1
 CHARGER_MARGIN = True               # cost-neutral on 26 normal days (measurements/step4/margin_cost_*.txt)
 
-# F1 (dynamic days only): the final choice also scores every candidate against a few made-up FUTURE orders, drawn
-# from the day's own known orders (buildings, slack, weights) at the arrival rate seen so far. A plan that leaves
-# robots free / well placed for orders that are not known yet then wins. Static days: unchanged.
-FUTURE_ORDERS = True
-FUTURE_SCENARIOS = 4                # upper bound; the number actually used follows the time left
-_F1_DEBUG = os.environ.get("F1_DEBUG")
-
 _PREV = {"seqs": None}              # last plan's order lists, used to warm-start replan()
 
 
 # ---------------------------------------------------------------------------------- helpers
+# Plan B6 (dynamic days only, test copy): availability cost. A robot kept busy for D more seconds while new orders can
+# still arrive misses them with probability 1 - exp(-lam * D); such an order costs on average AVAIL_LATE (measured:
+# weighted lateness of orders that arrived while no robot was free, 100 dynamic days). Cost per robot:
+# AVAIL_P * AVAIL_LATE * (1 - exp(-lam * D)), D counted only until the last release seen (later work costs nothing).
+# lam = orders known at the start / release window seen (about as many unknown orders arrive over the window).
+AVAIL_P = 2.0
+AVAIL_LATE = 680.0
+
+
+def _set_avail(ev, known, now):
+    known = list(known)
+    W = max([o.release for o in known] + [now])
+    n_start = sum(1 for o in known if o.known_at <= 0)
+    ev.avail_on = AVAIL_P > 0 and W > now and n_start > 0
+    ev.now, ev.W, ev.lam = now, W, (n_start / W if W > 0 else 0.0)
+
+
 def known_orders(day):
     return [o for o in day.orders if o.known_at == 0]
+
+
+_REUSE = {"campus": None, "legs": {}}
+
+
+def _route(ctx, a, b, battery):
+    """Plan B12 (part 2): ctx.router.route, but a route already computed with a HIGHER battery is reused when it has
+    no charging stop and its energy fits the battery: it is then also the fastest route for this battery (every route
+    possible with less battery is possible with more). Exact; saves router runs. Reset when the campus changes."""
+    camp = ctx.campus
+    if _REUSE["campus"] is not camp:
+        _REUSE["campus"] = camp
+        _REUSE["legs"] = {}
+    battery = int(battery)
+    lst = _REUSE["legs"].get((a, b))
+    if lst:
+        for bat, leg in lst:
+            if bat >= battery and leg.energy <= battery:
+                return leg._replace(end_battery=battery - leg.energy)
+    leg = ctx.router.route(a, b, battery)
+    if leg is not None and not any(x and x[0] == "charge" for x in leg.plan):
+        _REUSE["legs"].setdefault((a, b), []).append((battery, leg))
+    return leg
 
 
 class Evaluator:
@@ -94,8 +125,13 @@ class Evaluator:
         self.wait_pen = (WAIT_PENALTY if dynamic else 0.0) if wait_pen is None else wait_pen
         self.cross_p = 0.0 if dynamic else CROSS_P
         self._reserve = {}
+        self.avail_on, self.now, self.W, self.lam = False, 0, 0, 0.0
         self._reserve2 = {}
         self._opts = {}
+
+    def avail_cost(self, end_time):
+        d = min(end_time, self.W) - self.now
+        return AVAIL_P * AVAIL_LATE * (1.0 - math.exp(-self.lam * d)) if d > 0 else 0.0
 
     def reserve(self, building):
         r = self._reserve.get(building)
@@ -105,7 +141,7 @@ class Evaluator:
             else:
                 best = None
                 for c in self.chargers:
-                    leg = self.ctx.router.route(building, c, self.cap)
+                    leg = _route(self.ctx, building, c, self.cap)
                     if leg is not None and (best is None or leg.energy < best):
                         best = leg.energy
                 r = best if best is not None else self.cap
@@ -119,7 +155,7 @@ class Evaluator:
             best = None
             for c in self.chargers:
                 if c != charger:
-                    leg = self.ctx.router.route(charger, c, self.cap)
+                    leg = _route(self.ctx, charger, c, self.cap)
                     if leg is not None and (best is None or leg.energy < best):
                         best = leg.energy
             r = best if best is not None else 0          # only one charger: nothing to fall back to
@@ -137,7 +173,7 @@ class Evaluator:
         opts = self._opts.get(key)
         if opts is not None:
             return opts
-        route, cap, tc = self.ctx.router.route, self.cap, self.tc
+        route, cap, tc = (lambda a, b, bat: _route(self.ctx, a, b, bat)), self.cap, self.tc
         need = self.reserve(order.dropoff)
         starts = [((), at, bat, 0, True)]
         for c in self.chargers:
@@ -212,14 +248,15 @@ def greedy_seqs(ev, robots_now, orders):
 # ---------------------------------------------------------------------------------- per-robot decoding
 class RobotTrack:
     """Prefix states of one robot: states[i] = robot state before its i-th order, cum[i] = score of orders < i."""
-    __slots__ = ("seq", "states", "cum")
+    __slots__ = ("seq", "states", "cum", "extra")
 
     def __init__(self, seq, states, cum):
         self.seq, self.states, self.cum = seq, states, cum
+        self.extra = 0.0                                    # plan B6: availability cost of this robot's plan
 
     @property
     def total(self):
-        return self.cum[-1]
+        return self.cum[-1] + self.extra
 
 
 def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
@@ -239,7 +276,10 @@ def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
         acc += r[4]
         states.append(now)
         cum.append(acc)
-    return RobotTrack(seq, states, cum)
+    tr = RobotTrack(seq, states, cum)
+    if ev.avail_on:
+        tr.extra = ev.avail_cost(states[-1][2])
+    return tr
 
 
 def plan_from_seqs(ev, orders, robots_now, seqs):
@@ -408,82 +448,13 @@ def anneal(ctx, ev, orders, robots_now, start_seqs, iters, min_left, rng, log_na
     return best_seqs, estimate(ev, orders, robots_now, best_seqs), it
 
 
-class _Future:
-    """A made-up future order (same fields as a real one)."""
-    __slots__ = ("id", "pickup", "dropoff", "release", "deadline", "weight", "known_at")
-
-    def __init__(self, **kw):
-        for k, v in kw.items():
-            setattr(self, k, v)
-
-
-def future_scenarios(known, now, k, rng):
-    """k lists of made-up orders that may still arrive after `now`.
-    Everything comes from the day itself: arrival rate = orders that arrived during the day so far plus the orders
-    known at the start, spread over (time so far + release window seen so far); buildings, slack (deadline - release)
-    and weights are sampled from the known orders."""
-    known = [o for o in known if o.pickup != o.dropoff]
-    if len(known) < 2:
-        return []
-    window = max(max(o.release for o in known), now)
-    if window <= now:
-        return []
-    n_start = sum(1 for o in known if o.known_at <= 0)
-    n_arrived = len(known) - n_start
-    rate = (n_start + n_arrived) / (window + now) if window + now > 0 else 0.0
-    expected = rate * (window - now)
-    pickups = [o.pickup for o in known]
-    dropoffs = [o.dropoff for o in known]
-    out = []
-    for s in range(k):
-        n = int(expected) + (1 if rng.random() < expected - int(expected) else 0)
-        ph = []
-        for i in range(n):
-            a = rng.choice(pickups)
-            b = rng.choice(dropoffs)
-            if a == b:
-                continue
-            like = rng.choice(known)
-            rel = int(rng.uniform(now, window))
-            ph.append(_Future(id=-(1 + s * 1000 + i), pickup=a, dropoff=b, release=rel,
-                              deadline=rel + (like.deadline - like.release), weight=like.weight, known_at=rel))
-        out.append(ph)
-    return out
-
-
-def _insert_cheapest(ev, orders, robots_now, seqs, o):
-    best = None
-    for rid in robots_now:
-        base = decode_robot(ev, orders, robots_now[rid], seqs[rid]).total
-        for j in range(len(seqs[rid]) + 1):
-            trial = seqs[rid][:j] + [o.id] + seqs[rid][j:]
-            d = decode_robot(ev, orders, robots_now[rid], trial).total - base
-            if best is None or d < best[0]:
-                best = (d, rid, j)
-    if best is not None and best[0] < INF:
-        seqs[best[1]].insert(best[2], o.id)
-        return best[0]
-    return None
-
-
-def future_cost(ev, orders, robots_now, seqs, phantoms):
-    """Extra estimated cost of serving one scenario's made-up orders on top of `seqs` (cheapest insertion)."""
-    s2 = {r: list(q) for r, q in seqs.items()}
-    allo = dict(orders)
-    for p in phantoms:
-        allo[p.id] = p
-    extra = 0.0
-    for p in sorted(phantoms, key=lambda p: p.deadline):
-        d = _insert_cheapest(ev, allo, robots_now, s2, p)
-        extra += d if d is not None else ev.day.missed_penalty * p.weight
-    return extra
-
-
 def _variants(ctx, ev):
-    """Evaluator variants for the final choice (V3, static days only: dynamic days keep the old final choice)."""
+    """Evaluator variants for the final choice (V3 + A4: with and without the charger margin; ctx.simulate picks)."""
     out = []
-    if ev.margin and getattr(ev.day, "mode", "static") == "static":   # static days only (100 seeds: 0 losses)
-        out.append((" [no margin]", Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)))
+    if ev.margin:   # static + dynamic (A4). 100 seeds: static 0 losses to baseline; dynamic total -6.7%, losses 8 -> 4
+        v = Evaluator(ctx, ev.day, margin=False, wait_pen=ev.wait_pen)
+        v.avail_on, v.now, v.W, v.lam = ev.avail_on, ev.now, ev.W, ev.lam
+        out.append((" [no margin]", v))
     return out
 
 
@@ -516,7 +487,7 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
     variants = [("", ev)] + [(n, v) for n, v in _variants(ctx, ev)]
     for vn, vev in variants[1:]:
         cands.append(("greedy" + vn, greedy_seqs(vev, robots_now, list(orders.values()))))
-    seen, best, scored_all = set(), None, []
+    seen, best = set(), None
     for (vn, vev) in variants:
       if ctx.time_left() < 0.5: break
       for name, seqs in cands:
@@ -530,51 +501,15 @@ def search(ctx, ev, orders, robots_now, start_seqs_list, total_iters, restarts, 
           except Exception:
               cost = estimate(ev, orders, robots_now, seqs)
           rank = cost + ev.wait_pen * plan_wait(ev, orders, robots_now, seqs) if ev.wait_pen else cost
+          if ev.avail_on:                                  # plan B6: the same availability cost in the final choice
+              rank += sum(decode_robot(ev, orders, robots_now[r], seqs.get(r, [])).extra for r in robots_now)
           if VERBOSE:
               print("V2 candidate %s: simulated %.0f, rank %.0f" % (name, cost, rank))
-          scored_all.append((cost, plan, seqs, rank, name + vn))
-    best = min(scored_all, key=lambda x: x[3]) if scored_all else None
-    dynamic = getattr(ev.day, "mode", "static") == "dynamic"
-    if FUTURE_ORDERS and dynamic and len(scored_all) > 1:
-        best = _future_choice(ctx, ev, orders, robots_now, scored_all, state, best)
+          if best is None or rank < best[3]:
+              best = (cost, plan, seqs, rank, name + vn)
     if len(_STATS["winners"]) < 1000:
         _STATS["winners"].append(best[4])
     return best[:3]
-
-
-def _future_choice(ctx, ev, orders, robots_now, scored_all, state, fallback):
-    """F1: rank = simulated cost (+ wait penalty) + average extra cost of the made-up future orders.
-    Scenario by scenario for ALL candidates (same scenarios for everyone); stops when time gets short and uses the
-    scenarios every candidate got. No scenario finished -> the old choice."""
-    now = state.time if state is not None else 0
-    known = list(state.orders.values()) if state is not None else list(orders.values())
-    rng = _random.Random(ctx.rng.random())
-    scen = future_scenarios(known, now, FUTURE_SCENARIOS, rng)
-    if not scen:
-        return fallback
-    guard = 1.0 if state is not None else 2.5
-    sums, done = [0.0] * len(scored_all), 0
-    for ph in scen:
-        if ctx.time_left() < guard:
-            break
-        part = []
-        for c in scored_all:
-            if ctx.time_left() < guard * 0.5:
-                part = None
-                break
-            part.append(future_cost(ev, orders, robots_now, c[2], ph))
-        if part is None:
-            break
-        sums = [a + b for a, b in zip(sums, part)]
-        done += 1
-    if done == 0:
-        return fallback
-    ranked = [(c[3] + s / done, c) for c, s in zip(scored_all, sums)]
-    pick = min(ranked, key=lambda x: x[0])[1]
-    if _F1_DEBUG:
-        print("F1 t=%s scenarios %d/%d (%d made-up orders) candidates %d: old pick %.0f, new pick %.0f, left %.2fs"
-              % (now, done, len(scen), len(scen[0]), len(scored_all), fallback[3], pick[3], ctx.time_left()))
-    return pick
 
 
 # ---------------------------------------------------------------------------------- the two functions you submit
@@ -592,6 +527,8 @@ def _schedule(day, ctx):
     robots_now = {r.id: (r.start, r.battery, 0) for r in day.robots}
     ks = known_orders(day)
     orders = {o.id: o for o in ks}
+    if getattr(day, "mode", "static") == "dynamic":
+        _set_avail(ev, ks, 0)
     g = greedy_seqs(ev, robots_now, ks)
     cost, plan, seqs = search(ctx, ev, orders, robots_now, [g],
                               SCHEDULE_ITERS_PER_ORDER * max(1, len(ks)), SCHEDULE_RESTARTS, SCHEDULE_MIN_LEFT,
@@ -647,6 +584,8 @@ def _replan(state, event, ctx):
     robots_now = _robots_now(state)
     pending = [state.orders[oid] for oid in state.pending]
     orders = {o.id: o for o in pending}
+    if getattr(day, "mode", "static") == "dynamic":
+        _set_avail(ev, state.orders.values(), state.time)
     starts, labels = [greedy_seqs(ev, robots_now, pending)], ["rebuild (greedy)"]
     w = _warm_start(ctx, ev, orders, robots_now, REPLAN_MIN_LEFT + 1.0)
     if w is not None:

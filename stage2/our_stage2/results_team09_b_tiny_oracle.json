@@ -22,7 +22,7 @@
      "official_cost": 351.8,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.73,
+     "schedule_secs": 0.82,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -31,17 +31,17 @@
      "queue_wait": 0.0,
      "replans": [],
      "router": {
-      "requests": 5638,
-      "cache_hits": 5179,
-      "solver_runs": 454,
-      "edge_calls": 7063,
+      "requests": 2977,
+      "cache_hits": 2589,
+      "solver_runs": 385,
+      "edge_calls": 23100,
       "no_route": 69,
       "errors": 0,
-      "solver_secs": 0.3325250000343658,
-      "max_calls": 47
+      "solver_secs": 0.12151212499520625,
+      "max_calls": 60
      },
      "router_failures": [],
-     "what_ifs": 2,
+     "what_ifs": 4,
      "warnings": [],
      "valid": true
     }
@@ -65,7 +65,7 @@
      "official_cost": 256.75,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.88,
+     "schedule_secs": 0.74,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -74,17 +74,17 @@
      "queue_wait": 0.0,
      "replans": [],
      "router": {
-      "requests": 6045,
-      "cache_hits": 5436,
-      "solver_runs": 596,
-      "edge_calls": 10333,
+      "requests": 3367,
+      "cache_hits": 2854,
+      "solver_runs": 508,
+      "edge_calls": 30480,
       "no_route": 70,
       "errors": 0,
-      "solver_secs": 0.6385504000463698,
-      "max_calls": 54
+      "solver_secs": 0.18370077600593504,
+      "max_calls": 60
      },
      "router_failures": [],
-     "what_ifs": 1,
+     "what_ifs": 2,
      "warnings": [],
      "valid": true
     }
@@ -108,7 +108,7 @@
      "official_cost": 345.45,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.88,
+     "schedule_secs": 0.85,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -117,17 +117,17 @@
      "queue_wait": 0.0,
      "replans": [],
      "router": {
-      "requests": 5361,
-      "cache_hits": 4769,
-      "solver_runs": 582,
-      "edge_calls": 9194,
+      "requests": 2484,
+      "cache_hits": 1990,
+      "solver_runs": 490,
+      "edge_calls": 29400,
       "no_route": 45,
       "errors": 0,
-      "solver_secs": 0.4747601999770268,
-      "max_calls": 56
+      "solver_secs": 0.14195100198685395,
+      "max_calls": 60
      },
      "router_failures": [],
-     "what_ifs": 1,
+     "what_ifs": 4,
      "warnings": [],
      "valid": true
     }
@@ -148,10 +148,10 @@
     {
      "status": "ok",
      "error": null,
-     "official_cost": 387.25,
+     "official_cost": 360.7,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 1.0,
+     "schedule_secs": 0.87,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -160,22 +160,22 @@
      "queue_wait": 343.0,
      "replans": [],
      "router": {
-      "requests": 4163,
-      "cache_hits": 3569,
-      "solver_runs": 594,
-      "edge_calls": 10821,
+      "requests": 2990,
+      "cache_hits": 2460,
+      "solver_runs": 530,
+      "edge_calls": 31800,
       "no_route": 112,
       "errors": 0,
-      "solver_secs": 0.6958573999800137,
-      "max_calls": 58
+      "solver_secs": 0.2638922289834227,
+      "max_calls": 60
      },
      "router_failures": [],
-     "what_ifs": 1,
+     "what_ifs": 2,
      "warnings": [],
      "valid": true
     }
    ],
-   "cost": 387.25,
+   "cost": 360.7,
    "oracle_cost": 360.70000000000005
   },
   {
@@ -194,7 +194,7 @@
      "official_cost": 366.3,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 1.22,
+     "schedule_secs": 0.91,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -203,17 +203,17 @@
      "queue_wait": 0.0,
      "replans": [],
      "router": {
-      "requests": 6336,
-      "cache_hits": 5759,
-      "solver_runs": 563,
-      "edge_calls": 12579,
+      "requests": 4413,
+      "cache_hits": 3905,
+      "solver_runs": 503,
+      "edge_calls": 30180,
       "no_route": 64,
       "errors": 0,
-      "solver_secs": 0.924426899968239,
-      "max_calls": 56
+      "solver_secs": 0.3773880489934527,
+      "max_calls": 60
      },
      "router_failures": [],
-     "what_ifs": 2,
+     "what_ifs": 4,
      "warnings": [],
      "valid": true
     }

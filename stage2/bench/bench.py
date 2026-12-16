@@ -78,8 +78,10 @@ def db():
     return con
 
 
-def version_id(con, tag, path, notes=None):
+def version_id(con, tag, path, notes=None, router=None):
     h = file_hash(path)
+    if router and os.path.abspath(router) != os.path.abspath(ROUTER):
+        h = hashlib.sha1((h + file_hash(router)).encode()).hexdigest()[:12]   # own router: part of the version
     row = con.execute("SELECT version_id FROM versions WHERE tag=? AND file_hash=?", (tag, h)).fetchone()
     if row:
         return row[0]
@@ -101,7 +103,7 @@ def _grader():
 
 
 # ------------------------------------------------------------------ one day (calls the grader, nothing else)
-def one_day(team, seed, mode, rng, size="public"):
+def one_day(team, seed, mode, rng, size="public", router=None):
     grader_b, fleet, validate_b = _grader()
     out = {"seed": seed, "mode": mode if size == "public" else "%s@%s" % (mode, size), "rng": rng}
     try:
@@ -109,7 +111,7 @@ def one_day(team, seed, mode, rng, size="public"):
     except fleet.DayError as ex:
         out.update(status="skipped", error=str(ex)); return out
     t0 = time.time()
-    r = grader_b.run_once(team, ROUTER, seed, size, mode, None, rng_seed=seed * 1000 + rng, events=len(day.events))
+    r = grader_b.run_once(team, router or ROUTER, seed, size, mode, None, rng_seed=seed * 1000 + rng, events=len(day.events))
     out.update(status=r.get("status"), error=r.get("error"), wall=round(time.time() - t0, 1),
                events=day.events, load1=(os.getloadavg()[0] if hasattr(os, "getloadavg") else None))
     if r.get("status") != "ok":
@@ -164,9 +166,10 @@ def store(con, vid, env, x, rep, source="bench"):
     con.commit()
 
 
-def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None, size="public"):
+def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None, size="public", router=None):
     path = os.path.abspath(path)
-    vid, env = version_id(con, tag, path, notes), env_hash()
+    router = os.path.abspath(router) if router else None
+    vid, env = version_id(con, tag, path, notes, router), env_hash()
     have = {(s, m, rp) for s, m, rp in con.execute(
         "SELECT seed, mode, repeat FROM runs WHERE version_id=? AND env_hash=? AND rng=? AND status IN ('ok','skipped')",
         (vid, env, rng))}
@@ -178,7 +181,7 @@ def run_version(con, path, tag, seeds, modes, rng, repeats, jobs, notes=None, si
     if not todo:
         return
     with ThreadPoolExecutor(jobs) as ex:
-        futs = {ex.submit(one_day, path, s, m, rng, size): rp for s, m, rp in todo}
+        futs = {ex.submit(one_day, path, s, m, rng, size, router): rp for s, m, rp in todo}
         for k, f in enumerate(as_completed(futs), 1):
             x = f.result()
             store(con, vid, env, x, futs[f])
@@ -336,7 +339,7 @@ def cmd_report(a):
 def cmd_run(a):
     con = db()
     modes = ["static", "dynamic"] if a.mode == "both" else [a.mode]
-    run_version(con, a.team_file, a.tag, a.seeds, modes, a.rng, a.repeat, a.jobs, a.notes, a.size)
+    run_version(con, a.team_file, a.tag, a.seeds, modes, a.rng, a.repeat, a.jobs, a.notes, a.size, a.router)
 
 
 def cmd_sql(a):
@@ -370,6 +373,7 @@ def main():
     r.add_argument("--jobs", type=int, default=4)
     r.add_argument("--notes", default=None)
     r.add_argument("--size", choices=["public", "hidden"], default="public", help="hidden = like the grading days")
+    r.add_argument("--router", default=None, help="part A router file to drive with (default: our_stage2/team09.py)")
     p = sub.add_parser("report", help="compare a version with the lecturer (and with --vs)")
     p.add_argument("tag")
     p.add_argument("--vs", default=None)
