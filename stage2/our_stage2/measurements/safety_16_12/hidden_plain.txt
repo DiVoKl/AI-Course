@@ -1,0 +1,12 @@
+hidden day 1 no_charger    cost   27265.5 | sched 3.1s, replans 24 (max 1.19s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+hidden day 1 slow_charge   cost   35028.2 | sched 4.0s, replans 24 (max 1.17s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+hidden day 1 small_battery cost   27353.2 | sched 3.6s, replans 24 (max 0.84s, 0 crashed) | stranded [] missed [31] warnings 0 router_err 0 checker ok
+hidden day 2 no_charger    cost  119426.1 | sched 5.7s, replans 18 (max 1.83s, 0 crashed) | stranded [3] missed [8] warnings 1 router_err 0 checker ok
+      warning: t=5408: robot 3 STRANDED at building 3 (battery 0): router failed from 3 to 102 with battery 0
+hidden day 2 slow_charge   cost   86488.6 | sched 7.3s, replans 17 (max 2.16s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+hidden day 2 small_battery cost  102008.5 | sched 7.0s, replans 17 (max 1.69s, 0 crashed) | stranded [] missed [11, 16, 22, 29, 34] warnings 0 router_err 0 checker ok
+hidden day 3 no_charger    cost   54252.4 | sched 5.4s, replans 24 (max 1.61s, 0 crashed) | stranded [4, 3] missed [16] warnings 2 router_err 0 checker ok
+      warning: t=5044: robot 4 STRANDED at building 43 (battery 0): router failed from 43 to 100 with battery 0
+      warning: t=5287: robot 3 STRANDED at building 64 (battery 10): router failed from 64 to 103 with battery 10
+hidden day 3 slow_charge   cost   33057.6 | sched 5.0s, replans 22 (max 1.17s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+hidden day 3 small_battery cost   19374.3 | sched 4.7s, replans 22 (max 1.08s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok

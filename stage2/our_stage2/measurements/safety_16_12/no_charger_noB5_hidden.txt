@@ -1,0 +1,7 @@
+hidden day 1 no_charger    cost   43220.2 | sched 3.1s, replans 25 (max 1.42s, 0 crashed) | stranded [1] missed [21] warnings 1 router_err 0 checker ok
+      warning: t=5251: robot 1 STRANDED at building 22 (battery 5): router failed from 22 to 74 with battery 5
+hidden day 2 no_charger    cost   97268.4 | sched 5.7s, replans 18 (max 1.58s, 0 crashed) | stranded [1] missed [20] warnings 1 router_err 0 checker ok
+      warning: t=5219: robot 1 STRANDED at building 84 (battery 15): router failed from 84 to 54 with battery 15
+hidden day 3 no_charger    cost  113739.1 | sched 3.9s, replans 25 (max 1.33s, 0 crashed) | stranded [3, 4, 1] missed [9, 14] warnings 3 router_err 0 checker ok
+      warning: t=5040: robot 3 STRANDED at building 43 (battery 1): router failed from 43 to 64 with battery 1
+      warning: t=5534: robot 4 STRANDED at building 43 (battery 8): router failed from 43 to 55 with battery 8

@@ -1,0 +1,879 @@
+# Team 09 – part B test log, by theme
+
+The same information as [`archive/TEST_LOG.md`](archive/TEST_LOG.md) (entries B1-B31, in date order), grouped by theme. **Since 16.12 this is the only
+log we add to.** Every decision
+keeps its reason, calculation and result. Repeats are removed, and numbers replaced by a later run are dropped unless a
+decision rested on them. The old log is kept in the archive.
+
+**Themes:** [1 Decisions](#1-all-decisions-on-one-page) · [2 How we measure](#2-how-we-measure) ·
+[3 Safety](#3-safety-and-reliability) · [4 Static days](#4-static-days) · [5 Dynamic days](#5-dynamic-days) ·
+[6 Speed](#6-speed) · [7 Final results](#7-final-results) · [8 Design decisions](#8-design-decisions-not-in-the-test-log) · [9 Still open](#9-still-open) ·
+[10 Versions](#10-every-finished-version-and-the-files-removed)
+
+**How to read it**
+- **[log B7]** = the entry in `archive/TEST_LOG.md`. **plan B6** = the name of an idea. They are different numberings:
+  log B6 is the waiting penalty, plan B6 is the availability cost.
+- **[chat]** = from the work conversation of 14-16.12, not written in `archive/TEST_LOG.md`.
+- **Old plan names:** until 15.12 the A plans were called F (F1 = A1 ... F6 = A6, F0 = the test bench) and the B plans U
+  (U1 = B1, U5 = B5, U8 = B8, U12 = B12). Numbers B7, B9, B10 and B11 were never used, so no plan is missing there.
+- **Baseline** = the lecturer's `baseline_b.py` with our router. **Best known** = `reference_b.json`.
+- **Share** = part of the way from the baseline to the best known cost. Lower cost is better.
+- **Win / tie / loss** = against the baseline; a tie is within 10%.
+- Percentages are (new - old) / old. "The solution" changed over time, so each result names what it is compared with.
+- **Dates** are in 2026, day.month: the day the test and decision were recorded in the log or in git. A test may have
+  been run slightly earlier.
+- Commands run from `stage2/our_stage2`; `bench.py` commands run from `stage2/bench`. Raw outputs: `measurements/` there.
+
+---
+
+## 1. All decisions on one page
+
+| date | decision | main reason | measured effect | details |
+|---|---|---|---|---|
+| 05.12 | Router returns `None` for "no route" | `[]` counts as an invalid plan | 215-295 router errors per day -> 0 | [3.1](#31-router-errors-log-b1) |
+| 12.12 | **Adopted:** charger margin | a removed charger stranded robots | 2 of 3 strandings removed; dynamic +1.9%, static -1.3% (noise) | [3.2](#32-charger-margin-adopted-log-b5-b7-b11) |
+| 12.12 | **Adopted:** cross-exchange move, static only | the oracle showed a plan our moves could not reach | static -4.6% / -6.1%; dynamic got worse | [4.2](#42-cross-exchange-move-adopted-on-static-days-log-b8-b9) |
+| 14.12 | **Adopted:** final choice with and without the margin, static | plain greedy beat us on 2 days | -3.0%, losses 2 -> 0 | [4.3](#43-final-choice-with-and-without-the-margin-adopted-log-b15) |
+| 12.12 | **Adopted:** waiting penalty, dynamic | a robot waited 68 min, locked into one task | 294,881 -> ~203,000 on 13 days | [5.2](#52-waiting-penalty-adopted-log-b6-b20) |
+| 14.12 | **Adopted:** plan A4, the same final choice on dynamic days | it worked on static days | -5.0%, losses 8 -> 4 | [5.3](#53-plan-a4--final-choice-with-and-without-the-margin-adopted-log-b18) |
+| 14.12 | **Adopted:** waiting penalty 0.1 -> 0.05 | first tuned on only 13 days | -2.9% | [5.2](#52-waiting-penalty-adopted-log-b6-b20) |
+| 15.12 | **Adopted:** plans B12 + B6, fast router + availability cost | search short of time; no robot free for new orders | -2.7% over 240 runs | [5.4](#54-plan-b6--availability-cost-adopted-together-with-b12-log-b28-b30), [6.2](#62-plan-b12--faster-router-adopted-together-with-b6-log-b26-b29-b30) |
+| 12.12, re-checked 14.12 and 15.12 | Contract stays `{"improve": 0.5}` | the hidden search depends on machine speed | share 108% alone; 81% on a busy machine (earlier version) | [7.2](#72-contract-log-b19-b24-b30) |
+| 14.12 | Rejected: A1 future orders | the estimate cannot predict the future | +2.0%, fixed version +0.2% | [5.5](#55-rejected-ideas) |
+| 14.12 | Rejected: spike rules R1 / R2 | they move the bad days around | +2.6% vs A4 alone | [5.3](#53-plan-a4--final-choice-with-and-without-the-margin-adopted-log-b18) |
+| 15.12 | Rejected: A2 spare time | robots get booked, new orders wait | -1.0% / +4.7% / +6.4% | [5.5](#55-rejected-ideas) |
+| 15.12 | Rejected: A3 fairness | priority orders paid for it | +8.0% | [5.5](#55-rejected-ideas) |
+| 14.12 | Rejected: more `replan()` search | the time guard stops it first | +0.8% / +0.1% | [5.5](#55-rejected-ideas) |
+| 15.12 | Rejected: B3, more search at the start | the first event replans everything | +0.3% | [5.5](#55-rejected-ideas) |
+| 15.12 | Rejected: B14 ruin-and-recreate | one move costs ~40 normal moves | public dynamic +3.0% | [5.5](#55-rejected-ideas) |
+| 15.12 | Not built: A5 / B2, moving idle robots | almost no robot is idle when an order arrives | 89% of arrivals: no idle robot | [5.1](#51-where-the-dynamic-cost-comes-from-log-b14-b25) |
+| 14.12 | Rejected: v3, final choice without the waiting penalty | the simulator does not see the cost of waiting | 8038 +24%, 8080 +63% | [4.3](#43-final-choice-with-and-without-the-margin-adopted-log-b15) |
+| 15.12 | Rejected: B6 alone, and B6 at 50% / 200% | no gain, or worse than 100% | +0.4% to +1.6% alone | [5.4](#54-plan-b6--availability-cost-adopted-together-with-b12-log-b28-b30) |
+| 15.12 | Rejected: B12 alone | worse on public dynamic days | +1.4%, 6 losses | [6.2](#62-plan-b12--faster-router-adopted-together-with-b6-log-b26-b29-b30) |
+| 15.12 | Rejected: B12 + A2 | new orders wait even longer | public dynamic +9.9% | [5.5](#55-rejected-ideas) |
+| 15.12 | Dropped: B13 | B12 already does it | – | [6.2](#62-plan-b12--faster-router-adopted-together-with-b6-log-b26-b29-b30) |
+| 15.12 | Rejected: points system | it rewards things the grader charges for | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 15.12 | Rejected: one map zone per robot | it only removes options | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 15.12 | Rejected: more robots where orders were recent | order places are random | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 15.12 | Rejected: new order goes to the next robot, or always to an idle one | the search already compares the real cost | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 14.12 | Rejected: "orcas", one robot carrying another | the simulator does not allow it | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 15.12 | Rejected: removing slow roads | a slow road can be the low-energy or only way | not run | [5.6](#56-ideas-declined-before-building-chat) |
+| 16.12 | **Adopted, main solution:** B5 + B8 + B4 on B12 + B6, all days | charger queues and full charging cost time | static -5.6%, dynamic +0.5%, losses 4 -> 2 | [7.4](#74-plans-b5--b8--b4-together-on-b12--b6-adopted), [7.5](#75-the-main-solution-and-what-was-scrapped) |
+| 16.12 | Backup only: B5 + B8 on static days only | loses more dynamic days | total 0.4% lower, but 4 losses against 2 | [7.5](#75-the-main-solution-and-what-was-scrapped) |
+| 16.12 | Scrapped: testing B4, B5, B8 one by one, in pairs, or on the other variants | gains of 0.5-2% cannot be seen below ~8% | not run | [7.5](#75-the-main-solution-and-what-was-scrapped) |
+| 16.12 | Stopped: running the special days again | the same random numbers give the same cost | 68 of 69 checks identical | [7.3](#73-the-three-versions-again-on-another-pc) |
+| 12.12 | **Adopted:** search over order lists only | far smaller search space | = oracle on 9 of 10 tiny days | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | Rejected: simulator inside the search | far too slow | – | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | **Adopted:** `replan()` from the old plan and a new one | neither always wins | 116 against 74 wins | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | **Adopted:** slow-machine safety | restarts were cut off | share 61% -> 70% on a slow machine | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | **Adopted:** stop `replan()` with 2 s left | a late replan keeps the old plan | longest 3.04 s of 5 s | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | Rejected: dropping very late orders | customers would get nothing | would save 3,348 (~5%) | [8](#8-design-decisions-not-in-the-test-log) |
+| 12.12 | Rejected: promising 75% or 90% | likely missed on a slow machine | 16 expected points against 18 | [8](#8-design-decisions-not-in-the-test-log) |
+
+---
+
+## 2. How we measure
+
+### 2.1 Tools
+*Date: tools written 12.12; `bench.py` added 14.12*
+
+
+| tool | what it does |
+|---|---|
+| `tools/diag_day.py` | rebuilds a static day like the grader; compares our estimate with the simulator per order; splits work into driving / charging / service |
+| `tools/event_test.py` | injects events the grader never generates, with the 30 s / 5 s CPU limits; checks with the official `validate_b.check` |
+| `tools/tune_dynamic.py` | tries one constant on 13 days (public 1-5, 1009, hidden 1-5, 77, 78) against the baseline |
+| `tools/break_safe.py` | `break_it_b.py` with a 20 s limit on creating each day (why: [3.4](#34-random-harsh-days-log-b12-b13)) |
+| `my_oracle_b.py` | exact oracle for tiny days: every split x every order, with the template's charging rule |
+| `../bench/bench.py` | runs any version on seeds 8001-8100, stores every run in `results.db`, reports win / tie / loss with a noise verdict |
+
+### 2.2 Noise, and the rule for judging a change [log B2, B10, B16]
+*Date: spread measured 12.12; noise measured and rule set 14.12*
+
+- **Why 100 days:** 3-13 days are too few to show the rare bad cases [log B14].
+- **Why not one run:** small changes swing a dynamic day a lot. Day 8059 went 2,326 -> 8,209 from one different choice.
+- **Calculation:** the same code twice on 100 dynamic days gave 1,157,168 and 1,148,144, a 0.4% difference. Most days
+  were identical; a few were not (8045: 1,004 / 6,870), because the search stops on the CPU clock.
+- **Rule:** judge on the 100-day total (the difference must exceed the noise band), the number of losses and the worst
+  days. Never on one day.
+- **Machine speed matters on hidden-size days:** the search stops at the 25 s guard, so the same seed gave 2,579 on our
+  machine and 1,907 on Dmitry's faster one. Public static days are deterministic (day 1 repeated exactly: 2,432.15).
+- **Commands:** `py bench.py run team09_b.py --tag current --repeat 2`, `py bench.py report current --vs <tag>`
+
+- **How much really moves [chat]:** 79 of 100 dynamic days gave exactly the same cost in two runs. Days 8036, 8038 and 8048
+  were lost with identical costs both times, so those losses come from our logic. 8016 was lost in one run and won in the
+  other, so that one was noise.
+- **Seen again on 16.12 on another computer:** the version before B12 + B6 gave 14,555 / 7,995 / 14,555 on public dynamic
+  day 1 in three runs. Days 2 and 3 were the same every time (9,808 and 5,922).
+
+Spread over 5 runs (version of 12.12, `--seeds 1 2 3 --runs 5`, `measurements/step6/runs5.txt`):
+
+| day | mean | min | max | stdev | baseline |
+|---|---|---|---|---|---|
+| 1 static | 1,775 | 1,746 | 1,889 | 64 | 4,687 |
+| 2 static | 2,686 | 2,686 | 2,686 | 0 | 8,558 |
+| 3 static | 962 | 962 | 962 | 0 | 2,645 |
+| 1 dynamic | 7,946 | 6,664 | 9,115 | 889 | 13,200 |
+| 2 dynamic | 10,905 | 7,815 | 13,857 | 2,990 | 33,247 |
+| 3 dynamic | 5,331 | 5,331 | 5,331 | 0 | 55,308 |
+
+Static days are stable. A dynamic day can vary by a factor of ~1.8 (13,857 / 7,815), still far below the baseline.
+
+### 2.3 Changes in the measuring setup [log B13, B30]
+*Date: 14.12 and 15.12*
+
+- **14.12, new course files:** `fleet.py`, `grader_b.py` and `break_it_b.py` were replaced by the lecturer.
+  `fleet.make_day` now raises `DayError` for a day it cannot make, instead of looping forever.
+- **15.12, bench reset:** earlier runs used 4 days at a time; new runs use one day at a time (`--jobs 1`), like the
+  grader. The old data (33 versions, 4,678 runs) is summarized in `stage2/bench/SUMMARY_before_reset.md`.
+- **So do not mix totals from before and after the reset.** The same solution measured 1,063,649 on 100 public dynamic
+  days before it and 1,091,611 after it.
+
+### 2.4 When a change is accepted [chat]
+
+*Date: 14.12*
+
+1. Work in a test copy; the official files change only after it passes.
+2. The 100-day total is lower by more than the noise.
+3. No more losses to the baseline than now. A tie is within +-10% (team decision).
+4. No errors or time failures, and the longest `replan()` stays under about 3.5 s.
+5. "No day more than 2x worse" was also a target. It was given up for plan A4, whose 4 bad days still beat the baseline.
+6. No values set per day or per seed (team): a rule must take its numbers from the day itself, or use one tested constant.
+7. Then a check on hidden-size days and an entry in the test log, accepted or not.
+
+**Trying rejected ideas again** is worth it only if the result was inside the noise **and** something relevant has changed.
+The more variants we try, the more likely one looks good by luck, so a winner always needs a second run.
+
+**How much the tie rule matters** (100 public dynamic days, win / tie / loss):
+
+| version | tie = 10% | tie = 5% |
+|---|---|---|
+| before B12 + B6 | 92 / 4 / 4 | 92 / 4 / 4 |
+| B12 + B6 | 89 / 8 / 3 | 93 / 1 / 6 |
+| B12 alone | 91 / 3 / 6 | 91 / 2 / 7 |
+
+So "B12 + B6 has the fewest losses" is true only with the 10% rule. Days 8006, 8008 and 8009 are 5-10% worse than the
+baseline.
+
+---
+
+## 3. Safety and reliability
+
+### 3.1 Router errors [log B1]
+*Date: 05.12*
+
+- **Why:** a router error makes the robot's leg fail, and everything else depends on the legs.
+- **Found:** our part A router returned `[]` for "no route" because part A forbade `None`. Part B counts `[]` as an
+  invalid plan: 215-295 errors per day.
+- **Decision:** `team09.py` returns `None` for an unreachable goal.
+- **Why accepted:** it removes the cause and changes no valid route. 0 errors on every day since.
+
+### 3.2 Charger margin (ADOPTED) [log B5, B7, B11]
+*Date: added 12.12; re-checked 14.12*
+
+- **Problem:** with a charger removed during the day, robots were stranded on days 1 and 2. They were driving to that
+  charger with just enough battery, and `replan()` cannot change a robot's current task.
+- **Idea:** a robot sent to a charger must arrive able to reach another charger (`CHARGER_MARGIN`).
+- **Test:** `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios no_charger --set CHARGER_MARGIN=True`
+
+| charger removed | margin off | margin on |
+|---|---|---|
+| day 1 | stranded, 20,244 | not stranded, 11,158 |
+| day 2 | stranded, 25,487 | not stranded, 8,287 |
+| day 3 | stranded | still stranded: charger 15 is isolated and would need two planned stops (accepted limit) |
+
+- **Cost on 13 + 13 normal days:** dynamic +1.9%, static -1.3%, both within noise.
+  `python tools/tune_dynamic.py --name CHARGER_MARGIN --values 0 1 --mode dynamic` (and `--mode static`)
+- **Known cost with very few chargers (5%):** stress day 3 dynamic cost 3,147, against 2,491 for the baseline (+26%,
+  the same in 3 runs). With the waiting penalty off it cost 2,088; with the margin off, 1,150. The nearest other charger
+  is far away, so robots carry big reserves and do ~2,900 s more work.
+- **Why accepted (team):** a stranded robot cost 20,244-25,487 in this test, and the margin removed 2 of 3 strandings at no
+  measurable cost on normal days. The loss appears only with 5% chargers; grading days have 8-12%.
+- **Re-checked 14.12** after the final choice also tried plans without the margin (4.3, 5.3): same result, only day 3
+  strands, so the protection was not weakened [log B19].
+
+### 3.3 Unexpected events [log B4, B5]
+*Date: 12.12*
+
+- **Grader events:** 13 dynamic days gave 0 stranded / missed / warnings; longest `replan()` 1.75 s.
+- **Events the grader does not generate:** an unknown kind, a fake `robot_stranded`, a removed road and slower charging
+  caused no crash and no stranding.
+- **Battery cut to 70%:** some orders were missed, but they had become physically impossible: the pickup was too far
+  from every charger (`measurements/step4/small_battery_missed_check.txt`).
+- **Command:** `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios all --baseline`
+
+### 3.4 Random harsh days [log B12, B13]
+*Date: 12.12; course files fixed 14.12*
+
+- **Why:** this is what another team will try against us: 2-6 robots, 10-35 orders, tight deadlines, breakdowns, small
+  batteries, few chargers, one-way roads.
+- **Result:** 67 valid days, 0 failures, longest `replan()` 2.98 s. Calculation: 59 of 60 random days + 8 of 10
+  combined-attack days were valid, and all 67 passed.
+- **Found, a bug in the course file:** try 51 (seed 8051) hung for 20 minutes. Only 6 buildings were serviceable and no
+  two were 200 m apart, so `fleet.make_day` searched forever. With 6 robots it could also crash (`min()` of an empty
+  list). We wrote `break_safe.py` to get past it; the lecturer's files of 14.12 fix it.
+- **Commands:** `python tools/break_safe.py team09_b.py --tries 60 --start-seed 8000 --from-try 51`;
+  combined attack: `--tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
+
+### 3.5 Stress tests [log B11]
+*Date: 12.12*
+
+- **Why:** hidden days may be harder than public ones, and we wanted to know what breaks first.
+- **Command:** `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --params '<params>'`
+
+| test | params | days better than baseline | static, days 1 / 2 / 3 | dynamic, days 1 / 2 / 3 |
+|---|---|---|---|---|
+| low battery | `{"campus": {"cap": 30}}` | 5 of 6 | -12% / -33% / -8% | -88% / -84% / +1% |
+| few chargers | `{"campus": {"charger_frac": 0.05}}` | 5 of 6 | -10% / -47% / -38% | -68% / -76% / **+26%** |
+| busy chargers | `{"robots": 6, "campus": {"charger_frac": 0.05}}` | 6 of 6 | -20% / -6% / -8% | -1% / -47% / -38% |
+| tight deadlines | `{"tightness": 0.4}` | 6 of 6 | -43% / -43% / -55% | -63% / -47% / -60% |
+| 35 orders + 3 breakdowns | `{"orders": 35, "downs": 3}` | 6 of 6 | -68% / -59% / -79% | -50% / -59% / -60% |
+
+- **Result:** 30 days, 0 stranded / missed / warnings / router errors; longest `replan()` 2.14 s. The +26% is the
+  charger margin, explained in 3.2.
+
+### 3.6 Safety check of the main solution
+*Date: 16.12*
+
+- **Why:** partial charging (B5) leaves robots with less battery, so we checked that nothing became less safe.
+- **How:** `event_test.py` on public days 1-5 and hidden-size days 1-3 (the last three rows only), and `break_safe.py` on 60 + 10 harsh
+  days as in 3.4. Raw output: `measurements/safety_16_12/`.
+
+| test | main solution | plain B12 + B6 |
+|---|---|---|
+| 67 valid harsh days | 0 failures, longest `replan()` 3.14 s | 0 failures, 2.72 s |
+| unknown event, fake `robot_stranded`, road removed (5 days each) | no problems | no problems |
+| charging twice as slow (8 days) | no problems | no problems |
+| battery cut to 70% (8 days) | 19 orders missed, cost 287,003 | 20 orders missed, cost 380,779 |
+| **busiest charger removed (8 days)** | **7 robots stranded on 4 days, 4 orders missed, cost 427,899** | 5 robots on 4 days, 3 orders missed, cost 302,498 |
+
+- **The weak spot is a removed charger.** It comes mostly from hidden day 3: 4 robots stranded and 246,657, against 2 robots and
+  54,252. On the other 7 days the main solution is cheaper (181,242 against 248,246).
+- **Is B5 the cause? No.** The same 8 days with one plan switched off:
+
+| version | days with a stranded robot | robots stranded | cost |
+|---|---|---|---|
+| main solution | 4 | 7 | 427,899 |
+| without B5 | 5 | 8 | 362,305 |
+| without B8 | 4 | 4 | 218,159 |
+| plain B12 + B6 | 4 | 5 | 302,498 |
+
+- **Reading:** every version strands robots on 4-5 of the 8 days. Which robot is hit depends on where it happens to be at that
+  moment, so 4, 5, 7 or 8 robots on 8 days is too little to blame one plan.
+- **By our rule ("no worse than B12 + B6") this is a narrow fail**, on this one event. The lecturer's day generator does not
+  make it; our tool does, and it always takes the busiest charger.
+- **Open:** the charger margin (3.2) covers only robots that can still reach a second charger.
+
+---
+
+## 4. Static days
+
+### 4.1 Why hidden day 3 reached only 62% [log B3]
+*Date: 12.12*
+
+- **Is the day hard?** No: other random seeds gave 1,882 and 1,890, against a best known of 1,869.
+- **Cause:** our fast estimate ignores **charger queues**. On the bad seed, 3 of 4 restarts found plans it rated ~1,900
+  that really cost 2,711-3,273. The final `ctx.simulate` choice could rescue us only among 5 candidates.
+- **Decision:** no direct fix. The cross-exchange move made the day less sensitive, and the faster router later raised
+  its share from 69% to 91% (7.2). Two unused remedies are in section 9.
+- **Command:** `python tools/diag_day.py --size hidden --seed 3 --rng 3000 3001 3002` (and `--budget 3`)
+
+### 4.2 Cross-exchange move (ADOPTED on static days) [log B8, B9]
+*Date: 12.12*
+
+- **How we found it:** we compared with the exact oracle on 10 tiny days. With the oracle's charging rule we matched it
+  on 9 of 10. Day 5 was 3.4% worse: 378.80 / 366.30 = 1.034.
+- **Cause:** the better plan was ours with the two robots' lists swapped. Our own estimate preferred it, but moving one
+  order at a time had to pass through worse plans. So the search failed, not the estimate.
+- **Idea:** a move that swaps the tails of two robots' lists (`CROSS_P = 0.1`). Tiny day 5: 378.80 -> 366.30 (= oracle).
+
+| 13 days, total cost | without | with | change |
+|---|---|---|---|
+| static, rng run 0 | 70,277 | 67,066 | -4.6% |
+| static, rng run 1 | 72,251 | 67,818 | -6.1% |
+| dynamic, rng run 0 | 205,819 | 235,489 | +14% |
+| dynamic, rng runs 1-2 (mean) | 212,367 | 220,229 | +3.7% |
+
+- **Why accepted on static days:** it fixes a proven search failure, and both static runs improved.
+- **Why declined on dynamic days:** the total got worse in both measurements. We have no proven explanation for that loss;
+  the decision rests on the numbers alone.
+- **Margin on tiny days:** it cost 2.8-7.4% on 4 days (+1.7% in total) but beat the oracle on day 1, because it forces
+  charging choices the oracle does not try (37 s less work).
+- **Commands:** `python ../teachers_stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py`;
+  `python tools/tune_dynamic.py --name CROSS_P --values 0 0.1 --mode static [--rng-offsets 1]`
+
+### 4.3 Final choice with and without the margin (ADOPTED) [log B15]
+*Date: 14.12*
+
+- **Why:** on 100 days the plain greedy baseline beat us on 8049 (+18%) and 8061 (+66%). Its plan, made without the
+  margin, was never one of our candidates.
+- **Change:** every candidate is also decoded without the margin, a greedy plan without it is added, and `ctx.simulate`
+  picks the cheapest.
+- **Result (100 static days):** 283,038 -> 274,611 (-3.0%); losses 2 -> 0. Public days 1-3: 1,746 / 2,686 / 962 ->
+  1,652 / 2,489 / 962, share 101% -> 104%. Tiny day 4 also reached the oracle: 387.25 -> 360.70 [log B24].
+- **Why accepted:** it removes both losses and lowers the total, and it cannot pick a plan the simulator rates worse,
+  because the old candidates are still in the list.
+- **Declined variant (v3):** also trying plans without the waiting penalty in the final choice. Dynamic days swung both
+  ways (8038 +24%, 8080 +63%). Why: the simulator does not see the cost of locking a robot into waiting, so without the
+  penalty it can prefer exactly the plans the penalty exists to avoid.
+
+---
+
+## 5. Dynamic days
+
+Total cost on public days 8001-8100, for each adopted step:
+
+| date | step | before | after | change | runs |
+|---|---|---|---|---|---|
+| 14.12 | plan A4 (5.3) | 1,152,656 | 1,094,976 | -5.0% | 2 x 100 days |
+| 14.12 | waiting penalty 0.1 -> 0.05 (5.2) | 1,094,976 | 1,063,649 | -2.9% | 2 x 100 days |
+| 15.12 | plans B12 + B6 (5.4) | 1,091,611 | 1,036,072 | -5.1% | 1 x 100 days, quiet machine after the bench reset |
+
+### 5.1 Where the dynamic cost comes from [log B14, B25]
+*Date: losses analysed 14.12; idle robots and charging measured 15.12*
+
+- **Our losses to the baseline are lateness, not work** (work is within 5%). 65% comes from orders that arrived during
+  the day. 35% comes from orders known at the start, planned right at their deadline and then hit by a breakdown (8082,
+  order 5: 4,992 s late against 0).
+- **It is on normal orders:** weighted lateness 31,736 against 16,853. On priority orders we beat the baseline.
+- **Is a robot free when an order arrives?** On 12 days with 105 arriving orders, in 89% of cases none was, and those
+  cases carry 100% of the lateness of such orders. Wait until pickup: 1,737 s, against 946 s when a robot was idle.
+- **Idle time comes too late to help:** robots are idle 43% of the time, but mostly after the last orders (releases end
+  at 60% of the day).
+- **Charging has little to give:** of 41,790 s of charging on public days 1-3, only 6% is unused at the end of the day.
+  Partial charging (plan B5) could help only through timing.
+- **Conclusion:** gains must come from doing the work faster and keeping robots free. Plan B2 (positioning idle robots)
+  has almost nothing to work with.
+
+**The reasons we lose, most important first [chat, 14.12]** (6 lost days, 13,629 more weighted lateness than the baseline)
+1. **Slow reaction to new orders (65% of the gap).** Every robot is booked for the known orders, and its current task cannot
+   be changed. 8016, order 4: 2,200 s late against 0.
+2. **Normal orders are pushed back again and again.** Late priority orders count x3, so each `replan()` moves them forward.
+   8038, order 1: delivered at 6,118 against 3,521.
+3. **No spare time (35%).** A delivery one second before the deadline costs nothing, so plans are tight and break when a
+   robot goes down.
+4. **The final choice sees only the orders known now.** This is the root of reasons 1-3.
+
+Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.5).
+
+**How orders arrive [chat, 15.12]** (from the course files)
+- A public day has 18 orders, 3 robots and 1 breakdown; a hidden-size day has 35 orders, 5 robots and 2 breakdowns.
+- Each order has a 50% chance of being known at the start. The others appear at their release time, usually one at a time:
+  9.1 per public day and 16.6 per hidden-size day on average.
+- Deadlines are 15-45 minutes of slack after the driving time, so a new order is urgent at once.
+- Pickup places and release times are uniformly random: **there are no busy areas to predict**.
+
+**The lost days, before and after B12 + B6 [chat, 15.12]** (bold = lost)
+
+| day | baseline | before | now | what happened |
+|---|---|---|---|---|
+| 8009 | 13,310 | **15,458** | 14,438 | now a tie |
+| 8016 | 7,809 | 6,430 | **8,644** | +10.7%, just over the limit |
+| 8030 | 5,370 | **11,513** | 1,376 | fixed |
+| 8036 | 10,956 | **13,553** | **17,142** | the only day both lose, and it got worse |
+| 8038 | 21,073 | **31,518** | 19,494 | now a tie |
+| 8080 | 1,240 | 1,292 | **2,472** | a very cheap day: the difference is only 1,232 |
+| 8082 | 3,970 | **7,455** | 2,922 | fixed |
+
+- On the 3 days we still lose, most lateness is on orders that arrived during the day, mainly priority orders on 8016 and
+  8036.
+- **Day 8036 has a second cause:** our robots waited 1,476 s at chargers, against 30 s for the baseline. This is the case
+  for plan B8 (section 9).
+
+### 5.2 Waiting penalty (ADOPTED) [log B6, B20]
+*Date: added 12.12 (0.1); re-tuned 14.12 (0.05)*
+
+- **Why:** dynamic day 1 was 6% worse than the baseline. Robot 0 stood at the pickup of order 9 from t=0 until its
+  release at t=4,080 (4,080 / 60 = 68 minutes), locked into that task while orders 5 and 7 needed it (~4,000 lateness).
+  In a static view waiting is free, so the search saw no problem.
+- **Idea:** each second a robot would wait at a pickup costs `WAIT_PENALTY`, on dynamic days only.
+- **First tuning (13 days):** 294,881 -> ~203,000 with 0.1, and no day worse than the baseline.
+- **Re-tuning on 100 days, because 13 were few.** Compared with 0.1 in the same kind of run (1,091,313):
+
+| penalty | total | change |
+|---|---|---|
+| 0 | 1,699,103 | +56%, 15 losses: the penalty is essential |
+| **0.05** | 1,064,566 | -2.5% |
+| 0.2 | 1,076,606 | -1.4% |
+| 0.3 | 1,089,053 | -0.2% |
+
+- **Confirmed with a second run:** mean 1,063,649 against 1,094,976 = **-2.9%**, noise band +-0.7%, so it is real.
+  Losses stayed at 4; late orders fell from 7.2 to 6.9 per day.
+- **Hidden size:** a first 10-day run showed +2.2%, which was noise: in the 30-day run the same 10 days gave -4.6%. On
+  30 days: 758,246 against 768,812 = -1.4%, 10 better / 10 same / 10 worse, 90% range -8.4% .. +6.8%. So there is no
+  sign that 0.05 is worse on grading-size days.
+- **Why accepted (team):** 0.05 is a real gain (-2.9% against noise of +-0.7%) for a one-number change.
+- **Why the others were declined:** 0 brings back the waiting problem (+56%, 15 losses); 0.2 and 0.3 gained less than 0.05
+  (1 run each).
+- **Known cost:** big single-day swings both ways (8048 -76%, 8022 +809%).
+
+### 5.3 Plan A4 – final choice with and without the margin (ADOPTED) [log B18]
+*Date: 14.12*
+
+- **Change:** the static rule of 4.3 is also used on dynamic days.
+- **Result:** 1,152,656 -> 1,094,976 = **-5.0%**, noise band +-1%, so it is real. Losses 8 -> 4; longest `replan()` 3.1 s.
+  Hidden size, 10 days, against the version before 4.3: static -9.0%, dynamic -4.7%, better than the baseline on 10 of
+  10 in both modes.
+- **Why accepted:** the gain is five times the noise band, and losses to the baseline were halved.
+- **Known cost:** 4 days became more than 2x worse (8031 x2.8, 8054 x2.7, 8059, 8030), all still better than the
+  baseline. It is not low batteries: robots end with the same or more. Many switches are near-ties early in the day that
+  change the rest of it.
+- **Rules tried against those days (rejected):**
+  - R1, no switch at the start of the day: +2.6% against A4 alone. Fixed 1 of 4 bad days, lost the gains on 8045, 8051
+    and 8064.
+  - R2, switch only if the gain is at least one service time of lateness: worse than before A4 on 12 test days.
+  - R1 + R2: worse still.
+
+### 5.4 Plan B6 – availability cost (ADOPTED together with B12) [log B28, B30]
+*Date: tested and adopted 15.12*
+
+- **Why:** an arriving order usually finds no free robot (5.1).
+- **Calculation, per robot:** cost = p x 680 x (1 - exp(-lam x D))
+  - D = seconds the robot stays busy, counted only until the last release seen
+  - lam = orders known at the start / release window
+  - 1 - exp(-lam x D) = the chance that a new order arrives while the robot is busy
+  - 680 = measured average weighted lateness of an order that arrived while no robot was free
+- **Tuning (100 public dynamic days, against 1,063,649):**
+
+| p | on the solution | on B12 |
+|---|---|---|
+| none | 0% | +1.4% |
+| 50% | +0.4% | +1.1% |
+| **100%** | +1.6% | **-1.9%** (second run the same: 1,043,390 / 1,043,038) |
+| 200% | +1.5% | -1.0% |
+
+- **Reading:** B6 alone does not help, and B12 alone is worse on public dynamic days. Together at 100% they gain, with 3
+  losses (solution 4, B12 alone 6).
+- **Hidden dynamic, 30 days, against 758,246:** B12 -5.1% (90% range -11.6% .. +2.0%); B12 + B6 -0.9% (-8.4% .. +7.5%).
+- **The three versions on 30 hidden-size dynamic days:** before 758,246 (29/1/0), B12 + B6 751,250 (29/1/0), B12 alone
+  719,895 (29/0/1). B12 alone looks best there, but the difference is inside the uncertainty.
+- **Example of the cost [chat]:** about 9 orders arrive in 8,640 s, so lam = ~0.001 per second. Keeping a robot busy for 10
+  minutes gives a 45% chance of a new order: 0.45 x 680 = ~300. For 5 minutes it is ~180, for 20 minutes ~480.
+- **Adoption test on a quiet machine, 240 runs per version:**
+
+| days | baseline | solution before | B12 + B6 | change |
+|---|---|---|---|---|
+| public 8001-8100 static | 786,467 | 279,080 (88/12/0) | 274,903 (88/12/0) | -1.5% |
+| public 8001-8100 dynamic | 2,835,651 | 1,091,611 (93/2/5) | 1,036,072 (90/7/3) | -5.1% |
+| public 1-3 static | 15,889 | 5,104 | 5,104 | 0% |
+| public 1-3 dynamic | 101,755 | 24,135 | 32,469 | **+34.5%** |
+| hidden 17 days static | 294,308 | 113,660 (17/0/0) | 107,141 (17/0/0) | -5.7% |
+| hidden 17 days dynamic | 1,019,444 | 391,685 (17/0/0) | 398,494 (17/0/0) | +1.7% |
+| **all 240** | 5,053,514 | 1,905,275 (221/14/5) | 1,854,183 (218/19/3) | **-2.7%** |
+
+  (win / tie / loss in brackets)
+- **Is it one lucky day?** The biggest swing is 8004 (-25,267). Without it, public dynamic is still -2.9%. Day by day:
+  30 better / 37 tie / 33 worse. Largest losses: 8057 +9,663, 8059 +6,676.
+- **Why accepted (team, 15.12):** lower total (-2.7%), fewer losses to the baseline (5 -> 3), and a higher contract share
+  (104% -> 108%). The previous files are in `stage2/backups/base/`.
+- **Checked again on 16.12 on another PC (7.3):** -1.5% on the same 240 runs, but +0.6% with 40 more hidden-size runs.
+- **What speaks against it:** with a 5% tie rule it has more losses than before (6 against 4, see 2.4). And the gain comes from the public days. On the 34 hidden-size runs, which are like the grading
+  days, it is neutral: static 113,660 -> 107,141 (-6,519) and dynamic 391,685 -> 398,494 (+6,809), together
+  505,345 -> 505,635 (+0.1%).
+- **Why B6 alone was declined:** no gain at any p (+0.4% to +1.6%). Why p = 50% and 200% were declined: both were worse than
+  100% on B12. B6 probably
+  helps only together with B12 because the faster router leaves the search time to act on the cost [chat]; this was not
+  tested.
+- **Known weak spot:** public dynamic days 1 and 2: 7,995 -> 11,816 and 9,808 -> 15,649. Day 1 is only 10% below the
+  baseline (11,816 against 13,200).
+
+### 5.5 Rejected ideas
+
+**A1 – score plans against made-up future orders** [log B17] – *14.12*
+- **Why we tried it:** 65% of the gap comes from orders we do not know yet. Add to each candidate the cost of serving a
+  few made-up orders, drawn from the day's own known orders and arrival rate.
+- **Result:** +2.0%, and 3 replans over the 5 s limit (old plan kept; 8064: 1,313 -> 11,508).
+- **Why it failed:** time was checked only between candidates; 4 scenarios are noisy (8043: 1,512 -> 6,880); one made-up
+  order that fits nowhere counted as missed (7,200 x weight) and decided alone.
+- **Fixed version:** hard time stop, up to 40 scenarios, switch only above 2 standard errors, unfittable scenarios
+  dropped, real pickup-dropoff pairs. Result +0.2%, 20 days better / 23 worse. As the judge for A4: +2.6% against A4
+  alone.
+- **Why rejected:** made-up orders can be scored only with our estimate, which ignores charger queues and cannot know
+  where real orders will come from.
+
+**A2 – spare time before deadlines** [log B22] – *15.12*
+- **Why we tried it:** 35% of the gap is tight plans broken by a breakdown. Plan as if each deadline were earlier by a
+  share of (deadline - release).
+- **Result (against 1,063,649):** share 0.1 -> 1,053,224 (-1.0%, but 6 losses instead of 4-5); 0.2 -> +4.7%; 0.3 -> +6.4%.
+- **Why rejected:** at 0.3, lateness of known orders fell 321,927 -> 287,984 (-33,943), but lateness of later orders
+  rose 619,367 -> 718,552 (+99,185). Robots are booked back-to-back, so new orders wait. Relaxed orders also get the
+  biggest buffer (2,700 s window -> 810 s, 900 s window -> 270 s), which distorts urgency, and the final choice prefers
+  plans that look good only against the false deadlines.
+- **With B12:** public dynamic +9.9%, hidden dynamic +8.3%, 7 losses [log B26].
+
+**A3 – fairness, long delays cost more** [log B23] – *15.12*
+- **Why we tried it:** normal orders carry 75% of dynamic lateness, and some were pushed back for hours. Count lateness
+  as late x (1 + k x late / window).
+- **Result (against 1,063,649):** k = 1 -> 1,148,881 (+8.0%, 6 losses); with A2 at 0.1 -> 1,141,754 (+7.3%, 7 losses).
+  k = 0.5 and 2 were not run in full.
+- **Why rejected:** normal-order lateness rose (712,595 -> 739,241) instead of falling, and priority orders paid most
+  (228,699 -> 285,738, +25%). The final choice optimised a penalty the grader does not have.
+
+**More `replan()` search** [log B21] – *14.12*
+- **Why we tried it:** `replan()` used at most 3.2 s of its 5 s.
+- **Result:** 1,500 steps per order -> 2,250: +0.8%; -> 3,000: +0.1%. The solution itself moves 0.2% between runs.
+- **Why rejected:** on hard events the time guard (2 s left) stops the search first; on easy ones 1,500 steps already
+  find the same plan.
+
+**B3 – 3x more search at the start of dynamic days** [log B25] – *15.12*
+- **Idea:** a better first plan for the day might save cost later.
+- **Result:** 1,067,020 against 1,063,649 (+0.3%), 4 losses.
+- **Why rejected:** the first event replans everything, so a better first plan does not last.
+
+**B14 – ruin-and-recreate move** [log B27] – *15.12*
+- **Why we tried it [chat]:** hidden static days are short of search time (6.1), so better moves should pay off there.
+- **Idea:** in 1% of the search steps, remove 2-5 orders with nearby pickups and re-insert each at its cheapest place.
+
+| against the solution | B14 | B12 + B14 | B12 alone |
+|---|---|---|---|
+| hidden static, 10 days | +3.5% | -28.9% | -34.5% |
+| hidden dynamic, 10 days | -5.1% | +2.0% | -0.4% |
+| public static, 100 days | -0.2% | +0.6% | -0.3% |
+| public dynamic, 100 days | +3.0% | +4.0% | +1.4% |
+
+- **Why rejected:** one such move costs about 40 normal moves, so time-limited days get fewer moves. The hidden dynamic
+  gain (10 days, 1 run) did not hold on 100 public days.
+- **Not tried:** a smaller share (0.3%), or only inside `replan()`. Rated low [chat].
+
+**A5 / B2 – moving idle robots ahead** [log B23, B25] – *15.12, not built*
+- **Idea:** send an idle robot towards the place where the next order is likely to appear.
+- **Versions of B2 [chat]:** B2a, charge at the nearest charger; B2b, wait at the charger best placed for the robot's own part
+  of the map; B2c, follow recent orders. A robot can wait only at a charger: the simulator knows just "deliver" and
+  "charge". Charging in steps of ~30 s would keep it free for new orders.
+- **Why declined:** A5 needed A1's model of future orders, which failed. B2's measurement then showed there is little to
+  gain: in 89% of arrivals no robot is idle, and the idle time comes mostly after the last orders (5.1).
+
+### 5.6 Ideas declined before building [chat]
+
+*Date: 15.12; "orcas" 14.12*
+
+| idea | why declined |
+|---|---|
+| **Points system:** +100 per delivery, +1 for moving, -1 for idling | the grader charges 0.05 per second of driving, so paying for movement costs money; idling is free; every order is delivered already |
+| **One map zone per robot** | most orders cross zones; one zone can have three urgent orders while another robot is idle; a breakdown leaves a zone empty. The search can already choose zone-like plans, so a fixed rule only removes options |
+| **More robots where orders were recent** | order places are uniformly random, so a "busy area" is chance |
+| **New order to the next robot in line, or always to an idle one** | ignores distance and battery. A busy robot that finishes next to the pickup can be faster. `replan()` already compares the real cost for every robot |
+| **"Orcas":** one robot carries another on long trips | the simulator has no such task. It would also use two robots for one parcel, while too few free robots is our main problem |
+| **Removing slow roads** | a slow road can be the low-energy way or the only way. Only a road that is both slower and uses more energy can go, and the better A* guess already skips those |
+| **Tabu search or a genetic algorithm** instead of annealing | usually not better, so not worth switching |
+| **A more stable search** (fixed number of steps) | does not fix dynamic losses, because they repeat exactly (2.2) |
+
+---
+
+## 6. Speed
+
+### 6.1 Is the search short of time? [log B25]
+*Date: 15.12*
+
+- **On hidden static days, yes.** With twice the budget, hidden day 3 went 2,413 -> 1,892 (-22%) and day 78 went
+  4,942 -> 4,621 (-6.5%).
+- **The router takes about half:** 10.6 s of 20 s on hidden day 3.
+- **What reuse could save:** reusing a route computed at a higher battery would avoid 36% of the route computations;
+  reusing only full-battery routes, 10%.
+
+### 6.2 Plan B12 – faster router (ADOPTED together with B6) [log B26, B29, B30]
+*Date: tested and adopted 15.12*
+
+- **Change:** the router keeps the campus map between requests (it still detects a changed campus) and computes the exact
+  "relaxed" A* guess once per goal. The scheduler reuses a higher-battery route when it has no charging stop and fits.
+- **Why the old router was slow [chat]:** it forgot everything after each request (~7,500 per hidden-size day), and its
+  straight-line guess was weak: real roads are longer and up to 2.2x slower. B12 includes plan B1, the route reuse.
+- **Is it still exact?** 2,500 random routes on 5 days: the same time on every route, the same no-route answers, 0
+  errors, about 4x faster.
+- **Result before the reset (4 days at a time):** hidden static -34.5% with no day worse; public static -0.3%; public
+  dynamic +1.4% with 6 losses.
+- **Why the gain looks smaller later:** one day at a time, hidden static improved 5.7% (with B6, 17 days).
+- **Why accepted with B6:** the same routes in a quarter of the time, so hidden static days get more search.
+- **Why declined alone:** public dynamic days got worse (+1.4%, 6 losses instead of 4), while B12 + B6 has the same static
+  results and is better there. The loss is the same in both runs, so it is
+  not noise. The likely cause [chat]: the search cools down with the time used, so a faster router leads it to different
+  plans. Testing the router without the route reuse would separate the two parts; this was not done.
+- **Why plan B13 was dropped:** B12 already keeps the campus map, so nothing was left to do.
+
+---
+
+## 7. Final results
+
+**The main solution since 16.12 is in 7.5.** Sections 7.1 and 7.2: version with B12 + B6, 15.12. The 240-run comparison is in 5.4.
+
+### 7.1 Official grader runs [log B24, B30]
+*Date: 15.12*
+
+
+| days | our cost | baseline |
+|---|---|---|
+| public static 1 / 2 / 3 | 1,652 / 2,489 / 962 (share 104%) | 4,687 / 8,558 / 2,645 |
+| public dynamic 1 / 2 / 3 | 11,816 / 15,649 / 5,004 | 13,200 / 33,247 / 55,308 |
+| hidden dynamic 1 / 2 / 3 | 18,597 / 51,028 / 8,529 | 41,690 / 86,232 / 11,053 |
+| personal day 1009 static / dynamic | 707.5 (= best known) / 2,577 | – / 39,070 |
+| tiny days 1-5 | 351.80 / 256.75 / 345.45 / 360.70 / 366.30 | – |
+
+- Tiny days 2-5 equal the oracle; day 1 is 1.85 below it (why: 4.2).
+- **Compared with the version before, on hidden dynamic 1-3:** 11,794 / 42,925 / 6,870 -> 18,597 / 51,028 / 8,529, so
+  all three got worse. On all 17 hidden dynamic days the change is +1.7%.
+- **Reliability:** no errors or violations in the 240 runs; longest `schedule()` 23.5 s of 30 s, longest `replan()`
+  3.04 s of 5 s. `break_it_b`, 8 tries: no failure.
+
+### 7.2 Contract [log B19, B24, B30]
+*Date: promise fixed 12.12; re-checked 14.12 and 15.12*
+
+Share on hidden static days, each day run alone:
+
+| version | together | day 1 | 2 | 3 | 4 | 5 | 77 | 78 |
+|---|---|---|---|---|---|---|---|---|
+| 14.12 | 98% | 95 | 107 | 100 | 96 | 98 | 103 | 79 |
+| 15.12, before B12 + B6 | 104% | 93 | 109 | 69 | 96 | 96 | 132 | 97 |
+| 15.12, B12 before adoption (static days are the same with B6) | 102% | – | – | 83 (weakest) | – | – | – | – |
+| **15.12, B12 + B6** | **108%** | 95 | 103 | 91 | 100 | 108 | 143 | 107 |
+
+- **Why we still promise only 50%:** the result depends on the machine. With two graders running at once, the 14.12
+  version fell to 81%. The slow-machine calculation is in `measurements/step8/STEP8_NOTES.md`.
+
+### 7.3 The three versions again, on another PC
+*Date: 16.12. Not in `archive/TEST_LOG.md`*
+
+- **Why:** to compare the versions on one machine, with more hidden-size days (37 instead of 17).
+- **How:** 140 days (public 1-3 and 8001-8100; hidden-size 1-5, 77, 78 and 8001-8030), static and dynamic, one day at a time.
+  4 solutions x 280 = 1,120 runs. `base` is the version before B12 + B6. `base` used its own old router; the lecturer's
+  solution used the B12 router.
+- **Reliability:** no errors; longest `replan()` 1.52 s of 5 s.
+
+**Total cost** (win / tie / loss in brackets):
+
+| days | baseline | `base` | B12 | B12 + B6 |
+|---|---|---|---|---|
+| public static (103) | 802,236 | 280,096 (91/12/0) | 283,286 (91/12/0) | 283,244 (91/12/0) |
+| public dynamic (103) | 2,936,816 | 1,087,719 (94/2/7) | 1,112,041 (93/4/6) | 1,073,464 (93/7/3) |
+| hidden static (37) | 769,704 | 233,914 (37/0/0) | 231,639 (37/0/0) | 227,823 (37/0/0) |
+| hidden dynamic (37) | 2,342,666 | 886,502 (37/0/0) | 864,341 (35/2/0) | 917,482 (35/1/1) |
+| **all 280** | 6,851,422 | **2,488,231** | 2,491,306 | 2,502,013 |
+
+**Change against `base`** (in brackets the 90% range, from drawing the days again at random 5,000 times):
+
+| days | B12 | B12 + B6 |
+|---|---|---|
+| public static | +1.1% (+0.2 .. +2.2) | +1.1% (+0.2 .. +2.2) |
+| public dynamic | +2.2% (+0.5 .. +4.3) | -1.3% (-6.3 .. +4.0) |
+| hidden static | -1.0% (-5.8 .. +3.8) | -2.6% (-7.3 .. +2.6) |
+| hidden dynamic | -2.5% (-7.8 .. +3.2) | +3.5% (-2.7 .. +10.7) |
+| **all 280** | +0.1% (-2.0 .. +2.4) | +0.6% (-2.8 .. +3.8) |
+
+**Lost days** (more than 10% above the baseline), all dynamic:
+
+| version | public | hidden |
+|---|---|---|
+| `base` | 8009 +16%, 8027 +75%, 8030 +19%, 8036 +24%, 8038 +50%, 8056 +29%, 8082 +88% | none |
+| B12 | the same without 8009 | none |
+| B12 + B6 | 8016 +11%, 8036 +56%, 8080 +99% | 3 +20% |
+
+- **Reading:** the three versions are about equal in total. 
+- **The gain of 15.12 (5.4) depends on the days.** B12 + B6 against `base` on this PC:
+  - the same 240 runs as on 15.12: 1,867,216 -> 1,839,792 (-1.5%; it was -2.7%)
+  - the 40 new runs, hidden-size 8011-8030: 621,015 -> 662,221 (+6.6%)
+- B12 + B6 still has the fewest losses, 4 against 7 and 6. B12 alone is again slightly worse on public days.
+- **B6 is a trade, not a clear gain:** on public dynamic days B12 + B6 is better than `base` on 44 days and worse on 45.
+- **Decision:** none changed by this test. Later the same day B5 + B8 + B4 was added to B12 + B6 (7.4).
+
+**Special days run again.** 56 days were special by the rule in `docs/CURRENT_PLAN.md`: 40 public dynamic, 4 hidden static and 12
+hidden dynamic. 23 of them, all public dynamic, were run 2 more times with all three versions, one at a time:
+
+| version | same cost 3 times |
+|---|---|
+| `base` | 22 of 23 (8018 gave 6,398 / 9,998 / 6,398) |
+| B12 | 23 of 23 |
+| B12 + B6 | 23 of 23 |
+
+- **So the spikes and losses are not caused by a busy PC.** For example, B12 + B6 cost 8,644 on day 8016 every time.
+- **Why we stopped (team, 16.12):** a rerun uses the same random numbers and normally makes the same plan. It cannot show
+  whether a version is better or only lucky. That needs other random numbers (`--rng 1`) on all days; not run.
+- **Not checked:** the other 33 special days, including all 16 hidden-size ones.
+
+### 7.4 Plans B5 + B8 + B4 together, on B12 + B6 (ADOPTED)
+*Date: tested and adopted 16.12; also log B31*
+
+- **What:** partial charging (B5) + charger queues in the estimate (B8) + 3 `replan()` restarts (B4).
+  File: `stage2/our_stage2/team09_b.py`.
+- **Why B5:** every planned stop charged to 100%, although the simulator accepts less. Charging only what is needed frees the
+  robot sooner. The direct saving is small (6% of 41,790 s x 0.05 = ~125 cost over 6 day runs, log B25), so the gain had to
+  come from timing.
+- **Why B8:** the estimate ignored charger queues. On hidden static day 3, plans rated ~1,900 really cost 2,711-3,273.
+- **Why B4:** the faster router leaves time for one more `replan()` restart.
+- **Why together:** only with B8 can the search see what a shorter charge saves at a busy charger.
+- **How:** the same 140 days as 7.3. Hidden-size days one at a time, public days 4 at a time (7.3 ran all days one at a time, so
+  small differences on public days can come from that).
+- **Reliability:** 280 runs, no errors. Longest `schedule()` 25.2 s of 30 s (was 13.3), longest `replan()` 3.11 s of 5 s (was 1.45).
+
+| days | B12 + B6 | with B5 + B8 + B4 | change (90% range) | days better / same / worse |
+|---|---|---|---|---|
+| public static (103) | 283,244 | 263,387 (94/9/0) | **-7.0%** (-9.5 .. -4.5) | 61 / 27 / 15 |
+| hidden static (37) | 227,823 | 219,124 (37/0/0) | **-3.8%** (-8.7 .. +0.3) | 24 / 4 / 9 |
+| public dynamic (103) | 1,073,464 | 1,115,789 (98/3/2) | +3.9% (-1.2 .. +9.4) | 47 / 3 / 53 |
+| hidden dynamic (37) | 917,482 | 884,580 (37/0/0) | -3.6% (-10.8 .. +3.8) | 18 / 1 / 18 |
+| **all 280** | 2,502,013 | 2,482,880 (266/12/2) | -0.8% (-4.3 .. +2.9) | 150 / 35 / 95 |
+
+  (win / tie / loss against the baseline in brackets)
+
+| seconds, all days of that kind | B12 + B6 | with B5 + B8 + B4 |
+|---|---|---|
+| static: waiting at chargers | 57,221 | 46,018 (-20%) |
+| static: lateness | 310,977 | 281,130 (-10%) |
+| dynamic: waiting at chargers | 73,364 | 60,373 (-18%) |
+| dynamic: lateness of orders known at the start | 750,691 | 689,869 (-8%) |
+| dynamic: lateness of orders that arrived later | 1,028,759 | 1,097,107 (+7%) |
+
+- **Static: a real gain.** Both kinds of static day improve, with fewer queues and less lateness. B4 does nothing on static
+  days, so the gain comes from B5, B8 or both.
+- **Dynamic: no clear change.** Known orders gain, but orders that arrive later lose about the same.
+- **Losses to the baseline:** 2 instead of 4, the fewest so far: 8036 (+44%) and 8080 (+80%). Day 8036, the day B8 was meant
+  for: cost 17,142 -> 15,796, waiting at chargers 1,476 s -> 595 s, still lost.
+- **Not known:** which of the three plans does what, and how it behaves on a slower machine. The search stops when 5 s of the
+  30 s are left, so the likely problem there is a weaker plan, not a time failure.
+- **Same file, small differences:** static day 3 gave 926 once and 940 once with the same code, so static costs are no longer
+  exactly the same on every run.
+
+### 7.5 The main solution, and what was scrapped
+*Date: team decision 16.12*
+
+**Main solution: B12 + B6 + B5 + B8 + B4 on static and dynamic days** (`our_stage2/team09_b.py`).
+
+| against B12 + B6 | static (140) | dynamic (140) |
+|---|---|---|
+| total cost | 511,067 -> 482,511 (**-5.6%**) | 1,990,946 -> 2,000,369 (+0.5%) |
+| win / tie / loss | 128/12/0 -> 131/9/0 | 128/8/4 -> **135/3/2** |
+
+- **Why on dynamic days too:** the cost is about the same, and it wins more days and loses fewer. All four days that B12 + B6
+  lost got cheaper (8016, 8036, 8080, hidden 3), and two of them are no longer losses. One set of rules for all days is also
+  simpler.
+- **What speaks against it:** public dynamic days cost 3.9% more, `replan()` takes up to 3.11 s instead of 1.45 s, and 2
+  losses instead of 4 can be luck.
+
+**Backups** (`stage2/backups/`):
+
+| backup | use it if | why it is not the main solution |
+|---|---|---|
+| `b12_b6/team09_b_b5_b8_static.py`: B5 + B8 on static days only | `replan()` turns out too slow | 4 lost days instead of 2, although its total is 0.4% lower (2,473,457) |
+| `b12_b6/`: plain B12 + B6 | B5 or B8 turns out unsafe | static days 5.9% dearer |
+| `b12/`, `base/` | something is wrong with B6, or with the new router | same total cost, more lost days (6 and 7) |
+
+**Scrapped without a test.** The main reason is the size of the noise: the change of one dynamic day has a spread of about 0.47
+(log of the cost ratio), so the mean of 140 days is known to 0.47 / sqrt(140) = about 4%. Only a change of **about 8%** is
+clear. These plans were expected to give 0.5-2%.
+
+| scrapped | what spoke for it | why the other reason wins |
+|---|---|---|
+| B5 alone, B8 alone | would show which one gives the static gain; a single plan could be faster | both stay in either way: together they win 85 static days and lose 24, so the answer changes nothing |
+| B4 alone | would show if the third restart is worth its time | its gain is too small to see, and B4 is already part of a package that works |
+| B5 + B8 without B4 | a faster `replan()` | `replan()` is inside its limit (3.11 s of 5 s), and the cost difference is too small to see |
+| B5 + B4, B8 + B4 | would complete the comparison | B5 and B8 work best together, so half a package is not a candidate |
+| B5 + B8 + B4 on `base` and B12 | would show if the gain is general; B12 was the cheapest on hidden dynamic days | the three variants cost the same within 0.6%, and B12 + B6 loses the fewest days |
+| the other B4 settings (cross-exchange on dynamic days, search steps, the 680 of B6, the margin rule) | some were tuned on only 13 days, or with the old router | same noise problem; trying many values also finds "winners" by luck |
+| B15 on `base` and B12, and its other 5 variants | B6 and B15 both keep a robot free and may disturb each other | B15 itself has not shown a gain; first one run on the main solution |
+| the other 33 special days | the hidden-size ones were never repeated | 68 of 69 repeats gave exactly the same cost |
+| other random numbers (`--rng 1`) | the only way to see if 2 losses against 4 is luck | if it is luck, the dynamic cost is still equal and the static gain stays, so the choice would not change |
+
+To build a scrapped version again, add it to `VARIANTS` in `stage2/experiments/make_plan_files.py`. The old files are in git, commit
+d063e0c.
+
+---
+
+## 8. Design decisions not in the test log
+
+These were decided while building the scheduler and are explained in `DESIGN.md` and the step notes, all on 12.12.
+
+**Search over order lists only, not charging stops** – *accepted* (`DESIGN.md` a)
+- **Why:** adding charging stops makes the search space far larger for little gain. With a fixed charging rule we already
+  match the exact oracle on 9 of 10 tiny days.
+
+**Running the real simulator inside the search** – *declined* (`DESIGN.md` b)
+- **Why:** it is exact but far too slow. A fast estimate guides the search, and the simulator only makes the final choice.
+- **Price:** the estimate does not see charger queues (4.1).
+
+**`replan()` starts from both the old plan and a new one** – *accepted* (`STEP4_NOTES.md` 3)
+- **Why:** neither is better every time. Of 190 replans on 13 days, the old plan won 116 (61%) and the new one 74 (39%).
+  Using both still took under 2 s of the 5 s.
+
+**Slow-machine safety: cooling follows the clock, and every restart gets a fair share of time** – *accepted* (`STEP8_NOTES.md`)
+- **Why:** on a simulated 2x slower machine the share rose from 61% to 70%, and public days 1-3 gave exactly the same costs.
+  Before, the last restarts did not run and the interrupted one stopped before it had settled.
+
+**Stop the `replan()` search with 2 s left** – *accepted* (`DESIGN.md` f)
+- **Why:** a margin for a slower grader machine. A late `replan()` keeps the old plan, which can be expensive: in A1, day
+  8064 went 1,313 -> 11,508.
+
+**Dropping very late orders to lower the cost** – *declined* (`DESIGN.md` e)
+- **Why it looks attractive:** an order more than 7,200 s late costs more than a missed one. On public day 2 with 35 orders,
+  two orders were 7,803 s and 9,945 s late: (7,803 - 7,200) + (9,945 - 7,200) = 3,348 saved, about 5%.
+- **Why declined:** two customers would never get their parcels.
+
+**Promising 75% or 90% in the contract** – *declined* (`STEP8_NOTES.md`)
+- **Rule set before measuring:** promise 75% only if the 2x slower machine is clearly above it. It reached 63-75%.
+- **Calculation (points of 25):** 50% gives 18 at either speed. 75% gives 22 if met and 10 if missed; at about a coin flip on
+  a slow machine that is (22 + 10) / 2 = 16, less than 18. 90% gives 25 or 10 and is missed more easily.
+- **Not re-checked:** the slow-machine test was not repeated after B12 made the router about 4x faster.
+
+---
+
+## 9. Still open
+
+| added | item | status | source |
+|---|---|---|---|
+| 16.12 | Robots get stranded when the busiest charger disappears | all versions, 4-5 of 8 days; **top priority for 17.12**, tasks in `docs/CURRENT_PLAN.md` | section 3.6 |
+| 16.12 | Make the grader result files and replays again | the files in `our_stage2/` are from 15.12 (B12 + B6) | section 7.5 |
+| 15.12 | **Plan B15, "responder" robot** | one run on the main solution is planned; file written, not run | `stage2/experiments/b15/PLANNING.md` |
+| 15.12 | Public dynamic days 1 and 2 got worse with B12 + B6 | better with the main solution: 11,816 -> 9,455 and 15,649 -> 11,551, still above the 7,995 and 9,808 before B12 + B6 | log B30 |
+| 12.12 | Keep a pool of 20-30 plans for the final simulation | proposed, not applied | `measurements/diag/hidden3_diagnosis.md` |
+| 14.12 | A1 with a better model of future orders | kept for later | log B17 |
+| 16.12 | Repeat the slow-machine contract test with the main solution | never repeated; a higher promise might now be safe | section 8 |
+| 14.12 | Low-energy routes that avoid a charging stop | not measured; charging is ~30% of work time; needs a router change | [chat] |
+| 14.12 | Keep restarting the search while there is time, instead of 4 fixed restarts | not tested | [chat] |
+| 15.12 | Regret insertion: in `replan()`, first place the order that loses most by waiting | not tested; small gain expected | [chat] |
+
+---
+
+## 10. Every finished version, and the files removed
+
+*Date: 16.12*
+
+**How the solution grew.** Each version contains the ones above it.
+
+| date | version | what it added | why accepted | where it is now |
+|---|---|---|---|---|
+| 05.12 | prototype (`proto_b.py`) | first annealing search | used only for the predictions; replaced by the faster search | git |
+| 12.12 | first full scheduler | fast estimate, 4 restarts, `replan()`, waiting penalty, charger margin, cross-exchange | 13 dynamic days 294,881 -> ~203,000 (5.2) | git |
+| 14.12 | static upgrade (`v3b`) | final choice with and without the margin | static -3.0%, losses 2 -> 0 (4.3) | git |
+| 14.12 | A4 + waiting penalty 0.05 = `base` | the same choice on dynamic days | dynamic -5.0%, then -2.9% (5.3, 5.2) | `backups/base/` |
+| 15.12 | B12 | 4x faster router, route reuse | only together with B6: alone it was worse on public dynamic days (6.2) | `backups/b12/` |
+| 15.12 | B12 + B6 | availability cost | -2.7% over 240 runs, losses 5 -> 3 (5.4) | `backups/b12_b6/` |
+| **16.12** | **+ B5 + B8 + B4, the main solution** | partial charging, charger queues, 3rd `replan()` restart | static -5.6%, dynamic the same, losses 4 -> 2 (7.4, 7.5) | `our_stage2/` |
+
+**Finished and not accepted.** Reasons and numbers in 5.5; one row per file in `docs/stage2/rejected/README.md`.
+
+| version | in short | why not accepted |
+|---|---|---|
+| A1, A1 fixed | score plans against made-up future orders | +2.0% / +0.2%: the future cannot be predicted well enough |
+| A4 + rules R1, R2 | stop the spikes of A4 | +2.6% against A4 alone: the bad days only moved |
+| v3 | final choice without the waiting penalty | days swung both ways (8038 +24%, 8080 +63%) |
+| A6 settings | other waiting penalties, more `replan()` search | 0.05 and 1,500 steps were best |
+| A2 | spare time before deadlines | new orders had to wait: -1.0% / +4.7% / +6.4% |
+| A3 | fairness | +8.0%, priority orders paid for it |
+| B3 | more search at the start of the day | +0.3%: the first event replans everything |
+| B14 | ruin-and-recreate move | public dynamic +3.0%: one move costs ~40 normal ones |
+| B6 alone, B6 at 50% / 200% | availability cost without B12, or weaker / stronger | no gain, or worse than 100% |
+| B12 + A2 | fast router + spare time | public dynamic +9.9% |
+
+**Folders renamed on 16.12:** `stage2/check/` -> `stage2/backups/`, with plan B15 in `stage2/experiments/`; grader results and
+replays -> `our_stage2/results/`.
+
+**Files removed on 16.12** (with their old paths). Their results are in this log. All of them are in git, commit d063e0c.
+
+| removed | what it was |
+|---|---|
+| `stage2/rejected/` | code of the versions not accepted |
+| `stage2/check/` `calc/`, `compare_8001_8100/`, `contract/`, `diag_dynamic/`, `upgrade/` | raw results and one-time scripts for 3.2, 4.3, 5.1, 6.1 and 7.2 |
+| all `.json` files in `our_stage2/measurements/` | raw grader output; the readable `.txt` of the same runs stays |
+| `our_stage2/proto_b.py`, `measurements/step8/team09_b_slow_copy.py` | old copies of the scheduler |
+| `our_stage2/results_team09_b.json` | the same file as `results_team09_b_public.json` |
+
+`rejected/b12_alone/router_check.py` is now `our_stage2/tools/router_check.py`.
+
+To get one back: `git checkout d063e0c -- <path>`, for example `git checkout d063e0c -- stage2/rejected`.

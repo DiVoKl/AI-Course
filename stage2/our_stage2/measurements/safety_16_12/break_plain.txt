@@ -1,0 +1,119 @@
+try  0 seed 8000 {"robots": 4, "orders": 10, "tightness": 1.0, "downs": 0, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 1397.9, sched 1.5s, max replan 0.53s)
+try  1 seed 8001 {"robots": 3, "orders": 18, "tightness": 0.4, "downs": 0, "campus": {"cap": 40, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 12378.1, sched 0.3s, max replan 0.09s)
+try  2 seed 8002 {"robots": 4, "orders": 35, "tightness": 0.4, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 58196.5, sched 4.7s, max replan 1.84s)
+try  3 seed 8003 {"robots": 6, "orders": 18, "tightness": 1.5, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok  (cost 1639.3, sched 4.1s, max replan 0.86s)
+try  4 seed 8004 {"robots": 2, "orders": 35, "tightness": 0.4, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 127415.55, sched 3.5s, max replan 0.89s)
+try  5 seed 8005 {"robots": 2, "orders": 10, "tightness": 0.4, "downs": 0, "campus": {"cap": 80, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 4601.9, sched 0.3s, max replan 0.03s)
+try  6 seed 8006 {"robots": 4, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok  (cost 9372.4, sched 4.6s, max replan 1.05s)
+try  7 seed 8007 {"robots": 4, "orders": 35, "tightness": 1.5, "downs": 2, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 1601.4, sched 8.8s, max replan 2.72s)
+try  8 seed 8008 {"robots": 2, "orders": 18, "tightness": 0.7, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok  (cost 37099.3, sched 0.5s, max replan 0.20s)
+try  9 seed 8009 {"robots": 4, "orders": 10, "tightness": 1.5, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 1074.05, sched 2.1s, max replan 0.11s)
+try 10 seed 8010 {"robots": 3, "orders": 35, "tightness": 0.7, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok  (cost 19386.8, sched 2.6s, max replan 0.70s)
+try 11 seed 8011 {"robots": 6, "orders": 25, "tightness": 0.7, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 24845.75, sched 1.8s, max replan 0.66s)
+try 12 seed 8012 {"robots": 6, "orders": 10, "tightness": 1.5, "downs": 0, "campus": {"cap": 40, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 453.2, sched 0.7s, max replan 0.11s)
+try 13 seed 8013 {"robots": 6, "orders": 35, "tightness": 1.0, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 37901.4, sched 8.8s, max replan 2.09s)
+try 14 seed 8014 {"robots": 2, "orders": 18, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 32107.55, sched 1.3s, max replan 0.84s)
+try 15 seed 8015 {"robots": 2, "orders": 25, "tightness": 1.5, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 39253.15, sched 0.7s, max replan 0.44s)
+try 16 seed 8016 {"robots": 2, "orders": 10, "tightness": 0.7, "downs": 3, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 19299.85, sched 1.2s, max replan 0.38s)
+try 17 seed 8017 {"robots": 4, "orders": 25, "tightness": 0.7, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 2938.7, sched 4.1s, max replan 1.02s)
+try 18 seed 8018 {"robots": 4, "orders": 35, "tightness": 0.4, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 45944.35, sched 6.2s, max replan 1.75s)
+try 19 seed 8019 {"robots": 6, "orders": 18, "tightness": 1.0, "downs": 0, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok  (cost 1114.15, sched 2.8s, max replan 0.75s)
+try 20 seed 8020 {"robots": 4, "orders": 25, "tightness": 0.4, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 5447.2, sched 1.3s, max replan 0.27s)
+try 21 seed 8021 {"robots": 4, "orders": 10, "tightness": 1.0, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 2059.1, sched 1.5s, max replan 0.19s)
+try 22 seed 8022 {"robots": 6, "orders": 35, "tightness": 0.7, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 43070.95, sched 6.0s, max replan 1.50s)
+try 23 seed 8023 {"robots": 4, "orders": 18, "tightness": 1.0, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 6786.05, sched 1.8s, max replan 0.48s)
+try 24 seed 8024 {"robots": 2, "orders": 10, "tightness": 1.5, "downs": 3, "campus": {"cap": 80, "charger_frac": 0.08, "one_way_frac": 0.15}} -> ok  (cost 596.35, sched 1.1s, max replan 0.14s)
+try 25 seed 8025 {"robots": 2, "orders": 10, "tightness": 0.4, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.08, "one_way_frac": 0.15}} -> ok  (cost 9733.4, sched 0.5s, max replan 0.12s)
+try 26 seed 8026 {"robots": 4, "orders": 18, "tightness": 0.4, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 27480.1, sched 1.2s, max replan 0.42s)
+try 27 seed 8027 {"robots": 3, "orders": 35, "tightness": 1.5, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 8713.35, sched 1.5s, max replan 0.61s)
+try 28 seed 8028 {"robots": 2, "orders": 25, "tightness": 0.7, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.0}} -> ok  (cost 45302.45, sched 6.8s, max replan 2.12s)
+try 29 seed 8029 {"robots": 3, "orders": 10, "tightness": 0.4, "downs": 2, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 12465.05, sched 0.4s, max replan 0.17s)
+try 30 seed 8030 {"robots": 6, "orders": 18, "tightness": 0.7, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 2426.95, sched 1.3s, max replan 0.39s)
+try 31 seed 8031 {"robots": 3, "orders": 18, "tightness": 0.4, "downs": 2, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 46798.25, sched 1.2s, max replan 0.39s)
+try 32 seed 8032 {"robots": 6, "orders": 35, "tightness": 1.0, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 5351.35, sched 3.8s, max replan 1.03s)
+try 33 seed 8033 {"robots": 6, "orders": 10, "tightness": 0.4, "downs": 1, "campus": {"cap": 50, "charger_frac": 0.08, "one_way_frac": 0.0}} -> ok  (cost 628.5, sched 0.6s, max replan 0.17s)
+try 34 seed 8034 {"robots": 2, "orders": 35, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 88166.9, sched 1.7s, max replan 0.61s)
+try 35 seed 8035 {"robots": 3, "orders": 10, "tightness": 1.0, "downs": 3, "campus": {"cap": 80, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 12768.2, sched 0.4s, max replan 0.11s)
+try 36 seed 8036 {"robots": 3, "orders": 18, "tightness": 1.0, "downs": 2, "campus": {"cap": 80, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok  (cost 28853.6, sched 1.1s, max replan 0.25s)
+try 37 seed 8037 {"robots": 2, "orders": 35, "tightness": 1.0, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok  (cost 287522.8, sched 2.9s, max replan 1.25s)
+try 38 seed 8038 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 2, "campus": {"cap": 80, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok  (cost 11914.55, sched 0.8s, max replan 0.12s)
+try 39 seed 8039 {"robots": 6, "orders": 10, "tightness": 0.7, "downs": 1, "campus": {"cap": 80, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok  (cost 562.9, sched 2.3s, max replan 0.56s)
+try 40 seed 8040 {"robots": 6, "orders": 18, "tightness": 1.5, "downs": 0, "campus": {"cap": 50, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 811.55, sched 0.8s, max replan 0.20s)
+try 41 seed 8041 {"robots": 3, "orders": 10, "tightness": 1.5, "downs": 2, "campus": {"cap": 50, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok  (cost 3107.8, sched 0.4s, max replan 0.12s)
+try 42 seed 8042 {"robots": 3, "orders": 10, "tightness": 1.5, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 2975.25, sched 1.7s, max replan 0.17s)
+try 43 seed 8043 {"robots": 6, "orders": 35, "tightness": 1.5, "downs": 3, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 16985.9, sched 5.7s, max replan 1.03s)
+try 44 seed 8044 {"robots": 3, "orders": 18, "tightness": 1.0, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 25093.9, sched 1.3s, max replan 0.42s)
+try 45 seed 8045 {"robots": 4, "orders": 10, "tightness": 1.5, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}} -> ok  (cost 1041.75, sched 0.4s, max replan 0.11s)
+try 46 seed 8046 {"robots": 4, "orders": 25, "tightness": 1.0, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.3}} -> ok  (cost 28329.0, sched 3.3s, max replan 0.95s)
+try 47 seed 8047 {"robots": 3, "orders": 35, "tightness": 0.7, "downs": 2, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.0}} -> ok  (cost 149846.5, sched 7.4s, max replan 1.73s)
+try 48 seed 8048 {"robots": 4, "orders": 35, "tightness": 0.7, "downs": 0, "campus": {"cap": 60, "charger_frac": 0.05, "one_way_frac": 0.0}} -> ok  (cost 24071.35, sched 1.2s, max replan 0.33s)
+try 49 seed 8049 {"robots": 2, "orders": 18, "tightness": 1.5, "downs": 3, "campus": {"cap": 50, "charger_frac": 0.08, "one_way_frac": 0.3}} -> ok  (cost 48923.8, sched 0.9s, max replan 0.22s)
+try 50 seed 8050 {"robots": 3, "orders": 25, "tightness": 0.7, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 35453.15, sched 0.6s, max replan 0.23s)
+Process Process-103:
+Traceback (most recent call last):
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\our_stage2\tools\break_safe.py", line 21, in _make
+    fleet.make_day(seed, "public", "dynamic", params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\teachers_stage2\fleet.py", line 150, in make_day
+    raise DayError("seed %s: with these settings only %d buildings are reachable on a real battery, "
+                   "too few for a day of orders - this campus/settings combination is skipped" % (seed, len(ok)))
+fleet.DayError: seed 8051: with these settings only 6 buildings are reachable on a real battery, too few for a day of orders - this campus/settings combination is skipped
+try 51 seed 8051 {"robots": 3, "orders": 35, "tightness": 0.4, "downs": 3, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> NOT A VALID DAY (the course generator cannot make it)
+try 52 seed 8052 {"robots": 2, "orders": 35, "tightness": 1.0, "downs": 0, "campus": {"cap": 40, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 279923.75, sched 4.2s, max replan 2.08s)
+try 53 seed 8053 {"robots": 2, "orders": 18, "tightness": 1.5, "downs": 1, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.15}} -> ok  (cost 10228.95, sched 2.6s, max replan 0.58s)
+try 54 seed 8054 {"robots": 4, "orders": 25, "tightness": 1.0, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 16883.5, sched 4.4s, max replan 1.14s)
+try 55 seed 8055 {"robots": 6, "orders": 35, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 5681.1, sched 1.7s, max replan 0.41s)
+try 56 seed 8056 {"robots": 3, "orders": 25, "tightness": 0.7, "downs": 1, "campus": {"cap": 60, "charger_frac": 0.12, "one_way_frac": 0.3}} -> ok  (cost 35168.45, sched 1.8s, max replan 0.56s)
+try 57 seed 8057 {"robots": 6, "orders": 10, "tightness": 0.7, "downs": 2, "campus": {"cap": 80, "charger_frac": 0.12, "one_way_frac": 0.0}} -> ok  (cost 1559.55, sched 1.7s, max replan 0.12s)
+try 58 seed 8058 {"robots": 6, "orders": 10, "tightness": 1.5, "downs": 3, "campus": {"cap": 60, "charger_frac": 0.2, "one_way_frac": 0.15}} -> ok  (cost 484.4, sched 1.0s, max replan 0.25s)
+try 59 seed 8059 {"robots": 2, "orders": 25, "tightness": 1.0, "downs": 2, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.15}} -> ok  (cost 54254.35, sched 1.2s, max replan 0.31s)
+
+0 broken
+try  0 seed 9000 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 1, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 2589.4, sched 0.8s, max replan 0.20s)
+Process Process-3:
+Traceback (most recent call last):
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\our_stage2\tools\break_safe.py", line 21, in _make
+    fleet.make_day(seed, "public", "dynamic", params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\teachers_stage2\fleet.py", line 150, in make_day
+    raise DayError("seed %s: with these settings only %d buildings are reachable on a real battery, "
+                   "too few for a day of orders - this campus/settings combination is skipped" % (seed, len(ok)))
+fleet.DayError: seed 9001: with these settings only 5 buildings are reachable on a real battery, too few for a day of orders - this campus/settings combination is skipped
+try  1 seed 9001 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> NOT A VALID DAY (the course generator cannot make it)
+try  2 seed 9002 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 2, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 985.55, sched 0.5s, max replan 0.12s)
+try  3 seed 9003 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 2, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 2544.4, sched 0.8s, max replan 0.16s)
+try  4 seed 9004 {"robots": 6, "orders": 10, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 2832.3, sched 0.3s, max replan 0.03s)
+try  5 seed 9005 {"robots": 6, "orders": 10, "tightness": 0.4, "downs": 1, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 260.1, sched 0.2s, max replan 0.05s)
+Process Process-12:
+Traceback (most recent call last):
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    ~~~~~~~~^^
+  File "C:\Users\Dima\AppData\Local\Programs\Python\Python314\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\our_stage2\tools\break_safe.py", line 21, in _make
+    fleet.make_day(seed, "public", "dynamic", params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\HW\AI-Course\stage2\teachers_stage2\fleet.py", line 150, in make_day
+    raise DayError("seed %s: with these settings only %d buildings are reachable on a real battery, "
+                   "too few for a day of orders - this campus/settings combination is skipped" % (seed, len(ok)))
+fleet.DayError: seed 9006: with these settings only 7 buildings are reachable on a real battery, too few for a day of orders - this campus/settings combination is skipped
+try  6 seed 9006 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> NOT A VALID DAY (the course generator cannot make it)
+try  7 seed 9007 {"robots": 6, "orders": 35, "tightness": 0.4, "downs": 0, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 3545.3, sched 1.7s, max replan 0.38s)
+try  8 seed 9008 {"robots": 6, "orders": 25, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 8075.4, sched 0.6s, max replan 0.11s)
+try  9 seed 9009 {"robots": 6, "orders": 18, "tightness": 0.4, "downs": 3, "campus": {"cap": 30, "charger_frac": 0.05}} -> ok  (cost 5209.8, sched 0.5s, max replan 0.05s)
+
+0 broken

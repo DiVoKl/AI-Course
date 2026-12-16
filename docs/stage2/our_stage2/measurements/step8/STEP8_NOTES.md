@@ -5,7 +5,7 @@ Commands (from `stage2/our_stage2/measurements/step8`):
 python ../../../teachers_stage2/grader_b.py ../../team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78 --runs 3
 python ../../../teachers_stage2/grader_b.py team09_b_slow_copy.py --router ../../team09.py --size hidden --mode static --seeds 1 2 3 4 5 77 78 --runs 3
 ```
-`team09_b_slow_copy.py` = the final file with `SCHEDULE_MIN_LEFT = 17.5`: the search stops after ~12.5 s instead of
+`team09_b_slow_copy.py` (removed 16.12, in git commit d063e0c) = the final file with `SCHEDULE_MIN_LEFT = 17.5`: the search stops after ~12.5 s instead of
 ~25 s, i.e. a grader machine about 2x slower than ours.
 
 Share of the way baseline -> best known, 7 hidden static days together (grader formula), per run:

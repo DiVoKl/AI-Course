@@ -1,0 +1,41 @@
+# AI course project – Team 09
+
+A delivery-robot project in two stages:
+
+- **Stage 1, the router:** finds the fastest route for one robot with a limited battery (A*).
+- **Stage 2, the scheduler:** decides which robot delivers which order, and when it charges (simulated annealing).
+
+## Where to start
+
+| you want | go to |
+|---|---|
+| the stage 1 solution | [`stage1/our_stage1/team09.py`](stage1/our_stage1/team09.py) |
+| the stage 2 solution | [`stage2/our_stage2/team09_b.py`](stage2/our_stage2/team09_b.py), with its router [`team09.py`](stage2/our_stage2/team09.py) |
+| how it works | [stage 1 design](docs/stage1/our_stage1/DESIGN.md), [stage 2 design](docs/stage2/our_stage2/DESIGN.md) |
+| what is left to do | [`docs/CURRENT_PLAN.md`](docs/CURRENT_PLAN.md) |
+| what we tested and why we decided it | [`TEST_LOG_BY_THEME.md`](docs/stage2/our_stage2/TEST_LOG_BY_THEME.md) |
+
+## Folders
+
+| folder | what is inside |
+|---|---|
+| `docs/` | all documents, in the same folders as the code |
+| `stage1/our_stage1/` | our router, its tests and oracle |
+| `stage1/break_report_on_team10/` | our attempt to break team 10's router |
+| `stage1/break_report_from_team08/`, `stage1/answer_to_team08/` | team 08's report on our router, and our answer |
+| `stage2/our_stage2/` | our scheduler; `results/` grader results and replays, `tools/` test tools, `measurements/` raw output |
+| `stage2/bench/` | test bench: runs any version on many days and compares the costs |
+| `stage2/backups/` | older versions we can go back to |
+| `stage2/experiments/` | plans not decided yet (B15) |
+| `stage1/teachers_stage1/`, `stage2/teachers_stage2/` | the lecturer's files; do not change them |
+
+## Run it
+
+On Windows, with Python 3:
+
+```
+cd stage2/our_stage2
+py ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --out results/results_team09_b_public.json
+```
+
+More commands are in the [stage 2 README](docs/stage2/our_stage2/README.md).
