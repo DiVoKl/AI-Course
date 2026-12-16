@@ -4,44 +4,7 @@
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="c9fb4e9e-fa1f-4f76-add7-516865e8b572" name="Changes" comment="updated algorythm">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/bench/bench.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/bench/bench.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/check/f6/team09_b_wp005.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/check/f6/team09_b_wp010.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/DESIGN.md" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/DESIGN.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/PREDICTIONS_ANALYSIS.md" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/PREDICTIONS_ANALYSIS.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/TEST_LOG.md" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/TEST_LOG.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_1_dynamic.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_1_dynamic.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_1_static.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_1_static.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_2_dynamic.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_2_dynamic.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_2_static.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_2_static.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_3_dynamic.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_3_dynamic.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_3_static.html" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/replay_team09_b_public_3_static.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_hidden_dynamic.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_hidden_dynamic.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_hidden_static.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_hidden_static.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_personal_1009.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_personal_1009.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_public.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_public.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_tiny_oracle.json" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/results_team09_b_tiny_oracle.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/team09.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/team09.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/our_stage2/team09_b.py" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/our_stage2/team09_b.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/stage2/rejected/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f1_future_orders/team09_b_f1.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f1_future_orders/team09_b_f1b.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/rules_R1.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/rules_R1R2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/rules_R2.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/rules_test.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/team09_b_f4.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f4_judges_and_spike_rules/team09_b_testrun.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f6_tuning/team09_b_rp2250.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f6_tuning/team09_b_rp3000.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f6_tuning/team09_b_wp000.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f6_tuning/team09_b_wp020.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/stage2/rejected/f6_tuning/team09_b_wp030.py" beforeDir="false" />
-    </list>
+    <list default="true" id="c9fb4e9e-fa1f-4f76-add7-516865e8b572" name="Changes" comment="updated algorythm" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -138,7 +101,7 @@
       <workItem from="1795420523274" duration="642000" />
       <workItem from="1795425301000" duration="874000" />
       <workItem from="1796197029366" duration="45000" />
-      <workItem from="1797233052147" duration="9035000" />
+      <workItem from="1797233052147" duration="9644000" />
     </task>
     <task id="LOCAL-00001" summary="updated algorythm">
       <option name="closed" value="true" />
