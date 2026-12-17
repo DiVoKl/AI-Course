@@ -11,7 +11,6 @@
 | `PREDICTIONS_ANALYSIS.md` | predictions vs measurements, with the reasons for the gaps |
 | `my_oracle_b.py` | exact oracle for tiny days (every split x every order, template charging rule) |
 | `predictions_b.json` | the predictions we submitted on 09.12 (2,200 / 2,500 / 1,000 / 13,000 / 13,000 / 27,000) |
-| `predictions_b_v1.json` | an older draft (2,900 / 1,300 / 12,000) – matches the table in the notes, NOT what we submitted |
 | `PREDICTIONS_NOTES.md` | our notes from 05.12 explaining the draft numbers |
 | `results/` | grader runs of 15.12 with B12 + B6, **not yet repeated with the main solution of 16.12**: public 1-3 + predictions + replays, hidden dynamic 1-3, hidden static 1-5/77/78 (contract), personal day 1009, tiny days vs our oracle; `results/results_baseline_public.json` = the template baseline (12.12) |
 | `measurements/*.txt` | prototype-era logs (before the current scheduler) |

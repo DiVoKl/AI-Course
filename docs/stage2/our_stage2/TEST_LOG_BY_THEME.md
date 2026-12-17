@@ -61,6 +61,7 @@ decision rested on them. The old log is kept in the archive.
 | 16.12 | **Adopted, main solution:** B5 + B8 + B4 on B12 + B6, all days | charger queues and full charging cost time | static -5.6%, dynamic +0.5%, losses 4 -> 2 | [7.4](#74-plans-b5--b8--b4-together-on-b12--b6-adopted), [7.5](#75-the-main-solution-and-what-was-scrapped) |
 | 16.12 | Backup only: B5 + B8 on static days only | loses more dynamic days | total 0.4% lower, but 4 losses against 2 | [7.5](#75-the-main-solution-and-what-was-scrapped) |
 | 16.12 | Scrapped: testing B4, B5, B8 one by one, in pairs, or on the other variants | gains of 0.5-2% cannot be seen below ~8% | not run | [7.5](#75-the-main-solution-and-what-was-scrapped) |
+| 17.12 | Rejected: B16, avoid tight charging, for a charger that disappears | helps only there, normal days get worse | 19 -> 11 robots stranded; normal dynamic days +4.5%, losses 2 -> 6 | [3.8](#38-plan-b16--a-fix-for-the-missing-charger-rejected) |
 | 16.12 | Stopped: running the special days again | the same random numbers give the same cost | 68 of 69 checks identical | [7.3](#73-the-three-versions-again-on-another-pc) |
 | 12.12 | **Adopted:** search over order lists only | far smaller search space | = oracle on 9 of 10 tiny days | [8](#8-design-decisions-not-in-the-test-log) |
 | 12.12 | Rejected: simulator inside the search | far too slow | – | [8](#8-design-decisions-not-in-the-test-log) |
@@ -262,7 +263,82 @@ baseline.
   moment, so 4, 5, 7 or 8 robots on 8 days is too little to blame one plan.
 - **By our rule ("no worse than B12 + B6") this is a narrow fail**, on this one event. The lecturer's day generator does not
   make it; our tool does, and it always takes the busiest charger.
-- **Open:** the charger margin (3.2) covers only robots that can still reach a second charger.
+
+### 3.7 A charger that disappears: can it happen, and why our margin fails
+*Date: 17.12*
+
+**Can it happen in grading?**
+
+| where | part of the grade | can the campus change? |
+|---|---|---|
+| hidden static days | 25% | no |
+| hidden dynamic days | 20%, also for "no stranded robots" | not with the grader we have: `grader_b.py` gives the simulator no `world_change` function, and `fleet.py` makes no such event |
+| **defence with a live change** | 10% | **yes:** a change we have not seen happens during a hidden day, and we explain what broke and why |
+
+The document names `world_change` as a possible event, but does not say what changes. A removed charger is one possibility.
+
+**Why a robot gets stranded.** `replan()` cannot change the task a robot is doing. If that task stops at the removed charger, the
+robot still drives there, cannot charge, and needs enough battery to leave. The saved messages of 3.6, from the main solution, the
+versions without B5 or B8, and plain B12 + B6 (at most 2 messages per day were printed):
+
+| battery on arrival | messages |
+|---|---|
+| 0 or 1 | 15 |
+| 5 to 15 | 6 |
+
+So most of these robots arrived **without** the margin of 3.2. The code allows that in three ways:
+
+1. **The reserve at the dropoff does not include the margin.** After a delivery a robot keeps only the energy to the nearest charger
+   (`need = self.reserve(order.dropoff)`). It then arrives there with ~0, every stop is "unsafe", and
+   `opts = tuple(opts or unsafe)` takes an unsafe one.
+2. **The final choice may drop the margin.** Since A4 (5.3) one candidate is decoded with `margin=False`, also on dynamic days.
+3. **The router may add its own charging stop inside a leg.** `_safe_stop` checks only the stops that we plan.
+
+**Which one is it?** We traced 6 stranded robots of the current version (public days 1, 3 and 4, hidden day 3):
+
+| what happened | robots |
+|---|---|
+| **3: the router added its own charging stop** and charged only enough to arrive with ~0 | 4 |
+| the charge was interrupted when the charger disappeared | 1 |
+| the plan arrived with 1 left, without the margin | 1 |
+
+So the first guess (1, the reserve at the dropoff) was wrong.
+
+### 3.8 Plan B16 – a fix for the missing charger (REJECTED)
+*Date: tested and rejected by the team 17.12*
+
+- **First version:** after a delivery, keep enough battery for a second charger. On the 8 days of 3.6 it stranded 9 robots on 7 days,
+  against 7 on 4 days. It did not touch the real cause.
+- **Second version (B16):** avoid legs where the router adds its own charging stop; take the options with the fewest risky stops;
+  if none is safe, try two planned stops. Dynamic days only. Code: `stage2/experiments/b16/team09_b_b16.py`.
+- **Test 1, a charger disappears:** the same 8 days, with the charger removed after 25%, 35% and 50% of the day (24 runs).
+  "No-margin choice" is the part of A4 that may pick a plan without the margin (5.3).
+
+| version | robots stranded | runs with a stranded robot | orders missed | cost |
+|---|---|---|---|---|
+| current version | 19 | 15 | 9 | 804,375 |
+| current, without the no-margin choice | 19 | 15 | 11 | 912,209 |
+| B16 | 21 | 17 | 11 | 916,995 |
+| **B16, without the no-margin choice** | **11** | **11** | **7** | **740,187** |
+| B16 + first version | 20 | 17 | 8 | 818,416 |
+| B16 + first version, without the no-margin choice | 17 | 13 | 14 | 845,922 |
+
+- **Test 2, normal days** (103 public dynamic days, the best row above, 4 days at a time):
+
+| | current version | B16 without the no-margin choice |
+|---|---|---|
+| total cost | 1,115,789 | 1,166,544 (**+4.5%**, 90% range -1.7 .. +11.2) |
+| win / tie / loss | 98/3/2 | 94/3/**6** |
+| days better / same / worse | – | 41 / 8 / 54 |
+
+- **Why rejected:** it loses 6 days to the lecturer instead of 2, and it probably costs more on normal days. Normal
+  days are 20% of the grade; a removed charger is only one of the possible live changes in the defence (10%). Even with the fix 11
+  of 24 runs still had a stranded robot.
+- **What speaks for it:** 8 stranded robots fewer in 24 runs, and 8% lower cost on those days.
+- **Not run:** the hidden-size normal days, because the rule "no more lost days" had already failed.
+- **For the defence:** on public days 1-5 with the busiest charger removed, the current version cost 101,028 and the lecturer's
+  solution 486,128 (3.6, one run). What breaks: a robot cannot drop the task it is doing, so it drives to the missing charger and
+  may stop there. What still works: `replan()` gives its other orders to the other robots.
 
 ---
 
@@ -614,6 +690,12 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
 - **Reliability:** no errors or violations in the 240 runs; longest `schedule()` 23.5 s of 30 s, longest `replan()`
   3.04 s of 5 s. `break_it_b`, 8 tries: no failure.
 
+### 7.1b Predictions against the final version
+*Date: 17.12*
+
+- 5 of 6 days are within 30% (0.73 to 0.94). Only day 3 dynamic is not: 8,537 against 27,000 (0.32).
+- **Reason:** updates in the code after the prediction, mainly the waiting penalty (5.2). Details: `PREDICTIONS_ANALYSIS.md`.
+
 ### 7.2 Contract [log B19, B24, B30]
 *Date: promise fixed 12.12; re-checked 14.12 and 15.12*
 
@@ -628,6 +710,26 @@ Share on hidden static days, each day run alone:
 
 - **Why we still promise only 50%:** the result depends on the machine. With two graders running at once, the 14.12
   version fell to 81%. The slow-machine calculation is in `measurements/step8/STEP8_NOTES.md`.
+
+**Slow-machine check of the current version** *(17.12)*
+- **Why:** since the last check (12.12) the router became ~4x faster and B5, B6, B8 were added. A higher promise gives more points.
+- **How:** the same file with other time guards, so that the search stops earlier (`SCHEDULE_MIN_LEFT` 5 -> 17.5 and 21.67,
+  `REPLAN_MIN_LEFT` 2 -> 3.5 and 4). The 7 hidden-size static days with a known best cost, 3 runs with other random numbers (`--rng 0 1 2`),
+  one day at a time.
+
+| computer | share of the 7 days together, 3 runs | weakest single day | longest `schedule()` |
+|---|---|---|---|
+| this PC | 110 / 109 / 113% | 96% | 23.3 s |
+| 2x slower | 113 / 111 / 111% | 94% | 12.7 s |
+| 3x slower | 106 / 102 / 103% | 87% | 8.5 s |
+
+- **On 12.12 a 2x slower computer gave 63-75%.** Now even a 3x slower one stays above 100%.
+- **Chance to fall below 90%:** 0 of 10,000 random sets of 5 of these days, at every speed. The worst 5% of the sets gave 97% at 3x slower.
+- **Dynamic days, 2x slower** (17 hidden-size days): 17 wins, 0 losses, no errors, longest `replan()` 1.59 s. Cost +5.7% against normal speed.
+- **Limits of this check:** only 7 days have a known best cost, and some of them were used while we built the solution. On 30
+  other hidden-size static days we cost 27% of the baseline, against 37% on these 7, so they are not specially easy for us.
+- **By the rule of 12.12** (raise the promise only if the 2x slower result is clearly above it) even 90% is allowed. The team has
+  not decided yet.
 
 ### 7.3 The three versions again, on another PC
 *Date: 16.12. Not in `archive/TEST_LOG.md`*
@@ -740,12 +842,18 @@ hidden dynamic. 23 of them, all public dynamic, were run 2 more times with all t
 |---|---|---|
 | total cost | 511,067 -> 482,511 (**-5.6%**) | 1,990,946 -> 2,000,369 (+0.5%) |
 | win / tie / loss | 128/12/0 -> 131/9/0 | 128/8/4 -> **135/3/2** |
+| total cost against the lecturer | -67.5% -> **-69.3%** | -62.3% -> -62.1% |
 
 - **Why on dynamic days too:** the cost is about the same, and it wins more days and loses fewer. All four days that B12 + B6
   lost got cheaper (8016, 8036, 8080, hidden 3), and two of them are no longer losses. One set of rules for all days is also
   simpler.
 - **What speaks against it:** public dynamic days cost 3.9% more, `replan()` takes up to 3.11 s instead of 1.45 s, and 2
   losses instead of 4 can be luck.
+
+**The file was cleaned on 17.12.** Plan B15 (never used), the on/off switches and the debug prints were removed from
+`our_stage2/team09_b.py`: 849 -> 707 lines. Why: every team member must be able to explain it in the defence. Check: the old and the new
+file on 52 runs (public 1-5, 1009, 8016, 8036, hidden 1-3, and days with unexpected events) with the same artificial clock: every move of every
+robot is the same. The file before the cleanup is in git, commit 656fbe1.
 
 **Backups** (`stage2/backups/`):
 
@@ -809,7 +917,7 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 - **Rule set before measuring:** promise 75% only if the 2x slower machine is clearly above it. It reached 63-75%.
 - **Calculation (points of 25):** 50% gives 18 at either speed. 75% gives 22 if met and 10 if missed; at about a coin flip on
   a slow machine that is (22 + 10) / 2 = 16, less than 18. 90% gives 25 or 10 and is missed more easily.
-- **Not re-checked:** the slow-machine test was not repeated after B12 made the router about 4x faster.
+- **Re-checked 17.12** with the current version: 111-113% on a 2x slower computer (7.2).
 
 ---
 
@@ -817,13 +925,13 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 
 | added | item | status | source |
 |---|---|---|---|
-| 16.12 | Robots get stranded when the busiest charger disappears | all versions, 4-5 of 8 days; **top priority for 17.12**, tasks in `docs/CURRENT_PLAN.md` | section 3.6 |
+| 16.12 | Robots get stranded when the busiest charger disappears | all versions, 4-5 of 8 days; possible in the live change of the defence; accepted weakness: the fix B16 was rejected on 17.12; explain it in the defence | sections 3.6-3.8 |
 | 16.12 | Make the grader result files and replays again | the files in `our_stage2/` are from 15.12 (B12 + B6) | section 7.5 |
-| 15.12 | **Plan B15, "responder" robot** | one run on the main solution is planned; file written, not run | `stage2/experiments/b15/PLANNING.md` |
+| 15.12 | **Plan B15, "responder" robot** | built on the main solution and crash-tested on public dynamic day 1 (16.12): no errors, 4,692 against 9,455. The 140 days are not run | `stage2/experiments/b15/PLANNING.md` |
 | 15.12 | Public dynamic days 1 and 2 got worse with B12 + B6 | better with the main solution: 11,816 -> 9,455 and 15,649 -> 11,551, still above the 7,995 and 9,808 before B12 + B6 | log B30 |
 | 12.12 | Keep a pool of 20-30 plans for the final simulation | proposed, not applied | `measurements/diag/hidden3_diagnosis.md` |
 | 14.12 | A1 with a better model of future orders | kept for later | log B17 |
-| 16.12 | Repeat the slow-machine contract test with the main solution | never repeated; a higher promise might now be safe | section 8 |
+| 17.12 | Raise the promise from 50% to 90%? | the slow-machine check allows it; team decision open | section 7.2 |
 | 14.12 | Low-energy routes that avoid a charging stop | not measured; charging is ~30% of work time; needs a router change | [chat] |
 | 14.12 | Keep restarting the search while there is time, instead of 4 fixed restarts | not tested | [chat] |
 | 15.12 | Regret insertion: in `replan()`, first place the order that loses most by waiting | not tested; small gain expected | [chat] |
@@ -860,6 +968,7 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 | B14 | ruin-and-recreate move | public dynamic +3.0%: one move costs ~40 normal ones |
 | B6 alone, B6 at 50% / 200% | availability cost without B12, or weaker / stronger | no gain, or worse than 100% |
 | B12 + A2 | fast router + spare time | public dynamic +9.9% |
+| B16 (17.12) | avoid tight charging, for a charger that disappears | normal dynamic days +4.5%, losses 2 -> 6 |
 
 **Folders renamed on 16.12:** `stage2/check/` -> `stage2/backups/`, with plan B15 in `stage2/experiments/`; grader results and
 replays -> `our_stage2/results/`.

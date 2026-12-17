@@ -1,21 +1,44 @@
 # Current plan
 
-**Status: main solution chosen by the team on 16.12.2026.** What is left: the top priority below, the slow-machine
-check, new result files, and one optional test.
+**Status on 17.12.2026: one current version for static and dynamic days, chosen by the team on 16.12.** **Submission: 23.12.2026.** What is left: the
+papers to hand in, the promise, and preparing the defence.
 
-**Dates** (2026, day.month): every item shows when it was added. When a task is finished, tick it and add the date:
-`- [x] task (added 16.12, done 17.12)`.
+## Rules of this file
 
-What we tried, the results and the reasons: [`TEST_LOG_BY_THEME.md`](stage2/our_stage2/TEST_LOG_BY_THEME.md).
+1. **Only open work is listed here.** When a plan or task is finished, accepted or rejected, write the result, the reason and the
+   date in the [log](stage2/our_stage2/TEST_LOG_BY_THEME.md), then delete it from this file.
+2. **The most preferable plan comes first.** Each list is sorted by preference: safety of the current version, then expected gain,
+   then the least work. When something changes, sort again.
+3. **No results here.** They go into the log. Only a number that a task needs stays, such as a limit to pass.
+4. **Every item shows the date it was added** (2026, day.month).
 
-## The main solution
+What we tried, the results and the reasons: [`TEST_LOG_BY_THEME.md`](stage2/our_stage2/TEST_LOG_BY_THEME.md). Every version on one
+page, with the current one in blue: [`VERSION_MAP.pdf`](VERSION_MAP.pdf).
 
-**B12 + B6 + B5 + B8 + B4, on static and dynamic days:** `stage2/our_stage2/team09_b.py` with the router `team09.py` next to it.
+## The current version (our main solution)
 
-| against B12 + B6 (280 runs, 16.12) | static | dynamic |
-|---|---|---|
-| total cost | **-5.6%** | +0.5% |
-| days lost to the lecturer | 0 -> 0 | 4 -> **2** |
+**One version for all days:** `stage2/our_stage2/team09_b.py`, with the router `team09.py` next to it. It sees which kind of day it
+is and switches on the right parts:
+- **static day:** `schedule()` makes one plan at the start of the day
+- **dynamic day:** `schedule()` makes the first plan, and `replan()` updates it after every event
+
+| part | static | dynamic | added |
+|---|---|---|---|
+| main search, 4 restarts at the start of the day | yes | yes | 12.12 |
+| charger margin: a robot sent to a charger can still reach another one | yes | yes | 12.12 |
+| final choice with and without the margin (static upgrade + A4) | yes | yes | 14.12 |
+| **B12** fast router + route reuse | yes | yes | 15.12 |
+| **B5** partial charging | yes | yes | 16.12 |
+| **B8** charger queues in the estimate | yes | yes | 16.12 |
+| cross-exchange move | yes | – | 12.12 |
+| waiting penalty 0.05 | – | yes | 14.12 |
+| **B6** availability cost | – | yes | 15.12 |
+| **B4** third `replan()` restart | – | yes | 16.12 |
+
+Results: [log, 7.5](stage2/our_stage2/TEST_LOG_BY_THEME.md#75-the-main-solution-and-what-was-scrapped).
+
+**If a plan turns out better on one kind of day only**, it goes into the same file and is switched on for that kind of day. We keep
+one version.
 
 **Backups**, all in `stage2/backups/`:
 
@@ -25,54 +48,30 @@ What we tried, the results and the reasons: [`TEST_LOG_BY_THEME.md`](stage2/our_
 | `b12_b6/team09_b.py` (plain B12 + B6) | B5 or B8 turns out unsafe |
 | `b12/`, `base/` | something is wrong with B6, or with the new router |
 
-## TOP PRIORITY for 17.12: robots stranded when a charger disappears
+## To do before the submission on 23.12, in this order
 
-*Set by the team 16.12.*
+*Checked against the project document on 17.12: the code meets its rules; the papers are behind the code.*
 
-**Problem:** when the busiest charger disappears during the day, the main solution strands 7 robots on 4 of 8 days. Worst case:
-hidden day 3, 4 robots, cost 246,657. Plain B12 + B6 has the same weakness (5 robots on 4 days), and switching B5 off does not
-help (8 robots). Numbers: [themed log, 3.6](stage2/our_stage2/TEST_LOG_BY_THEME.md#36-safety-check-of-the-main-solution).
+- [ ] **1. Design document: cut to 3 pages** (added 17.12). The limit is 3 pages; `DESIGN.md` has ~2,400 words, about 5 pages. Keep
+      for each of the 7 questions: decision, reason, alternative, one measurement. Update question g after task 6
+- [ ] **2. Part B peer breaking** (added 17.12): run `break_it_b.py` on the other team's scheduler and write the report; answer
+      what they found in ours. Needs the other team's file. Only stage 1 reports exist now
+- [ ] **3. Oracle: explain or extend it** (added 17.12). It always charges to full, so our scheduler now beats it on 4 of 5 tiny days
+      and the grader asks for an explanation. Best: let it try partial charging too
+- [ ] **4. Make the grader result files and replays again** (added 16.12): public 1-3 with `--predictions`, day 1009, hidden, tiny
+- [ ] **5. Short test log to hand in** (added 17.12): oracle and what it assumes, spread over 5 runs (run again with the current code),
+      low battery, busy charger, an order that arrives late (no test of its own yet), and what we found
+- [ ] **6. Check both promises, 75% and 90%, then decide** (added 17.12; put off by the team). What each gives if we keep it or miss
+      it, and how sure we are. `CONTRACT` stays 50% until then. Measurements so far:
+      [log, 7.2](stage2/our_stage2/TEST_LOG_BY_THEME.md#72-contract-log-b19-b24-b30)
 
-- [ ] Check the project document, or ask the lecturer: can a charger disappear during grading? (added 16.12)
-- [ ] Find out why the charger margin does not protect these robots: did the plan use an option without the margin, or was the robot
-      already on its way? Start with hidden day 3 and public days 1, 3 and 4 (added 16.12)
-- [ ] If it can be fixed: build a test copy in `stage2/experiments/` and run the 8 days again (added 16.12)
-- [ ] Check the price on normal days: the 140 days, static and dynamic (added 16.12)
-- [ ] Decide: adopt the fix, or accept the weakness (added 16.12)
+## After that
 
-**Adopt a fix only if** fewer robots are stranded on the 8 days, normal days do not get clearly dearer, and no more days are
-lost to the lecturer.
-
-From `stage2/our_stage2`:
-
-```
-py tools/event_test.py team09_b.py --seeds 1 2 3 4 5 --scenarios no_charger
-py tools/event_test.py team09_b.py --size hidden --seeds 1 2 3 --scenarios no_charger
-```
-
-## To do after that, in this order
-
-- [x] Choose the main solution and put it in `our_stage2/` (added 16.12, done 16.12)
-- [x] **Safety check with unexpected events** (added 16.12, done 16.12). No failure on 67 harsh days and on all events except
-      one: when the busiest charger disappears, robots get stranded on 4 of 8 days. Plain B12 + B6 has the same weakness
-      ([themed log, 3.6](stage2/our_stage2/TEST_LOG_BY_THEME.md#36-safety-check-of-the-main-solution))
-- [ ] **1. Slow-machine check** (added 16.12). The search stops when 5 s of the 30 s are left, so the likely problem is a weaker
-      plan, not a time failure. Passed if the contract share stays above the promised 50%
-- [ ] **2. Make the grader result files and replays again** (added 16.12). The ones in `our_stage2/` are from 15.12
-- [ ] **3. Optional: one run of B15** on the main solution (added 16.12), see below
-- [ ] **4. Commit and push** (added 16.12)
-
-## Scrapped on 16.12
-
-Short version; the full reasons are in the [themed log, 7.5](stage2/our_stage2/TEST_LOG_BY_THEME.md#75-the-main-solution-and-what-was-scrapped).
-
-| scrapped | what spoke for it | why we still do not do it |
-|---|---|---|
-| B4, B5 and B8 one by one or in pairs | would show which one helps | the package works as a whole; on dynamic days gains below ~8% cannot be seen |
-| the package on `base` and B12 | would show if the gain is general | the three variants cost the same, and B12 + B6 loses the fewest days |
-| the other B4 settings | some were tuned on only 13 days | small gains we cannot tell from luck |
-| B15 on other variants, and its other 5 settings | B6 and B15 may disturb each other | B15 has not shown any gain yet |
-| more reruns, other random numbers | would show if 2 losses against 4 is luck | the static gain stays, so the choice would not change |
+- [ ] **1. Prepare the defence: the live change** (added 17.12). Be ready to explain what breaks and what still works when the
+      campus changes, for example when a charger disappears: [log, 3.6 to 3.8](stage2/our_stage2/TEST_LOG_BY_THEME.md#36-safety-check-of-the-main-solution)
+- [ ] **2. Optional: less computing time** (added 17.12). It is 5% of the grade; half the search time gave the same static results
+- [ ] **3. Optional: one run of B15** (added 16.12), see below. B15 is no longer in our file, only in the test
+      copy; if it wins, it must be added
 
 # Plan B15 – "responder" robot (optional)
 
@@ -80,14 +79,11 @@ Short version; the full reasons are in the [themed log, 7.5](stage2/our_stage2/T
 
 **Idea:** one robot mainly serves orders that arrive during the day, and holds at most one order known at the start.
 
-**Why it is still worth one run:** orders that arrive during the day are 56% of the dynamic cost (593,266 of 1,068,541, 103
-public days), and in 89% of arrivals no robot is idle. B5 + B8 + B4 did not help these orders.
+**Why it is still worth one run:** orders that arrive during the day are our biggest cost, and B5 + B8 + B4 did not help them.
 
-**Main risk:** the other robots carry more of the known orders, whose lateness is already 33% of the cost.
+**Main risk:** the other robots carry more of the known orders, which may then be late.
 
-- [x] Build it: responder window, choice of the robot, limit in the search (added 16.12, done 16.12)
-- [x] Put it on top of the main solution: `experiments/b15/team09_b_b5_b8_b4_b15.py` (added 16.12, done 16.12; not run yet)
-- [ ] Crash test on public day 1, then the 140 dynamic days, ~25-30 min (added 16.12)
+- [ ] The 140 dynamic days, ~25-30 min (added 16.12)
 - [ ] Record the result, accepted or not (added 16.12)
 
 **Accept it only if all of these hold:**
@@ -114,8 +110,8 @@ this PC.
 
 # Rule: special days are run again alone (team, 16.12)
 
-**Checked 16.12:** reruns are needed only for errors, slow `replan()` or a doubt about the PC. They use the same random numbers,
-so 68 of 69 checks gave the same cost all 3 times. They show whether a result repeats, not whether a version was lucky.
+**When it is needed:** only for errors, slow `replan()` or a doubt about the PC. A rerun uses the same random numbers, so it shows
+whether a result repeats, not whether a version was lucky ([log, 7.3](stage2/our_stage2/TEST_LOG_BY_THEME.md#73-the-three-versions-again-on-another-pc)).
 
 A day is **special** if one of our versions has any of these:
 
@@ -139,8 +135,6 @@ A day is **special** if one of our versions has any of these:
 - Good spikes are rechecked too, for the same reason.
 - The lecturer's solution gives the same result every time, so it is not run again.
 
-**Why:** on 16.12 `base` gave 14,555 / 7,995 / 14,555 on public dynamic day 1 in three runs, one day at a time.
-
 **Commands** (from `stage2/bench`; the first run stays stored as repeat 0):
 
 ```
@@ -150,9 +144,11 @@ py bench.py report <tag> --vs <other tag> --only-repeat 0
 
 # Ideas for later (not planned)
 
-- A pool of 20-30 plans for the final simulation (added 12.12)
-- Low-energy routes that avoid a charging stop (added 14.12)
-- Keep restarting the search while there is time, instead of 4 fixed restarts (added 14.12)
-- Regret insertion in `replan()`: place the order that loses most by waiting first (added 15.12)
-- The B12 router without the route reuse, to see which part makes public dynamic days worse (added 15.12)
-- Testing B15 with a lower B6 weight for the other robots (added 15.12)
+Sorted by preference; the order was suggested on 17.12 and is not agreed yet.
+
+1. Low-energy routes that avoid a charging stop: charging is ~30% of the work time, but the router must change (added 14.12)
+2. Regret insertion in `replan()`: place the order that loses most by waiting first; a small gain is expected (added 15.12)
+3. Keep restarting the search while there is time, instead of 4 fixed restarts (added 14.12)
+4. A pool of 20-30 plans for the final simulation (added 12.12)
+5. B15 with a lower B6 weight for the other robots, only if B15 helps (added 15.12)
+6. The B12 router without the route reuse: explains a result, but brings no gain by itself (added 15.12)

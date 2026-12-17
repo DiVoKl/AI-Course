@@ -1,6 +1,7 @@
 # Team 09 – Part B predictions (written 05.12.2026, before the final solution)
 
-File submitted: `predictions_b.json`. All numbers are the **official cost** we expect our *final* scheduler to get
+**This is the draft of 05.12.** The submitted file `predictions_b.json` (09.12) has 2,500 / 1,000 / 13,000 for 2 static, 3 static
+and 1 dynamic, because the code was updated in between. All numbers are the **official cost** we expect our *final* scheduler to get
 on public days 1–3 (one grader run, default seed). Lower is better.
 
 ## What we measured before predicting
