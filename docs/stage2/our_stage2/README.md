@@ -12,8 +12,8 @@
 | `my_oracle_b.py` | exact oracle for tiny days (every split x every order, template charging rule) |
 | `predictions_b.json` | the predictions we submitted on 09.12 (2,200 / 2,500 / 1,000 / 13,000 / 13,000 / 27,000) |
 | `PREDICTIONS_NOTES.md` | our notes from 05.12 explaining the draft numbers |
-| `results/` | grader runs of 15.12 with B12 + B6, **not yet repeated with the main solution of 16.12**: public 1-3 + predictions + replays, hidden dynamic 1-3, hidden static 1-5/77/78 (contract), personal day 1009, tiny days vs our oracle; `results/results_baseline_public.json` = the template baseline (12.12) |
-| `measurements/*.txt` | prototype-era logs (before the current scheduler) |
+| `results/` | grader runs of 18.12 with the main solution and the 90% promise (`grader_output_18_12.txt` = the printed output): public 1-3 + predictions + replays, hidden dynamic 1-3, hidden static 1-5/77/78 (contract), personal day 1009, tiny days vs our oracle; `results/results_baseline_public.json` = the template baseline (12.12) |
+| `measurements/predictions_05_12/` | baseline and prototype runs behind the predictions of 05.12 |
 | `measurements/v2/` | step 2: current scheduler, public days x3 runs, hidden-size static days |
 | `measurements/diag/` | diagnosis of hidden day 3 (static) – see `hidden3_diagnosis.md` |
 | `measurements/step4/` | step 4: replan reliability and cost |
@@ -27,11 +27,10 @@
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
 | `tools/router_check.py` | test tool: the old router against ours on 2,500 random routes |
-| `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `archive/TEST_LOG.md` B16. Reset 15.12: old data summarized in `SUMMARY_before_reset.md`, new runs one day at a time (B30) |
-| `../backups/base/` | backup: `team09_b.py` / `team09.py` before B12 + B6 were adopted on 15.12 (TEST_LOG B30) |
-| `../backups/b12/` | backup: the same version + B12 only |
-| `../backups/b12_b6/` | backup: B12 + B6, the version before 16.12; also `team09_b_b5_b8_static.py` (B5 + B8 on static days only) and the open test `team09_b_b5_b8_b4_b15.py` |
-| `../experiments/make_plan_files.py` | writes the two extra files in `../backups/b12_b6/`; change a plan here, not in the files |
+| `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `archive/TEST_LOG.md` B16. Reset 15.12: old data summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md), new runs one day at a time (B30) |
+| `../backups/base/`, `../backups/b12/` | deleted 18.12 (in git commit 92c1fea): the version before 15.12, and the same with the fast router only |
+| `../backups/b12_b6/` | backup: B12 + B6, the version before 16.12; also `team09_b_b5_b8_static.py` (B5 + B8 on static days only) |
+| `../experiments/make_plan_files.py` | writes the two test files `../backups/b12_b6/team09_b_b5_b8_static.py` and `../experiments/b15/team09_b_b5_b8_b4_b15.py`; change a plan here, not in the files |
 | `../experiments/b15/PLANNING.md` | design of plan B15 (optional, not run yet) |
 
 The official course files stay untouched in `../teachers_stage2/` (updated on 14.12 to the lecturer's new `fleet.py`, `grader_b.py`, `break_it_b.py`; the previous versions are in git, before commit 1103020). There is no need to copy them: run the grader

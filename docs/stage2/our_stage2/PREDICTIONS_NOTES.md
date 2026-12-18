@@ -18,7 +18,9 @@ on public days 1–3 (one grader run, default seed). Lower is better.
 Extra check at grading size (hidden day 77, static): baseline 14,547, prototype 8,600, best known 6,790
 → prototype got 77% of the way, using 24 s of the 30 s limit.
 
-Logs: `measurements/` (exact grader output). Commands used:
+Logs (exact grader output): [`stage2/our_stage2/measurements/predictions_05_12/`](../../../stage2/our_stage2/measurements/predictions_05_12/):
+`baseline_public.txt` and `baseline_hidden77_static.txt` (baseline), `proto_static_runs3.txt`, `proto_dynamic_runs3.txt` and
+`proto_hidden77_static.txt` (prototype). Commands used:
 
 ```
 py grader_b.py ../ourstage/team09_b.py                                   # baseline, public days 1-3

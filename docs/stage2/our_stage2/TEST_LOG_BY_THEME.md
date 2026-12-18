@@ -38,7 +38,8 @@ decision rested on them. The old log is kept in the archive.
 | 14.12 | **Adopted:** plan A4, the same final choice on dynamic days | it worked on static days | -5.0%, losses 8 -> 4 | [5.3](#53-plan-a4--final-choice-with-and-without-the-margin-adopted-log-b18) |
 | 14.12 | **Adopted:** waiting penalty 0.1 -> 0.05 | first tuned on only 13 days | -2.9% | [5.2](#52-waiting-penalty-adopted-log-b6-b20) |
 | 15.12 | **Adopted:** plans B12 + B6, fast router + availability cost | search short of time; no robot free for new orders | -2.7% over 240 runs | [5.4](#54-plan-b6--availability-cost-adopted-together-with-b12-log-b28-b30), [6.2](#62-plan-b12--faster-router-adopted-together-with-b6-log-b26-b29-b30) |
-| 12.12, re-checked 14.12 and 15.12 | Contract stays `{"improve": 0.5}` | the hidden search depends on machine speed | share 108% alone; 81% on a busy machine (earlier version) | [7.2](#72-contract-log-b19-b24-b30) |
+| 18.12 | **Adopted:** promise raised to `{"improve": 0.9}` | the current version stays far above 90%, even 3x slower | 109-113% alone; 102-106% 3x slower; 0 of 10,000 sets below 90% | [7.2](#72-contract-log-b19-b24-b30) |
+| 12.12, re-checked 14.12 and 15.12 | Contract stays `{"improve": 0.5}` (until 18.12) | the hidden search depends on machine speed | share 108% alone; 81% on a busy machine (earlier version) | [7.2](#72-contract-log-b19-b24-b30) |
 | 14.12 | Rejected: A1 future orders | the estimate cannot predict the future | +2.0%, fixed version +0.2% | [5.5](#55-rejected-ideas) |
 | 14.12 | Rejected: spike rules R1 / R2 | they move the bad days around | +2.6% vs A4 alone | [5.3](#53-plan-a4--final-choice-with-and-without-the-margin-adopted-log-b18) |
 | 15.12 | Rejected: A2 spare time | robots get booked, new orders wait | -1.0% / +4.7% / +6.4% | [5.5](#55-rejected-ideas) |
@@ -126,7 +127,7 @@ Static days are stable. A dynamic day can vary by a factor of ~1.8 (13,857 / 7,8
 - **14.12, new course files:** `fleet.py`, `grader_b.py` and `break_it_b.py` were replaced by the lecturer.
   `fleet.make_day` now raises `DayError` for a day it cannot make, instead of looping forever.
 - **15.12, bench reset:** earlier runs used 4 days at a time; new runs use one day at a time (`--jobs 1`), like the
-  grader. The old data (33 versions, 4,678 runs) is summarized in `stage2/bench/SUMMARY_before_reset.md`.
+  grader. The old data (33 versions, 4,678 runs) is summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md).
 - **So do not mix totals from before and after the reset.** The same solution measured 1,063,649 on 100 public dynamic
   days before it and 1,091,611 after it.
 
@@ -541,7 +542,7 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
 - **Is it one lucky day?** The biggest swing is 8004 (-25,267). Without it, public dynamic is still -2.9%. Day by day:
   30 better / 37 tie / 33 worse. Largest losses: 8057 +9,663, 8059 +6,676.
 - **Why accepted (team, 15.12):** lower total (-2.7%), fewer losses to the baseline (5 -> 3), and a higher contract share
-  (104% -> 108%). The previous files are in `stage2/backups/base/`.
+  (104% -> 108%). The previous files were in `stage2/backups/base/` (deleted 18.12, in git commit 92c1fea).
 - **Checked again on 16.12 on another PC (7.3):** -1.5% on the same 240 runs, but +0.6% with 40 more hidden-size runs.
 - **What speaks against it:** with a 5% tie rule it has more losses than before (6 against 4, see 2.4). And the gain comes from the public days. On the 34 hidden-size runs, which are like the grading
   days, it is neutral: static 113,660 -> 107,141 (-6,519) and dynamic 391,685 -> 398,494 (+6,809), together
@@ -690,6 +691,25 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
 - **Reliability:** no errors or violations in the 240 runs; longest `schedule()` 23.5 s of 30 s, longest `replan()`
   3.04 s of 5 s. `break_it_b`, 8 tries: no failure.
 
+**Again with the main solution and the 90% promise** *(18.12; these are the files in `results/`, grader output in
+`results/grader_output_18_12.txt`)*
+
+| days | our cost | baseline |
+|---|---|---|
+| public static 1 / 2 / 3 | 1,978 / 2,313 / 940 (share 103%, contract met) | 4,687 / 8,558 / 2,645 |
+| public dynamic 1 / 2 / 3 | 9,455 / 11,551 / 8,537 | 13,200 / 33,072 / 55,308 |
+| hidden static 1 / 2 / 3 / 4 / 5 / 77 / 78 | share 101 / 112 / 99 / 98 / 99 / 128 / 119%: **110% together, 90% promise met** | – |
+| hidden dynamic 1 / 2 / 3 | 13,371 / 47,931 / 9,910 | 41,690 / 86,232 / 11,053 |
+| personal day 1009 static / dynamic | 707.5 (= best known) / 3,411 | 828 / 39,070 |
+| tiny days 1-5 | 345.95 / 251.05 / 344.85 / 360.70 / 355.80 | oracle 353.65 / 256.75 / 345.45 / 360.70 / 366.30 |
+
+- **Reliability:** 0 errors, 0 missed orders, 0 stranded robots. Longest `schedule()` 22.4 s of 30 s, longest `replan()`
+  2.28 s of 5 s.
+- **Against 15.12:** public static day 1 is worse (1,652 -> 1,978) but days 2 and 3 better. Hidden dynamic: 18,597 / 51,028 / 8,529 -> 13,371 / 47,931 / 9,910, so
+  days 1 and 2 better, day 3 worse.
+- **Grader warnings:** prediction 3 dynamic is more than 30% off (explained in `PREDICTIONS_ANALYSIS.md`); we beat our
+  oracle on tiny days 1, 2, 3 and 5, because the oracle always charges to full (plan: explain or extend the oracle).
+
 ### 7.1b Predictions against the final version
 *Date: 17.12*
 
@@ -728,8 +748,17 @@ Share on hidden static days, each day run alone:
 - **Dynamic days, 2x slower** (17 hidden-size days): 17 wins, 0 losses, no errors, longest `replan()` 1.59 s. Cost +5.7% against normal speed.
 - **Limits of this check:** only 7 days have a known best cost, and some of them were used while we built the solution. On 30
   other hidden-size static days we cost 27% of the baseline, against 37% on these 7, so they are not specially easy for us.
-- **By the rule of 12.12** (raise the promise only if the 2x slower result is clearly above it) even 90% is allowed. The team has
-  not decided yet.
+- **By the rule of 12.12** (raise the promise only if the 2x slower result is clearly above it) even 90% is allowed.
+
+**Decision: promise 90%** *(team, 18.12)*
+- **Points (of 25):** 90% gives 25 if kept and 10 if missed; 75% gives 22 or 10; 50% gives 18 or 8. 90% is the better bet
+  than 75% as long as the chance of missing it is under 20%, and better than 50% under 46%.
+- **Why 90%:** the worst measured case (3x slower computer) is 102%, 12 points above the promise, and no random set of days
+  fell below 90%.
+- **Risks we cannot measure:** other grading days, a busy grading computer (an older version fell to 81% on 14.12), or a
+  better "best known" on the grading days.
+- **Change:** `CONTRACT = {"improve": 0.9}` in `team09_b.py`. Plain-words reason for the design document:
+  [`docs/submission/DECISIONS.md`](../../submission/DECISIONS.md).
 
 ### 7.3 The three versions again, on another PC
 *Date: 16.12. Not in `archive/TEST_LOG.md`*
@@ -861,7 +890,7 @@ robot is the same. The file before the cleanup is in git, commit 656fbe1.
 |---|---|---|
 | `b12_b6/team09_b_b5_b8_static.py`: B5 + B8 on static days only | `replan()` turns out too slow | 4 lost days instead of 2, although its total is 0.4% lower (2,473,457) |
 | `b12_b6/`: plain B12 + B6 | B5 or B8 turns out unsafe | static days 5.9% dearer |
-| `b12/`, `base/` | something is wrong with B6, or with the new router | same total cost, more lost days (6 and 7) |
+| `b12/`, `base/` (deleted 18.12, in git commit 92c1fea) | something is wrong with B6, or with the new router | same total cost, more lost days (6 and 7) |
 
 **Scrapped without a test.** The main reason is the size of the noise: the change of one dynamic day has a spread of about 0.47
 (log of the cost ratio), so the mean of 140 days is known to 0.47 / sqrt(140) = about 4%. Only a change of **about 8%** is
@@ -913,7 +942,7 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
   two orders were 7,803 s and 9,945 s late: (7,803 - 7,200) + (9,945 - 7,200) = 3,348 saved, about 5%.
 - **Why declined:** two customers would never get their parcels.
 
-**Promising 75% or 90% in the contract** – *declined* (`STEP8_NOTES.md`)
+**Promising 75% or 90% in the contract** – *declined on 12.12, changed to 90% on 18.12* (`STEP8_NOTES.md`, 7.2)
 - **Rule set before measuring:** promise 75% only if the 2x slower machine is clearly above it. It reached 63-75%.
 - **Calculation (points of 25):** 50% gives 18 at either speed. 75% gives 22 if met and 10 if missed; at about a coin flip on
   a slow machine that is (22 + 10) / 2 = 16, less than 18. 90% gives 25 or 10 and is missed more easily.
@@ -949,8 +978,8 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 | 05.12 | prototype (`proto_b.py`) | first annealing search | used only for the predictions; replaced by the faster search | git |
 | 12.12 | first full scheduler | fast estimate, 4 restarts, `replan()`, waiting penalty, charger margin, cross-exchange | 13 dynamic days 294,881 -> ~203,000 (5.2) | git |
 | 14.12 | static upgrade (`v3b`) | final choice with and without the margin | static -3.0%, losses 2 -> 0 (4.3) | git |
-| 14.12 | A4 + waiting penalty 0.05 = `base` | the same choice on dynamic days | dynamic -5.0%, then -2.9% (5.3, 5.2) | `backups/base/` |
-| 15.12 | B12 | 4x faster router, route reuse | only together with B6: alone it was worse on public dynamic days (6.2) | `backups/b12/` |
+| 14.12 | A4 + waiting penalty 0.05 = `base` | the same choice on dynamic days | dynamic -5.0%, then -2.9% (5.3, 5.2) | git commit 92c1fea (`backups/base/`) |
+| 15.12 | B12 | 4x faster router, route reuse | only together with B6: alone it was worse on public dynamic days (6.2) | git commit 92c1fea (`backups/b12/`) |
 | 15.12 | B12 + B6 | availability cost | -2.7% over 240 runs, losses 5 -> 3 (5.4) | `backups/b12_b6/` |
 | **16.12** | **+ B5 + B8 + B4, the main solution** | partial charging, charger queues, 3rd `replan()` restart | static -5.6%, dynamic the same, losses 4 -> 2 (7.4, 7.5) | `our_stage2/` |
 

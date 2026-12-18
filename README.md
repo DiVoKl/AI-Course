@@ -5,6 +5,15 @@ A delivery-robot project in two stages:
 - **Stage 1, the router:** finds the fastest route for one robot with a limited battery (A*).
 - **Stage 2, the scheduler:** decides which robot delivers which order, and when it charges (simulated annealing).
 
+## Status (18.12.2026, submission 23.12)
+
+| part | state |
+|---|---|
+| stage 1 | handed in, break reports done |
+| stage 2 solution | final version since 16.12; promise 90% (`CONTRACT`), set 18.12 |
+| stage 2 grader results | run 18.12 on every graded kind of day: 0 errors, nothing missed or stranded, promise met (110% on the hidden days) |
+| stage 2 papers | in progress: [`docs/submission/`](docs/submission/README.md) lists what is handed in and its state |
+
 ## Where to start
 
 | you want | go to |
@@ -13,6 +22,7 @@ A delivery-robot project in two stages:
 | the stage 2 solution | [`stage2/our_stage2/team09_b.py`](stage2/our_stage2/team09_b.py), with its router [`team09.py`](stage2/our_stage2/team09.py) |
 | how it works | [stage 1 design](docs/stage1/our_stage1/DESIGN.md), [stage 2 design](docs/stage2/our_stage2/DESIGN.md) |
 | what is left to do | [`docs/CURRENT_PLAN.md`](docs/CURRENT_PLAN.md) |
+| what we hand in, and every decision in plain words | [`docs/submission/`](docs/submission/README.md) |
 | what we tested and why we decided it | [`TEST_LOG_BY_THEME.md`](docs/stage2/our_stage2/TEST_LOG_BY_THEME.md) |
 
 ## Folders
@@ -25,8 +35,8 @@ A delivery-robot project in two stages:
 | `stage1/break_report_from_team08/`, `stage1/answer_to_team08/` | team 08's report on our router, and our answer |
 | `stage2/our_stage2/` | our scheduler; `results/` grader results and replays, `tools/` test tools, `measurements/` raw output |
 | `stage2/bench/` | test bench: runs any version on many days and compares the costs |
-| `stage2/backups/` | older versions we can go back to |
-| `stage2/experiments/` | plans not decided yet (B15) |
+| `stage2/backups/b12_b6/` | the version before 16.12, to go back to if needed (older ones are in git) |
+| `stage2/experiments/` | plan B15, not decided yet, and the script that wrote its test file |
 | `stage1/teachers_stage1/`, `stage2/teachers_stage2/` | the lecturer's files; do not change them |
 
 ## Run it

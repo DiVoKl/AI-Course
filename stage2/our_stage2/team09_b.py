@@ -30,7 +30,7 @@ import heapq
 import math
 
 PART_A_FILE = "team09.py"
-CONTRACT = {"improve": 0.5}
+CONTRACT = {"improve": 0.9}
 
 INF = float("inf")
 

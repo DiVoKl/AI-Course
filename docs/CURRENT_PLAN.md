@@ -1,7 +1,7 @@
 # Current plan
 
 **Status on 17.12.2026: one current version for static and dynamic days, chosen by the team on 16.12.** **Submission: 23.12.2026.** What is left: the
-papers to hand in, the promise, and preparing the defence.
+papers to hand in and preparing the defence. Papers are prepared in [`submission/`](submission/README.md).
 
 ## Rules of this file
 
@@ -46,24 +46,26 @@ one version.
 |---|---|
 | `b12_b6/team09_b_b5_b8_static.py` (B5 + B8 on static days only) | `replan()` turns out too slow |
 | `b12_b6/team09_b.py` (plain B12 + B6) | B5 or B8 turns out unsafe |
-| `b12/`, `base/` | something is wrong with B6, or with the new router |
+| `b12/`, `base/` (deleted 18.12, in git commit 92c1fea) | something is wrong with B6, or with the new router |
 
 ## To do before the submission on 23.12, in this order
 
 *Checked against the project document on 17.12: the code meets its rules; the papers are behind the code.*
 
 - [ ] **1. Design document: cut to 3 pages** (added 17.12). The limit is 3 pages; `DESIGN.md` has ~2,400 words, about 5 pages. Keep
-      for each of the 7 questions: decision, reason, alternative, one measurement. Update question g after task 6
-- [ ] **2. Part B peer breaking** (added 17.12): run `break_it_b.py` on the other team's scheduler and write the report; answer
-      what they found in ours. Needs the other team's file. Only stage 1 reports exist now
-- [ ] **3. Oracle: explain or extend it** (added 17.12). It always charges to full, so our scheduler now beats it on 4 of 5 tiny days
+      for each of the 7 questions: decision, reason, alternative, one measurement. Question g: promise 90% (team, 18.12); reasons in [`submission/DECISIONS.md`](submission/DECISIONS.md)
+- [ ] **2. Oracle: explain or extend it** (added 17.12). It always charges to full, so our scheduler now beats it on 4 of 5 tiny days
       and the grader asks for an explanation. Best: let it try partial charging too
-- [ ] **4. Make the grader result files and replays again** (added 16.12): public 1-3 with `--predictions`, day 1009, hidden, tiny
-- [ ] **5. Short test log to hand in** (added 17.12): oracle and what it assumes, spread over 5 runs (run again with the current code),
+- [ ] **3. Short test log to hand in** (added 17.12): oracle and what it assumes, spread over 5 runs (run again with the current code),
       low battery, busy charger, an order that arrives late (no test of its own yet), and what we found
-- [ ] **6. Check both promises, 75% and 90%, then decide** (added 17.12; put off by the team). What each gives if we keep it or miss
-      it, and how sure we are. `CONTRACT` stays 50% until then. Measurements so far:
-      [log, 7.2](stage2/our_stage2/TEST_LOG_BY_THEME.md#72-contract-log-b19-b24-b30)
+- [ ] **4. Apply the code review** (added 18.12; after tasks 1-3, set by the team). The review is done: every proposal is in
+      [`submission/CODE_REVIEW.md`](submission/CODE_REVIEW.md). The team approves each one first; each code change is then
+      proven with the same robot moves on the 52 check runs
+
+## Waiting (cannot start yet)
+
+- [ ] **Part B peer breaking** (added 17.12; put away 18.12, we do not have the other team's file yet): run `break_it_b.py` on
+      their scheduler and write the report; answer what they found in ours. Only stage 1 reports exist now
 
 ## After that
 
