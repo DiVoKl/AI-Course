@@ -349,7 +349,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   (`stage2/check/candidate_b12_b6/`). Remaining choice: the candidate or the current solution.
 
 ### B30. Final check on a quiet machine and adoption of B12 + B6 (15.12)
-- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in `stage2/bench/SUMMARY_before_reset.md`
+- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in [`docs/SUMMARY_before_reset.md`](../../../SUMMARY_before_reset.md)
   and was erased. New runs: one day at a time (`--jobs 1`), 1 run per day, lecturer / solution / candidate, on public
   days 1-3 and 8001-8100 and hidden-size days 1-5, 77, 78, 8001-8010, static and dynamic (240 runs per version).
 - **Result (lower is better; W/T/L vs the lecturer, +-10%):**

@@ -39,12 +39,14 @@ def run(size, seed, rng_seed, budget):
     for r in day.robots:
         now = (r.start, r.battery, 0)
         for oid in seqs.get(r.id, []):
-            tasks, now, t_drop, work, score = ev.best(now, orders[oid])[:5]
+            tasks, now, score = ev.best(now, orders[oid])[:3]
+            t_drop = now[2]
             est[oid] = (r.id, t_drop, tasks)
-            est_late += orders[oid].weight * max(0, t_drop - orders[oid].deadline)
-            est_work += work
+            late = orders[oid].weight * max(0, t_drop - orders[oid].deadline)
+            est_late += late
+            est_work += score - late
     print("\n=== %s day %s, rng %s, budget x%s: schedule() %.1f s CPU" % (size, seed, rng_seed, budget, secs))
-    print("estimate : cost %8.1f = lateness %7.0f + 0.05*work %6.0f" % (est_late + 0.05 * est_work, est_late, est_work))
+    print("estimate : cost %8.1f = lateness %7.0f + work and later charging %6.0f" % (est_late + est_work, est_late, est_work))
     print("simulated: cost %8.1f = lateness %7.0f + 0.05*work %6.0f   charger queues %d s, late %d, missed %d, stranded %d"
           % (res.cost, res.lateness, res.work, res.queue_wait, len(res.late), len(res.missed), len(res.stranded)))
     print("robot order lists:", {k: v for k, v in seqs.items()})
