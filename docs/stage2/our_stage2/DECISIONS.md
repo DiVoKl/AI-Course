@@ -1,7 +1,7 @@
 # Every decision in our solution, and why
 
 *Written 18.12.2026 for the design document and the defence. Every number comes from our test log,
-[`TEST_LOG_BY_THEME.md`](../our_stage2/TEST_LOG_BY_THEME.md), where the full tables and commands are.*
+[`TEST_LOG_BY_THEME.md`](TEST_LOG_BY_THEME.md), where the full tables and commands are.*
 
 **How to read the numbers:** "cost" is the grader's cost (lower is better). A loss is a day where we cost more than 10% above
 the lecturer's plan. All 140 test days together: the lecturer's plan costs 6,851,422, ours 2,482,880 (64% less).

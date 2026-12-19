@@ -47,4 +47,4 @@ responder is 1 of 3 robots (33% of the fleet) for ~9 arrivals; on hidden days 1 
 
 **Time:** implementation ~1.5 h (with the work score); runs ~30 min per variant (dynamic only) -> ~3 h for 6
 variants; report ~15 min.
-**File:** `team09_scheduler_b5_b8_b4_b15.py` in this folder (the main solution + B15), made by `../make_plan_files.py`.
+**File:** `team09_b_b5_b8_b4_b15.py` in this folder (the main solution + B15), made by `../make_plan_files.py`.

@@ -1,0 +1,18 @@
+team file baseline_b.py, robots drive with team09_router.py
+
+=== public day 1, dynamic {"tightness": 0.4}
+   cost 33322.75   late orders 15  missed 0   stranded robots 0   charger queues 833 s
+   schedule() 0.2 s | router: 29787 requests, 28283 cache hits, 1479 solver runs, 232 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 9 calls, max 0.05 s
+
+=== public day 2, dynamic {"tightness": 0.4}
+   cost 43274.05   late orders 15  missed 0   stranded robots 0   charger queues 140 s
+   schedule() 0.2 s | router: 34663 requests, 33069 cache hits, 1571 solver runs, 271 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.03 s
+
+=== public day 3, dynamic {"tightness": 0.4}
+   cost 57233.75   late orders 12  missed 0   stranded robots 0   charger queues 434 s
+   schedule() 0.1 s | router: 27979 requests, 26414 cache hits, 1516 solver runs, 240 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 10 calls, max 0.03 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/testlog/late_orders_baseline.json

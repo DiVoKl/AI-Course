@@ -100,7 +100,7 @@ decision rested on them. The old log is kept in the archive.
   days. Never on one day.
 - **Machine speed matters on hidden-size days:** the search stops at the 25 s guard, so the same seed gave 2,579 on our
   machine and 1,907 on Dmitry's faster one. Public static days are deterministic (day 1 repeated exactly: 2,432.15).
-- **Commands:** `py bench.py run team09_scheduler.py --tag current --repeat 2`, `py bench.py report current --vs <tag>`
+- **Commands:** `py bench.py run team09_b.py --tag current --repeat 2`, `py bench.py report current --vs <tag>`
 
 - **How much really moves [chat]:** 79 of 100 dynamic days gave exactly the same cost in two runs. Days 8036, 8038 and 8048
   were lost with identical costs both times, so those losses come from our logic. 8016 was lost in one run and won in the
@@ -173,7 +173,7 @@ dynamic); the version before B5 + B8 + B4 had 7 worse days (4 with the 10% rule)
 - **Why:** a router error makes the robot's leg fail, and everything else depends on the legs.
 - **Found:** our part A router returned `[]` for "no route" because part A forbade `None`. Part B counts `[]` as an
   invalid plan: 215-295 errors per day.
-- **Decision:** `team09_router.py` returns `None` for an unreachable goal.
+- **Decision:** `team09.py` returns `None` for an unreachable goal.
 - **Why accepted:** it removes the cause and changes no valid route. 0 errors on every day since.
 
 ### 3.2 Charger margin (ADOPTED) [log B5, B7, B11]
@@ -182,7 +182,7 @@ dynamic); the version before B5 + B8 + B4 had 7 worse days (4 with the 10% rule)
 - **Problem:** with a charger removed during the day, robots were stranded on days 1 and 2. They were driving to that
   charger with just enough battery, and `replan()` cannot change a robot's current task.
 - **Idea:** a robot sent to a charger must arrive able to reach another charger (`CHARGER_MARGIN`).
-- **Test:** `python tools/event_test.py team09_scheduler.py --seeds 1 2 3 --scenarios no_charger --set CHARGER_MARGIN=True`
+- **Test:** `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios no_charger --set CHARGER_MARGIN=True`
 
 | charger removed | margin off | margin on |
 |---|---|---|
@@ -208,7 +208,7 @@ dynamic); the version before B5 + B8 + B4 had 7 worse days (4 with the 10% rule)
   caused no crash and no stranding.
 - **Battery cut to 70%:** some orders were missed, but they had become physically impossible: the pickup was too far
   from every charger (`measurements/replan_reliability/small_battery_missed_check.txt`).
-- **Command:** `python tools/event_test.py team09_scheduler.py --seeds 1 2 3 --scenarios all --baseline`
+- **Command:** `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios all --baseline`
 
 ### 3.4 Random harsh days [log B12, B13]
 *Date: 12.12; course files fixed 14.12*
@@ -220,14 +220,14 @@ dynamic); the version before B5 + B8 + B4 had 7 worse days (4 with the 10% rule)
 - **Found, a bug in the course file:** try 51 (seed 8051) hung for 20 minutes. Only 6 buildings were serviceable and no
   two were 200 m apart, so `fleet.make_day` searched forever. With 6 robots it could also crash (`min()` of an empty
   list). We wrote `break_safe.py` to get past it; the lecturer's files of 14.12 fix it.
-- **Commands:** `python tools/break_safe.py team09_scheduler.py --tries 60 --start-seed 8000 --from-try 51`;
+- **Commands:** `python tools/break_safe.py team09_b.py --tries 60 --start-seed 8000 --from-try 51`;
   combined attack: `--tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
 
 ### 3.5 Stress tests [log B11]
 *Date: 12.12*
 
 - **Why:** hidden days may be harder than public ones, and we wanted to know what breaks first.
-- **Command:** `python ../teachers_stage2/grader_b.py team09_scheduler.py --seeds 1 2 3 --params '<params>'`
+- **Command:** `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --params '<params>'`
 
 | test | params | days better than baseline | static, days 1 / 2 / 3 | dynamic, days 1 / 2 / 3 |
 |---|---|---|---|---|
@@ -382,7 +382,7 @@ So the first guess (1, the reserve at the dropoff) was wrong.
   the decision rests on the numbers alone.
 - **Margin on tiny days:** it cost 2.8-7.4% on 4 days (+1.7% in total) but beat the oracle on day 1, because it forces
   charging choices the oracle does not try (37 s less work).
-- **Commands:** `python ../teachers_stage2/grader_b.py team09_scheduler.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py`;
+- **Commands:** `python ../teachers_stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py`;
   `python tools/tune_dynamic.py --name CROSS_P --values 0 0.1 --mode static [--rng-offsets 1]`
 
 ### 4.3 Final choice with and without the margin (ADOPTED) [log B15]
@@ -716,7 +716,7 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
 - **Grader warnings:** prediction 3 dynamic is more than 30% off (explained in `PREDICTIONS_ANALYSIS.md`); we beat our
   oracle on tiny days 1, 2, 3 and 5, because the oracle always charges to full (plan: explain or extend the oracle).
 
-**Checks of 19.12** (after the rename and the code cleanup; scratch copies and outputs, not in the project)
+**Checks of 19.12** (after the code cleanup; scratch copies and outputs, not in the project)
 - **Code cleanup:** the cleaner scheduler and router give identical plans on 9 days without the clock, identical routes on
   4,200 requests, and the 18.12 costs on public days 1-3; personal day 1009, hidden-size day 1, tiny days and 6 unknown-event
   tests: 0 errors, 0 stranded.
@@ -726,10 +726,33 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
   cost on all 10 (ours +3.3% in total: 3,127.15 against 3,028.5; equal on days 6 and 9). The "BEATS your oracle" warning is gone.
 - **Design document finished** (`docs/stage2/submission/DESIGN.pdf`, 3 pages).
 
+**File names** *(team, 19.12)*: the code was renamed to `team09_scheduler.py` / `team09_router.py` for a few hours on 19.12 and
+then back to `team09_b.py` / `team09.py`, because the task's hand-in list asks for `teamNN_b.py` and the part A file.
+
+**Official run of the final code** *(19.12, as `team09_b.py` / `team09.py`; these are the files in `results/` now, printout
+`results/grader_output_19_12.txt`; the 18.12 files are in git commit 0bf356a)*
+
+| days | our cost | baseline |
+|---|---|---|
+| public static 1 / 2 / 3 | 1,978 / 2,313 / 940 (share 103%) – the same as 18.12 | 4,687 / 8,558 / 2,645 |
+| public dynamic 1 / 2 / 3 | 7,019 / 11,551 / 8,537 (18.12: 9,455 / 11,551 / 8,537) | 13,200 / 33,072 / 55,308 |
+| hidden static 1 / 2 / 3 / 4 / 5 / 77 / 78 | 2,014 / 16,805 / 1,919 / 1,905 / 10,698 / 6,290 / 3,278: share 100 / 108 / 97 / 99 / 114 / 106 / 118%, **110% together** | – |
+| hidden dynamic 1 / 2 / 3 | 14,532 / 41,025 / **11,100** (18.12: 13,371 / 47,931 / 9,910) | 41,690 / 86,232 / 11,053 |
+| personal day 1009 static / dynamic | 707.5 (= best known) / 3,411 | 828 / 39,070 |
+| tiny days 1-5, new oracle | 345.95 / 251.05 / 344.85 / 360.70 / 355.80 | oracle 323.40 / 223.75 / 337.95 / 352.30 / 354.35 |
+
+- **Reliability:** 0 errors, 0 missed, 0 stranded. Longest `schedule()` 25.4 s of 30 s, longest `replan()` 3.16 s of 5 s.
+- **Same code as 18.12, other numbers on the days that stop on the clock** (dynamic days and hidden-size days; 2.2). The run
+  of the same code under the name `team09_scheduler.py` a few hours earlier gave 111% / hidden dynamic 14,746 / 53,588 / 10,900.
+- **Kept as it came out (team, 19.12; rule in 2.4: the first run counts).** Two consequences: hidden day 3 dynamic is 0.4% above
+  the baseline (11,100 against 11,053; our runs of it: 8,529 to 11,100), and public day 1 dynamic is now 0.54 of its prediction,
+  a second gap over 30% (explained in `PREDICTIONS_ANALYSIS.md`: the waiting penalty, as for day 3).
+
 ### 7.1b Predictions against the final version
 *Date: 17.12*
 
-- 5 of 6 days are within 30% (0.73 to 0.94). Only day 3 dynamic is not: 8,537 against 27,000 (0.32).
+- 5 of 6 days are within 30% (0.73 to 0.94). Only day 3 dynamic is not: 8,537 against 27,000 (0.32). In the official run of
+  19.12 day 1 dynamic gave 7,019 (0.54), a second gap; same reason.
 - **Reason:** updates in the code after the prediction, mainly the waiting penalty (5.2). Details: `PREDICTIONS_ANALYSIS.md`.
 
 ### 7.2 Contract [log B19, B24, B30]
@@ -773,8 +796,8 @@ Share on hidden static days, each day run alone:
   fell below 90%.
 - **Risks we cannot measure:** other grading days, a busy grading computer (an older version fell to 81% on 14.12), or a
   better "best known" on the grading days.
-- **Change:** `CONTRACT = {"improve": 0.9}` in `team09_scheduler.py`. Plain-words reason for the design document:
-  [`docs/stage2/submission/DECISIONS.md`](../submission/DECISIONS.md).
+- **Change:** `CONTRACT = {"improve": 0.9}` in `team09_b.py`. Plain-words reason for the design document:
+  [`docs/stage2/our_stage2/DECISIONS.md`](DECISIONS.md).
 
 ### 7.3 The three versions again, on another PC
 *Date: 16.12. Not in `archive/CHATLOG_1.md`*
@@ -839,7 +862,7 @@ hidden dynamic. 23 of them, all public dynamic, were run 2 more times with all t
 *Date: tested and adopted 16.12; also log B31*
 
 - **What:** partial charging (B5) + charger queues in the estimate (B8) + 3 `replan()` restarts (B4).
-  File: `stage2/our_stage2/team09_scheduler.py`.
+  File: `stage2/our_stage2/team09_b.py`.
 - **Why B5:** every planned stop charged to 100%, although the simulator accepts less. Charging only what is needed frees the
   robot sooner. The direct saving is small (6% of 41,790 s x 0.05 = ~125 cost over 6 day runs, log B25), so the gain had to
   come from timing.
@@ -881,7 +904,7 @@ hidden dynamic. 23 of them, all public dynamic, were run 2 more times with all t
 ### 7.5 The main solution, and what was scrapped
 *Date: team decision 16.12*
 
-**Main solution: B12 + B6 + B5 + B8 + B4 on static and dynamic days** (`our_stage2/team09_scheduler.py`).
+**Main solution: B12 + B6 + B5 + B8 + B4 on static and dynamic days** (`our_stage2/team09_b.py`).
 
 | against B12 + B6 | static (140) | dynamic (140) |
 |---|---|---|
@@ -896,7 +919,7 @@ hidden dynamic. 23 of them, all public dynamic, were run 2 more times with all t
   losses instead of 4 can be luck.
 
 **The file was cleaned on 17.12.** Plan B15 (never used), the on/off switches and the debug prints were removed from
-`our_stage2/team09_scheduler.py`: 849 -> 707 lines. Why: every team member must be able to explain it in the defence. Check: the old and the new
+`our_stage2/team09_b.py`: 849 -> 707 lines. Why: every team member must be able to explain it in the defence. Check: the old and the new
 file on 52 runs (public 1-5, 1009, 8016, 8036, hidden 1-3, and days with unexpected events) with the same artificial clock: every move of every
 robot is the same. The file before the cleanup is in git, commit 656fbe1.
 
@@ -904,7 +927,7 @@ robot is the same. The file before the cleanup is in git, commit 656fbe1.
 
 | backup | use it if | why it is not the main solution |
 |---|---|---|
-| `b12_b6/team09_scheduler_b5_b8_static.py`: B5 + B8 on static days only | `replan()` turns out too slow | 4 lost days instead of 2, although its total is 0.4% lower (2,473,457) |
+| `b12_b6/team09_b_b5_b8_static.py`: B5 + B8 on static days only | `replan()` turns out too slow | 4 lost days instead of 2, although its total is 0.4% lower (2,473,457) |
 | `b12_b6/`: plain B12 + B6 | B5 or B8 turns out unsafe | static days 5.9% dearer |
 | `b12/`, `base/` (deleted 18.12, in git commit 92c1fea) | something is wrong with B6, or with the new router | same total cost, more lost days (6 and 7) |
 

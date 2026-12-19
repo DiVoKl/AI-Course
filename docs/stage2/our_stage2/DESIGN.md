@@ -1,7 +1,8 @@
 # Team 09 – Part B design document: fleet scheduler
 
-Files: `team09_scheduler.py` (scheduler), `team09_router.py` (router). [a]-[i] = a change in part 2 of the bug-hunt
-report: the problem, the fix and the measurement before and after.
+Files: `team09_b.py` (scheduler), `team09.py` (router, our part A file, improved – see d). [a]-[i] = a change in part 2
+of the bug-hunt report: the problem, the fix and the measurement before and after. **13 days** = public 1-5, 1009, hidden
+size 1-5, 77, 78; **140 days** = public 1-3 and 8001-8100, hidden size 1-5, 77, 78 and 8001-8030.
 
 ## Results of the final version
 
@@ -12,41 +13,49 @@ baseline to the best known cost, as the grader computes it.
 | static days | our cost | share |
 |---|---|---|
 | public 1 / 2 / 3 | 1,978 / 2,313 / 940 | 103% |
-| hidden size 1 / 2 / 3 / 4 / 5 / 77 / 78 | 1,985 / 15,896 / 1,890 / 1,941 / 13,145 / 4,600 / 3,104 | 101 / 112 / 99 / 98 / 99 / 128 / 119%, **110% together** |
+| hidden size 1 / 2 / 3 / 4 / 5 / 77 / 78 | 2,014 / 16,805 / 1,919 / 1,905 / 10,698 / 6,290 / 3,278 | 100 / 108 / 97 / 99 / 114 / 106 / 118%, **110% together** |
 | personal day 1009 | 707.5 | = best known |
 
 | dynamic days | ours | baseline |
 |---|---|---|
-| public 1 / 2 / 3 | 9,455 / 11,551 / 8,537 | 13,200 / 33,072 / 55,308 |
-| hidden size 1 / 2 / 3 | 13,371 / 47,931 / 9,910 | 41,690 / 86,232 / 11,053 |
+| public 1 / 2 / 3 | 7,019 / 11,551 / 8,537 | 13,200 / 33,072 / 55,308 |
+| hidden size 1 / 2 / 3 | 14,532 / 41,025 / **11,100** | 41,690 / 86,232 / 11,053 |
 | personal day 1009 | 3,411 | 39,070 |
 | 100 public days 8001-8100, total | 1,086,246 – 97 better / 3 worse | 2,835,237 |
 | 30 hidden-size days 8001-8030, total | 725,010 – better on 30 of 30 | 1,948,607 |
 
 - **Reliability:** 0 stranded robots, 0 missed orders, 0 warnings, 0 router errors on every grader day; longest
-  `schedule()` 22.4 s of 30 s, longest `replan()` 2.28 s of 5 s.
+  `schedule()` 25.4 s of 30 s, longest `replan()` 3.16 s of 5 s.
 - **The 3 worse days (8036 +44%, 8080 +80%, 8082 +8%) – accepted:** days 8001-8100 are our test area, not graded.
   The cause is late orders [f]; no change we found wins them without costing more elsewhere.
+- **Hidden-size day 3, dynamic:** 0.4% above the baseline in this run (11,100 against 11,053); our runs of this day gave
+  8,529 to 11,100, always close to the baseline. Dynamic hidden-size days stop on the clock, so they vary between runs.
 
 ## a. How we defined the problem
 
-- **Variables:** for every robot, an *ordered list of orders*. Charging comes from a fixed rule (c), routes from the
-  router, times from the clock.
-- **Hard constraints:** each order at most once; one parcel per robot; no pickup before release or before it is known;
-  one robot per charger; no robot left unable to reach a charger; schedule() <= 30 s, replan() <= 5 s.
-- **Soft constraints:** weighted lateness (1 or 3 per second), 0.05 per second of work, 7,200 x weight per missed
-  order; on dynamic days also waiting at a pickup (f).
-- **Why only the order lists:** charging per order is a small local choice, decided inside the evaluation, so the space
-  stays n! orders. **Rejected:** searching charging stops too – an exact oracle shows we already find the best plans.
-- **Oracle:** tries all 720 plans of a tiny day (2 robots, 5 orders) with `ctx.simulate`, one fixed charging rule
-  (charge to full). With that rule our search found its best plan on 9 of 10 tiny days (day 5 needed [e]).
+- **Variables:** for every robot, an *ordered list of orders*. Derived, not searched: charging (a fixed rule, c), routes
+  (the router), times (the simulated clock).
+- **Hard constraints (the rules):** each order at most once; one parcel per robot; no pickup before release or before it
+  is known; one robot per charger at a time (the simulator queues the rest); schedule() <= 30 s, replan() <= 5 s. **Our
+  own hard rule:** no robot left unable to reach a charger – a stranded robot loses its parcel and its orders (c).
+- **Soft constraints (the official cost):** weighted lateness (1 or 3 per second), 0.05 per second of work, 7,200 x weight
+  per missed order. On dynamic days our *search* also prices waiting at a pickup and busy robots (f) – our heuristics,
+  not part of the graded cost.
+- **Why only the order lists:** charging per order is a small local choice, decided inside the evaluation, so the search
+  only orders and splits the orders. **Rejected:** searching charging stops too – the extended oracle below shows that
+  this costs us 3.3% on tiny days, while it would multiply the search space by the charging choices per order.
+- **Oracle:** for a tiny day (2 robots, 5 orders) it tries all 720 splits and orders, and for every order every charging
+  choice (no stop or a stop at any charger, to full or just enough); the cheapest plans are scored with `ctx.simulate`.
+  It keeps the reserve (c) but not our charger margin.
 
-| tiny day | 1 | 2 | 3 | 4 | 5 |
-|---|---|---|---|---|---|
-| oracle | 353.65 | 256.75 | 345.45 | 360.70 | 366.30 |
-| ours | 345.95 | 251.05 | 344.85 | 360.70 | 355.80 |
+| tiny day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | total |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| oracle | 323.40 | 223.75 | 337.95 | 352.30 | 354.35 | 281.55 | 267.30 | 327.80 | 308.10 | 252.00 | 3,028.5 |
+| ours | 345.95 | 251.05 | 344.85 | 360.70 | 355.80 | 281.55 | 271.80 | 340.20 | 308.10 | 267.15 | 3,127.15 |
 
-  We are *below* the oracle on 4 days: it always charges to full, so it does not try our partial charging (c).
+Ours is +3.3% in total, equal on days 6 and 9, at most +12.2% (day 2). With the charging rule fixed, the old oracle
+(orders only) showed the search itself finds the best order on 9 of 10 days (day 5 needed [e]), so the gap is in the
+charging choices: partly our margin, which costs +1.3% on tiny days but is within noise on full-size days [g].
 
 ## b. Algorithm, representation, neighbours, evaluation
 
@@ -64,7 +73,8 @@ baseline to the best known cost, as the grader computes it.
 - **Charger queues:** all charging stops go on one timetable per charger and the waiting is added to the estimate.
   Without it, plans rated ~1,900 really cost 2,711-3,273; with it, charger waiting fell 20% on 140 days. [a] [c]
 - **Time:** the temperature follows the larger of iteration and time progress, and restarts share the time fairly, so
-  every restart cools down on a slow machine too: share 61% -> 70% on a 2x slower machine. [b]
+  every restart cools down on a slow machine too: on an earlier version, share 61% -> 70% on a 2x slower machine; the
+  final version reaches 111-113% there (g). The search stops by `ctx.time_left()`, not a fixed iteration count. [b]
 
 ## c. When we charge, and how we prevent a robot from getting stuck
 
@@ -79,6 +89,12 @@ baseline to the best known cost, as the grader computes it.
 - **Final choice with and without the margin:** the margin sometimes adds needless stops, so the final choice also
   tries every candidate without it: static -3.0%, dynamic -5.0%. [h]
 - **Result:** 0 stranded robots on all grader days, 30 stress days and 67 random `break_it_b` days.
+- **Known weakness – a charger that disappears during the day:** on 8 days with the busiest charger removed at 25 / 35 /
+  50% of the day, 19 robots were stranded in 24 runs. Of 6 we traced, 4 had a charging stop that the *router* added inside
+  a leg, charging only enough to arrive with ~0, so our margin never saw it. A fix (avoid such legs) halved the strandings
+  but cost +4.5% on 103 normal dynamic days and lost 6 days to the baseline instead of 2, so we rejected it. With that
+  charger removed on public days 1-5 we still cost 101,028 against the baseline's 486,128: `replan()` gives a stranded
+  robot's orders to the others.
 
 ## d. What the router does not know, and how we compensate
 
@@ -87,7 +103,7 @@ The router finds the fastest route for *one* robot from A to B with a given batt
 | it does not know | consequence | what the scheduler does |
 |---|---|---|
 | what the robot does next | arrives with the minimum battery, may be trapped | reserve at the dropoff (c) |
-| that a charger may vanish | plans to reach a charger with 0 spare | charger margin (c) |
+| that a charger may vanish | plans to reach a charger with 0 spare | charger margin (c) – not for stops the router adds |
 | other robots | no charger queues in its times | charger timetable, final choice with `ctx.simulate` (b) |
 | the clock, releases, deadlines | – | the order lists and the waiting penalty (f) |
 
@@ -107,15 +123,16 @@ customers would get nothing. We never drop an order.
 
 - Plans all pending orders from where each robot will be free (a robot always finishes its current task).
 - **Two starts:** rebuild (greedy from scratch) and repair (previous lists + new orders at their cheapest place), then
-  3 annealing restarts; `ctx.simulate(plan, state)` picks the best. Over 13 dynamic days repair won 116 replans and
-  rebuild 74 – neither dominates, so both are kept.
+  3 annealing restarts; `ctx.simulate(plan, state)` picks the best. Over 190 replans on the 13 days, repair won 116
+  and rebuild 74 – neither dominates, so both are kept.
 - **Waiting penalty (dynamic days):** 0.05 per second a robot would wait at a pickup, because a waiting robot is locked
-  into its task while urgent new orders need it. 0.1 against none: 294,881 -> ~203,000 on 13 days; 0.05 against 0.1:
+  into its task while urgent new orders need it. 0.1 against none: 294,881 -> ~203,000 on the 13 days; 0.05 against 0.1:
   -2.9% on 100 days. [i]
-- **Every event kind** runs the same code; tested with an unknown kind, a fake `robot_stranded`, a removed road and
-  slower charging – no crash. If anything raises, the greedy plan is returned.
-- **Why 5 s is enough:** longest `replan()` 3.1 s on 140 dynamic days, 2.28 s in the official run; the search stops
-  with 2 s left as a margin for a slower grader.
+- **Every event kind** runs the same code; tested with an unknown kind, a fake stranded-robot event, a removed road and
+  slower charging – no crash. If anything raises, the greedy plan is returned – never `None`, which would leave new
+  orders unassigned.
+- **Why 5 s is enough:** the search stops when 2 s are left (`ctx.time_left()`), a margin for a slower grader; the final
+  `ctx.simulate` choice runs after it. Longest `replan()` 3.1 s on 140 dynamic days, 3.16 s in the official run.
 
 ## g. Our CONTRACT: `{"improve": 0.9}`
 
@@ -130,7 +147,7 @@ customers would get nothing. We never drop an order.
 | our PC | 110 / 109 / 113% | 96% |
 | 2x slower | 113 / 111 / 111% | 94% |
 | 3x slower | 106 / 102 / 103% | 87% |
-| official grader run | **110%** | 98% |
+| official grader run | **110%** | 97% |
 
 - **Decision:** all speeds give 102-113%, and none of 10,000 random sets of 5 days fell below 90%. **Rejected:** 75% and
   50% – safer, but 3-7 points fewer when kept. Unmeasured risks: other days, a busy grader, a better "best known".

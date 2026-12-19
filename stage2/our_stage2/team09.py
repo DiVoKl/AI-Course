@@ -1,5 +1,5 @@
 """
-team09_router.py - team 9, part B: the router the robots drive with (our part A solution, made faster).
+team09.py - team 9, part B: the router the robots drive with (our part A solution, made faster).
 
 solve() finds the fastest route for one robot, as an exact A* search over states (building, battery). Two things make
 it faster than in part A without changing any answer:

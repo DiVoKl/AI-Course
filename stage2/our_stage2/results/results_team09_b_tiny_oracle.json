@@ -22,7 +22,7 @@
      "official_cost": 345.95,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 1.05,
+     "schedule_secs": 0.97,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -37,7 +37,7 @@
       "edge_calls": 24420,
       "no_route": 69,
       "errors": 0,
-      "solver_secs": 0.09793439996428788,
+      "solver_secs": 0.10969680001289817,
       "max_calls": 60
      },
      "router_failures": [],
@@ -47,7 +47,7 @@
     }
    ],
    "cost": 345.95,
-   "oracle_cost": 353.65000000000003
+   "oracle_cost": 323.40000000000003
   },
   {
    "seed": 2,
@@ -65,7 +65,7 @@
      "official_cost": 251.05,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.78,
+     "schedule_secs": 0.91,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -80,7 +80,7 @@
       "edge_calls": 30600,
       "no_route": 62,
       "errors": 0,
-      "solver_secs": 0.12960630002635298,
+      "solver_secs": 0.15784970002277987,
       "max_calls": 60
      },
      "router_failures": [],
@@ -90,7 +90,7 @@
     }
    ],
    "cost": 251.05,
-   "oracle_cost": 256.75
+   "oracle_cost": 223.75
   },
   {
    "seed": 3,
@@ -108,7 +108,7 @@
      "official_cost": 344.85,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.94,
+     "schedule_secs": 1.17,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -123,7 +123,7 @@
       "edge_calls": 31140,
       "no_route": 38,
       "errors": 0,
-      "solver_secs": 0.1240892999994685,
+      "solver_secs": 0.15384349997111713,
       "max_calls": 60
      },
      "router_failures": [],
@@ -133,7 +133,7 @@
     }
    ],
    "cost": 344.85,
-   "oracle_cost": 345.45000000000005
+   "oracle_cost": 337.95000000000005
   },
   {
    "seed": 4,
@@ -151,7 +151,7 @@
      "official_cost": 360.7,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.92,
+     "schedule_secs": 1.25,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -166,7 +166,7 @@
       "edge_calls": 35040,
       "no_route": 120,
       "errors": 0,
-      "solver_secs": 0.2190307999808283,
+      "solver_secs": 0.2827512000258139,
       "max_calls": 60
      },
      "router_failures": [],
@@ -176,7 +176,7 @@
     }
    ],
    "cost": 360.7,
-   "oracle_cost": 360.70000000000005
+   "oracle_cost": 352.3
   },
   {
    "seed": 5,
@@ -194,7 +194,7 @@
      "official_cost": 355.8,
      "check_ok": true,
      "violations": [],
-     "schedule_secs": 0.8,
+     "schedule_secs": 1.02,
      "schedule_error": null,
      "schedule_over": false,
      "late": [],
@@ -209,7 +209,7 @@
       "edge_calls": 31260,
       "no_route": 64,
       "errors": 0,
-      "solver_secs": 0.2880003999816836,
+      "solver_secs": 0.34122139995815814,
       "max_calls": 60
      },
      "router_failures": [],
@@ -219,7 +219,7 @@
     }
    ],
    "cost": 355.8,
-   "oracle_cost": 366.3
+   "oracle_cost": 354.35
   }
  ],
  "contract_check": null

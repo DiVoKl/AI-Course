@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """diag_day.py - diagnosis tool (test code, NOT part of the submission; it may use the course internals).
 
-Rebuilds one static day exactly like grader_b.py does, runs team09_scheduler.schedule() on it and compares,
+Rebuilds one static day exactly like grader_b.py does, runs team09_b.schedule() on it and compares,
 order by order, our fast estimate (Evaluator: no charger queues) with what the simulator really does.
 
   python tools/diag_day.py --size hidden --seed 3                    # rng seed 3000 = the grader's run 0
@@ -15,27 +15,27 @@ OURS = os.path.dirname(HERE)
 TEACH = os.path.join(os.path.dirname(OURS), "teachers_stage2")
 sys.path[:0] = [TEACH, OURS]
 import fleet, engine, campus  # noqa: E402
-import team09_router, team09_scheduler  # noqa: E402
+import team09, team09_b  # noqa: E402
 
 
 def run(size, seed, rng_seed, budget):
     day = fleet.make_day(seed, size, "static")
     dref = [day.data]
-    R = engine.Router(dref, team09_router.solve, day.router_budget)
+    R = engine.Router(dref, team09.solve, day.router_budget)
     ctx = engine.Context(day, R, random.Random(rng_seed), engine.Log(), dref)
-    team09_scheduler.SCHEDULE_ITERS_PER_ORDER = int(6000 * budget)
+    team09_b.SCHEDULE_ITERS_PER_ORDER = int(6000 * budget)
     ctx._deadline = time.process_time() + 30.0 * budget
     t0 = time.process_time()
-    plan = team09_scheduler.schedule(ctx.day, ctx)
+    plan = team09_b.schedule(ctx.day, ctx)
     secs = time.process_time() - t0
     res = ctx.simulate(plan)
 
     # our estimate for the same plan
-    ev = team09_scheduler.Evaluator(ctx, ctx.day)
+    ev = team09_b.Evaluator(ctx, ctx.day)
     orders = {o.id: o for o in ctx.day.orders}
     est = {}
     est_late = est_work = 0.0
-    seqs = team09_scheduler._PREV["seqs"]
+    seqs = team09_b._PREV["seqs"]
     for r in day.robots:
         now = (r.start, r.battery, 0)
         for oid in seqs.get(r.id, []):
