@@ -5,7 +5,7 @@
 | `team09_b.py` | our scheduler (simulated annealing over each robot's order list) – the submission file; since 16.12 B12 + B6 + B5 + B8 + B4 (CHATLOG_1 B31) |
 | `team09.py` | our part A router (stage 1 solution + returns `None` when there is no route, so part B sees "no route", not an invalid plan); since 15.12 the fast version of plan B12 (map kept across requests, exact "relaxed" A* guess – same routes, ~4x faster) |
 | `DESIGN.md` | source of the design document (handed in as `docs/stage2/submission/DESIGN.pdf`): the results and the 7 questions (3 pages); changes made because of a problem point to bug-hunt part 2 [a]-[i] |
-| `archive/CHATLOG_1.md` | chat log 1 (was `TEST_LOG.md`): the old log by date, entries B1-B31 (closed 16.12) |
+| `docs/logs/CHATLOG_1.md` | chat log 1 (was `archive/TEST_LOG.md`, moved to `docs/logs/` on 19.12): the old log by date, entries B1-B31 (closed 16.12) |
 | `TEST_LOG_BY_THEME.md` | **the log:** every test by theme, with every decision and its reason; every finished version and the removed files in section 10 |
 | `BUG_HUNT.md`, `faulty_scheduler_fixed.py` | the bugs we found in the course's `faulty_scheduler.py`, and the fixed file |
 | `TEST_LOG.md` | source of the test log (handed in as `docs/stage2/submission/TEST_LOG.pdf`) |
@@ -29,7 +29,7 @@
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
 | `tools/router_check.py` | test tool: the old router against ours on 2,500 random routes |
-| `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `archive/CHATLOG_1.md` B16. Reset 15.12: old data summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md), new runs one day at a time (B30) |
+| `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `docs/logs/CHATLOG_1.md` B16. Reset 15.12: old data summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md), new runs one day at a time (B30) |
 | `../backups/base/`, `../backups/b12/` | deleted 18.12 (in git commit 92c1fea): the version before 15.12, and the same with the fast router only |
 | `../backups/b12_b6/` | backup: B12 + B6, the version before 16.12; also `team09_b_b5_b8_static.py` (B5 + B8 on static days only) |
 | `../experiments/make_plan_files.py` | writes the two test files `../backups/b12_b6/team09_b_b5_b8_static.py` and `../experiments/b15/team09_b_b5_b8_b4_b15.py`; change a plan here, not in the files |

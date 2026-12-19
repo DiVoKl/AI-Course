@@ -14,5 +14,6 @@ Start with the [project README](../README.md).
 | [`stage2/our_stage2/TEST_LOG_BY_THEME.md`](stage2/our_stage2/TEST_LOG_BY_THEME.md) | the test log: every decision, with its reason |
 | [`stage2/rejected/README.md`](stage2/rejected/README.md) | versions we tested and did not accept |
 | [`SUMMARY_before_reset.md`](SUMMARY_before_reset.md) | the test bench results before 15.12 (4,678 runs) |
+| [`logs/`](logs/) | chat logs of our work sessions: [`CHATLOG_2.md`](logs/CHATLOG_2.md) (19.12); [`CHATLOG_1.md`](logs/CHATLOG_1.md) (5-16.12, entries B1-B31) |
 
 `docs/` has the same folders as the project. Code, raw measurements and results are in `stage1/` and `stage2/`.

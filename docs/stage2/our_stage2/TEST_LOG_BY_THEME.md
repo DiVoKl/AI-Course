@@ -1,6 +1,6 @@
 # Team 09 – part B test log, by theme
 
-The same information as [`archive/CHATLOG_1.md`](archive/CHATLOG_1.md) (entries B1-B31, in date order), grouped by theme. **Since 16.12 this is the only
+The same information as [`docs/logs/CHATLOG_1.md`](../../logs/CHATLOG_1.md) (entries B1-B31, in date order), grouped by theme. **Since 16.12 this is the only
 log we add to.** Every decision
 keeps its reason, calculation and result. Repeats are removed, and numbers replaced by a later run are dropped unless a
 decision rested on them. The old log is kept in the archive.
@@ -11,9 +11,9 @@ decision rested on them. The old log is kept in the archive.
 [10 Versions](#10-every-finished-version-and-the-files-removed)
 
 **How to read it**
-- **[log B7]** = the entry in `archive/CHATLOG_1.md`. **plan B6** = the name of an idea. They are different numberings:
+- **[log B7]** = the entry in `docs/logs/CHATLOG_1.md`. **plan B6** = the name of an idea. They are different numberings:
   log B6 is the waiting penalty, plan B6 is the availability cost.
-- **[chat]** = from the work conversation of 14-16.12, not written in `archive/CHATLOG_1.md`.
+- **[chat]** = from the work conversation of 14-16.12, not written in `docs/logs/CHATLOG_1.md`.
 - **Old plan names:** until 15.12 the A plans were called F (F1 = A1 ... F6 = A6, F0 = the test bench) and the B plans U
   (U1 = B1, U5 = B5, U8 = B8, U12 = B12). Numbers B7, B9, B10 and B11 were never used, so no plan is missing there.
 - **Baseline** = the lecturer's `baseline_b.py` with our router. **Best known** = `reference_b.json`.
@@ -800,7 +800,7 @@ Share on hidden static days, each day run alone:
   [`docs/stage2/our_stage2/DECISIONS.md`](DECISIONS.md).
 
 ### 7.3 The three versions again, on another PC
-*Date: 16.12. Not in `archive/CHATLOG_1.md`*
+*Date: 16.12. Not in `docs/logs/CHATLOG_1.md`*
 
 - **Why:** to compare the versions on one machine, with more hidden-size days (37 instead of 17).
 - **How:** 140 days (public 1-3 and 8001-8100; hidden-size 1-5, 77, 78 and 8001-8030), static and dynamic, one day at a time.
