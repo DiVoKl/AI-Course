@@ -6,8 +6,8 @@ but before each try it generates the day in a separate process with a time limit
 forever when the campus has fewer than two "serviceable" buildings at least 200 m apart (found on break_it try 51,
 seed 8051: battery 40, 5% chargers -> only 6 serviceable buildings, no pair >= 200 m apart), so break_it_b hangs.
 
-  python tools/break_safe.py team09_b.py --tries 60 --start-seed 8000 --from-try 51
-  python tools/break_safe.py team09_b.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30}}'
+  python tools/break_safe.py team09_scheduler.py --tries 60 --start-seed 8000 --from-try 51
+  python tools/break_safe.py team09_scheduler.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30}}'
 """
 import argparse, json, multiprocessing as mp, os, random, sys
 

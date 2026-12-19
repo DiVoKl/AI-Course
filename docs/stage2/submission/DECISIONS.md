@@ -1,7 +1,7 @@
 # Every decision in our solution, and why
 
 *Written 18.12.2026 for the design document and the defence. Every number comes from our test log,
-[`TEST_LOG_BY_THEME.md`](../stage2/our_stage2/TEST_LOG_BY_THEME.md), where the full tables and commands are.*
+[`TEST_LOG_BY_THEME.md`](../our_stage2/TEST_LOG_BY_THEME.md), where the full tables and commands are.*
 
 **How to read the numbers:** "cost" is the grader's cost (lower is better). A loss is a day where we cost more than 10% above
 the lecturer's plan. All 140 test days together: the lecturer's plan costs 6,851,422, ours 2,482,880 (64% less).
@@ -18,7 +18,7 @@ the exact best plan (the oracle) on 9 of 10 tiny days.
 **Simulated annealing**
 The search makes small random changes to the lists and keeps better ones, and early on sometimes worse ones, so it can escape
 a dead end. It starts from a greedy plan (orders by deadline, each to the cheapest robot) and runs 4 times from different
-random numbers. Against the lecturer's plan it is 64% cheaper over all 140 days, and it beats it on 266 of 280 day runs.
+random numbers. Against the lecturer's plan it is 64% cheaper over all 140 days, and it is cheaper on 277 of 280 day runs.
 
 **Fast estimate**
 During the search a plan is scored by our own fast calculation, not by the course simulator. The simulator is exact but far
@@ -27,7 +27,7 @@ too slow to call thousands of times per second. The estimate only guides the sea
 **Simulator decides**
 At the end every plan found is turned into three versions (with the charger margin, without it, and charging only what each
 order needs), and the course simulator picks the cheapest. Our estimate and the real cost sometimes disagree, so the real
-cost should decide. It made static days 3.0% cheaper (losses 2 -> 0) and dynamic days 5.0% cheaper (losses 8 -> 4).
+cost should decide. It made static days 3.0% cheaper (days more than 10% worse than the lecturer's: 2 -> 0) and dynamic days 5.0% cheaper (8 -> 4).
 
 **List-end swap** *(static days only)*
 A move that swaps the ends of two robots' lists. On tiny day 5 the better plan needed exactly this change, and moving one
@@ -66,12 +66,12 @@ the 5 s allowed.
 **Waiting penalty**
 Each second a robot would wait at a pickup for the order's release costs 0.05. Waiting looks free, but a waiting robot is
 locked into its task and cannot take an urgent new order: one robot stood 68 minutes at a pickup. Without the penalty dynamic
-days cost 56% more with 15 losses; 0.05 was the best of five values on 100 days (2.9% better than 0.1).
+days cost 56% more, with 15 days more than 10% worse than the lecturer's; 0.05 was the best of five values on 100 days (2.9% better than 0.1).
 
 **Busy price**
 A plan pays a small price for every robot that stays busy, equal to the chance that a new order arrives meanwhile times the
 measured lateness of such an order (680). In 89% of arrivals no robot was free, so new orders waited. Together with the
-fast router it made public dynamic days 1.9% cheaper, with 3 losses instead of 4.
+fast router it made public dynamic days 1.9% cheaper, with 3 days more than 10% worse than the lecturer's instead of 4.
 
 **Third restart**
 `replan()` runs the search 3 times instead of 2. The faster router left enough time for one more run. The longest
@@ -118,6 +118,6 @@ only 50%, because a 2x slower computer then gave 63-75%.
 | More search at the start of a dynamic day | the first event replans everything | +0.3% |
 | Breaking up and rebuilding parts of the plan | one such move costs about 40 normal moves | +3.0% |
 | Moving idle robots towards likely orders | almost no robot is idle when an order arrives | 89% of arrivals: no idle robot |
-| Avoiding tight charging, for a charger that disappears | helps only on that event, normal days get worse | +4.5%, losses 2 -> 6 |
+| Avoiding tight charging, for a charger that disappears | helps only on that event, normal days get worse | +4.5%, days worse than the lecturer's 3 -> 8 |
 | Dropping very late orders to lower the cost | customers would never get their parcels | about 5% cheaper on one day |
 | Running the simulator inside the search | far too slow | – |

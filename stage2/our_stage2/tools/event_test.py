@@ -13,7 +13,7 @@ Scenarios (all on top of the day's own events):
   slow_charge  - world_change: charge_time doubles (code must read numbers from ctx, not hard-code them)
   small_battery- world_change: capacity drops to 70% (robots above it keep their charge; new charging stops lower)
 
-  python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios all
+  python tools/event_test.py team09_scheduler.py --seeds 1 2 3 --scenarios all
   python tools/event_test.py ../teachers_stage2/baseline_b.py --seeds 1 --scenarios no_charger
 """
 import argparse, copy, importlib.util, json, os, random, sys, time
@@ -160,7 +160,7 @@ def scenario(name, base_day, base_logs, t_change):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("team_file")
-    ap.add_argument("--router", default=os.path.join(OURS, "team09.py"))
+    ap.add_argument("--router", default=os.path.join(OURS, "team09_router.py"))
     ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--size", default="public")
     ap.add_argument("--mode", default="dynamic")

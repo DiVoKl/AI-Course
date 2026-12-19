@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tune_dynamic.py - try values of a team09_b constant on many dynamic days, in parallel (test code).
+"""tune_dynamic.py - try values of a team09_scheduler constant on many dynamic days, in parallel (test code).
 
   python tools/tune_dynamic.py --name WAIT_PENALTY --values 0 0.05 0.1 0.2 0.5
 Every run uses the grader's rng seed for run 0 (seed*1000), the 30 s / 5 s CPU limits, and the day's own events.
@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import event_test as T  # noqa: E402
 
 DAYS = [("public", s) for s in (1, 2, 3, 4, 5, 1009)] + [("hidden", s) for s in (1, 2, 3, 4, 5, 77, 78)]
-ROUTER = os.path.join(T.OURS, "team09.py")
+ROUTER = os.path.join(T.OURS, "team09_router.py")
 
 
 def job(args):
@@ -24,7 +24,7 @@ def job(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--team", default="team09_b.py")
+    ap.add_argument("--team", default="team09_scheduler.py")
     ap.add_argument("--name", default="WAIT_PENALTY")
     ap.add_argument("--values", type=float, nargs="+", default=[0.0])
     ap.add_argument("--procs", type=int, default=8)
