@@ -1,4 +1,4 @@
-"""Router check: the old router (backups/base/team09.py) against ours (our_stage2/team09_router.py) on the same random requests.
+"""Router check: the old router (backups/base/team09.py) against ours (our_stage2/team09.py) on the same random requests.
 Same times and same no-route answers expected. Test code.  py tools/router_check.py"""
 import importlib.util, os, random, sys, time
 S2 = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -6,8 +6,8 @@ sys.path.insert(0, os.path.join(S2, "teachers_stage2"))
 import fleet, engine
 def load(p, name):
     spec = importlib.util.spec_from_file_location(name, p); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
-old = load(os.path.join(S2, "backups", "base", "team09_router.py"), "router_old")
-new = load(os.path.join(S2, "our_stage2", "team09_router.py"), "router_b12")
+old = load(os.path.join(S2, "backups", "base", "team09.py"), "router_old")
+new = load(os.path.join(S2, "our_stage2", "team09.py"), "router_b12")
 tot = {"n": 0, "same_time": 0, "diff_time": 0, "both_none": 0, "none_mismatch": 0, "diff_energy": 0, "t_old": 0.0, "t_new": 0.0}
 for size, seed in [("public", 1), ("public", 2), ("public", 3), ("hidden", 3), ("hidden", 78)]:
     day = fleet.make_day(seed, size, "static")

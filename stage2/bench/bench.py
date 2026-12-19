@@ -5,7 +5,7 @@ bench.py - test bench for part B, with an SQLite database (for our own checking,
 No scheduling logic here: it only calls the course's grader (grader_b.run_once + validate_b.check), stores what comes
 back in results.db, and compares versions with each other and with the lecturer's baseline.
 
-  py bench.py run ../our_stage2/team09_scheduler.py --tag current --repeat 2     # 100 dynamic days x 2 repeats
+  py bench.py run ../our_stage2/team09_b.py --tag current --repeat 2     # 100 dynamic days x 2 repeats
   py bench.py run copy_f1.py --tag f1 --repeat 2
   py bench.py report f1 --vs current                                     # verdict: real gain or noise?
   py bench.py report current                                              # one version vs the lecturer
@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 HERE = os.path.dirname(os.path.abspath(__file__))
 STAGE2 = os.path.dirname(HERE)
 TEACH = os.path.join(STAGE2, "teachers_stage2")
-ROUTER = os.path.join(STAGE2, "our_stage2", "team09_router.py")
+ROUTER = os.path.join(STAGE2, "our_stage2", "team09.py")
 LECTURER = os.path.join(TEACH, "baseline_b.py")
 DB = os.path.join(HERE, "results.db")
 ENV_FILES = ["campus.py", "fleet.py", "engine.py", "validate_b.py", "grader_b.py", "baseline_b.py"]
@@ -373,7 +373,7 @@ def main():
     r.add_argument("--jobs", type=int, default=4)
     r.add_argument("--notes", default=None)
     r.add_argument("--size", choices=["public", "hidden"], default="public", help="hidden = like the grading days")
-    r.add_argument("--router", default=None, help="part A router file to drive with (default: our_stage2/team09_router.py)")
+    r.add_argument("--router", default=None, help="part A router file to drive with (default: our_stage2/team09.py)")
     p = sub.add_parser("report", help="compare a version with the lecturer (and with --vs)")
     p.add_argument("tag")
     p.add_argument("--vs", default=None)

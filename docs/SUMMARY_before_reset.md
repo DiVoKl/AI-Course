@@ -9,9 +9,9 @@ Current solution = A4 + WAIT_PENALTY 0.05 (static reference: tag `static_only`, 
 
 | tag | what | days | runs/day | vs current | W / T / L vs lecturer | schedule() max | replan() max |
 |---|---|---|---|---|---|---|---|
-| `old` | team09_scheduler.py before the static upgrade (commit 00fde7e) | 100 | 1 | +3.1% | 87 / 11 / 2 | 22.3 | 0.00 |
+| `old` | team09_b.py before the static upgrade (commit 00fde7e) | 100 | 1 | +3.1% | 87 / 11 / 2 | 22.3 | 0.00 |
 | `v3b` | test copy: no-margin variant on both modes | 100 | 1 | -0.1% | 87 / 13 / 0 | 25.2 | 0.00 |
-| `static_only` | team09_scheduler.py with the static upgrade only (before A4) | 100 | 2 | +0.0% | 88 / 12 / 0 | 22.8 | 0.00 |
+| `static_only` | team09_b.py with the static upgrade only (before A4) | 100 | 2 | +0.0% | 88 / 12 / 0 | 22.8 | 0.00 |
 | `a1` | A1: future-order scorer, dynamic only | 20 | 1 | +2.6% | 18 / 2 / 0 | 25.0 | 0.00 |
 | `b12` | plan B12: campus map + relaxed A* guess in the router, higher-battery route reuse | 100 | 1 | -0.3% | 88 / 12 / 0 | 17.5 | 0.00 |
 | `b14` | plan B14: ruin-and-recreate move (1%) on the current solution | 100 | 1 | -0.2% | 89 / 11 / 0 | 25.1 | 0.00 |
@@ -23,9 +23,9 @@ Lecturer total on these days: 786467 (100 days).
 
 | tag | what | days | runs/day | vs current | W / T / L vs lecturer | schedule() max | replan() max |
 |---|---|---|---|---|---|---|---|
-| `old` | team09_scheduler.py before the static upgrade (commit 00fde7e) | 100 | 1 | +8.2% | 88 / 6 / 6 | 12.7 | 3.02 |
+| `old` | team09_b.py before the static upgrade (commit 00fde7e) | 100 | 1 | +8.2% | 88 / 6 / 6 | 12.7 | 3.02 |
 | `v3b` | test copy: no-margin variant on both modes | 100 | 1 | +1.5% | 89 / 7 / 4 | 15.0 | 3.08 |
-| `static_only` | team09_scheduler.py with the static upgrade only (before A4) | 100 | 2 | +8.4% | 86 / 6 / 8 | 12.0 | 3.01 |
+| `static_only` | team09_b.py with the static upgrade only (before A4) | 100 | 2 | +8.4% | 86 / 6 / 8 | 12.0 | 3.01 |
 | `a1` | A1: future-order scorer, dynamic only | 100 | 2 | +11.9% | 87 / 4 / 9 | 24.7 | 5.36 |
 | `a1b` | A1 fixed: time stop, 2-SE switch rule, drop unfittable scenarios, real pairs, scenarios by time | 100 | 1 | +9.0% | 89 / 4 / 7 | 22.4 | 3.98 |
 | `testrun` | testrun 1: A4 (no-margin candidates on dynamic) judged by A1-fixed | 100 | 1 | +4.1% | 92 / 4 / 4 | 27.2 | 3.99 |
@@ -61,7 +61,7 @@ Lecturer total on these days: 2835651 (100 days).
 
 | tag | what | days | runs/day | vs current | W / T / L vs lecturer | schedule() max | replan() max |
 |---|---|---|---|---|---|---|---|
-| `old` | team09_scheduler.py before the static upgrade (commit 00fde7e) | 10 | 1 | +9.8% | 8 / 2 / 0 | 25.4 | 0.00 |
+| `old` | team09_b.py before the static upgrade (commit 00fde7e) | 10 | 1 | +9.8% | 8 / 2 / 0 | 25.4 | 0.00 |
 | `current` | solution with A4 | 10 | 1 | +0.0% | 10 / 0 / 0 | 25.4 | 0.00 |
 | `b12` | plan B12: campus map + relaxed A* guess in the router, higher-battery route reuse | 10 | 1 | -34.5% | 10 / 0 / 0 | 25.3 | 0.00 |
 | `b14` | plan B14: ruin-and-recreate move (1%) on the current solution | 10 | 1 | +3.5% | 9 / 1 / 0 | 26.1 | 0.00 |
@@ -73,7 +73,7 @@ Lecturer total on these days: 177465 (10 days).
 
 | tag | what | days | runs/day | vs current | W / T / L vs lecturer | schedule() max | replan() max |
 |---|---|---|---|---|---|---|---|
-| `old` | team09_scheduler.py before the static upgrade (commit 00fde7e) | 10 | 1 | +2.7% | 10 / 0 / 0 | 24.7 | 3.06 |
+| `old` | team09_b.py before the static upgrade (commit 00fde7e) | 10 | 1 | +2.7% | 10 / 0 / 0 | 24.7 | 3.06 |
 | `current` | solution with A4 | 10 | 1 | -2.1% | 10 / 0 / 0 | 23.5 | 3.12 |
 | `a6_wp005` | A6: WAIT_PENALTY = 0.05 | 30 | 1 | +0.0% | 29 / 1 / 0 | 24.3 | 3.12 |
 | `a6_wp010` | A6: WAIT_PENALTY = 0.1 (hidden check) | 30 | 1 | +1.4% | 29 / 1 / 0 | 24.3 | 3.11 |
@@ -88,7 +88,7 @@ Lecturer total on these days: 1939474 (30 days).
 
 ## Kept after the reset
 
-- current solution: `our_stage2/team09_scheduler.py` + `our_stage2/team09_router.py`
+- current solution: `our_stage2/team09_b.py` + `our_stage2/team09.py`
 - candidate B12 + B6: `backups/b12_b6/` (public dynamic -1.9%, hidden static -34.5% with 4 days at a time,
   hidden dynamic 30 days -0.9%, contract 102% each day alone)
 - everything else: `rejected/` (see its README) and `our_stage2/archive/CHATLOG_1.md` B13-B29

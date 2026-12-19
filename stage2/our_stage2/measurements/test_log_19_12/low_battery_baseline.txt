@@ -1,0 +1,30 @@
+team file baseline_b.py, robots drive with team09_router.py
+
+=== public day 1, static {"campus": {"cap": 30}}
+   cost 841.75     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 0.3 s | router: 6141 requests, 5216 cache hits, 904 solver runs, 285 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 1, dynamic {"campus": {"cap": 30}}
+   cost 8857.5     late orders 6   missed 0   stranded robots 0   charger queues 152 s
+   schedule() 0.1 s | router: 22708 requests, 21730 cache hits, 949 solver runs, 287 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 11 calls, max 0.03 s
+
+=== public day 2, static {"campus": {"cap": 30}}
+   cost 1138.0     late orders 1   missed 0   stranded robots 0   charger queues 676 s
+   schedule() 0.4 s | router: 5115 requests, 4330 cache hits, 768 solver runs, 329 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 2, dynamic {"campus": {"cap": 30}}
+   cost 13777.7    late orders 8   missed 0   stranded robots 0   charger queues 504 s
+   schedule() 0.2 s | router: 24311 requests, 23467 cache hits, 816 solver runs, 346 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 12 calls, max 0.03 s
+
+=== public day 3, static {"campus": {"cap": 30}}
+   cost 525.75     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 0.2 s | router: 5038 requests, 4362 cache hits, 660 solver runs, 284 'no route', 0 ERRORS | what-if simulations 1
+
+=== public day 3, dynamic {"campus": {"cap": 30}}
+   cost 543.25     late orders 0   missed 0   stranded robots 0   charger queues 56 s
+   schedule() 0.2 s | router: 12811 requests, 12061 cache hits, 725 solver runs, 321 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 7 calls, max 0.02 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/testlog/low_battery_baseline.json

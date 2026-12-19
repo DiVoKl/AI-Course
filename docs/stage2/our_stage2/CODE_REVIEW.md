@@ -84,7 +84,7 @@ public days 1-3. **Still open:** B2.3 (could change which plan wins on an imposs
 
 **Size:** about 707 -> 640 lines. B3.1 is the only change that makes the program noticeably faster.
 
-## C. The router `team09_router.py`
+## C. The router `team09.py`
 
 Short and clean (113 lines). One proposal: the comment at the top cites "TEST_LOG B30" and the stage 1 path; replace that
 with one plain sentence. No repeated code and no unused code found.
@@ -96,8 +96,8 @@ plans on 4,200 requests (7 days), the same speed, and the grader gives the same 
 
 | Item | Finding | Proposal |
 |---|---|---|
-| `stage2/backups/` | all 4 ran with 0 errors. `b12_b6/team09_router.py` is the same as our router | **done 18.12:** `base/` and `b12/` deleted (in git commit 92c1fea); `b12_b6/` kept |
-| `docs/stage2/our_stage2/README.md` line 33 | says `b12_b6/` holds `team09_scheduler_b5_b8_b4_b15.py`; it is in `stage2/experiments/b15/` | fix the line |
+| `stage2/backups/` | all 4 ran with 0 errors. `b12_b6/team09.py` is the same as our router | **done 18.12:** `base/` and `b12/` deleted (in git commit 92c1fea); `b12_b6/` kept |
+| `docs/stage2/our_stage2/README.md` line 33 | says `b12_b6/` holds `team09_b_b5_b8_b4_b15.py`; it is in `stage2/experiments/b15/` | fix the line |
 | `stage2/experiments/b16/` | rejected on 17.12, now saved in git | delete; the rejected list says where to find it |
 | `SUMMARY_before_reset.md` | still correct: the only record of the 4,678 runs before 15.12 | **done 18.12:** moved to `docs/`, the links in the logs and the README point there |
 | `measurements/` 5 loose files (`proto_*`, `baseline_*`) | raw runs behind the predictions of 05.12, but no document links to them | **done 18.12:** moved to `measurements/predictions_05_12/`, linked from `PREDICTIONS_NOTES.md` |
@@ -106,7 +106,7 @@ plans on 4,200 requests (7 days), the same speed, and the grader gives the same 
 
 ## E. What each function does
 
-### `team09_router.py` (router)
+### `team09.py` (router)
 
 | Function | What it does |
 |---|---|
@@ -116,7 +116,7 @@ plans on 4,200 requests (7 days), the same speed, and the grader gives the same 
 | `solve(world, start, goal, battery)` | A* over (building, battery): drive or charge one unit; returns the fastest list of actions, or None |
 | `h(u, b)` inside `solve` | The A* guess: the lower bound on the time left, from the three tables; never too high |
 
-### `team09_scheduler.py` (scheduler)
+### `team09_b.py` (scheduler)
 
 | Function | What it does |
 |---|---|

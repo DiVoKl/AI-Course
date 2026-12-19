@@ -1,0 +1,36 @@
+=== public day 1, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 345.95     
+   your oracle says the best cost is 323.40000000000003  -> your cost is x1.070 of it
+=== public day 2, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 251.05     
+   your oracle says the best cost is 223.75  -> your cost is x1.122 of it
+=== public day 3, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 344.85     
+   your oracle says the best cost is 337.95000000000005  -> your cost is x1.020 of it
+=== public day 4, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 360.7      
+   your oracle says the best cost is 352.3  -> your cost is x1.024 of it
+=== public day 5, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 355.8      
+   your oracle says the best cost is 354.35  -> your cost is x1.004 of it
+=== public day 6, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 281.55     
+   your oracle says the best cost is 281.55  -> your cost is x1.000 of it
+=== public day 7, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 271.8      
+   your oracle says the best cost is 267.3  -> your cost is x1.017 of it
+=== public day 8, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 340.2      
+   your oracle says the best cost is 327.8  -> your cost is x1.038 of it
+=== public day 9, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 308.1      
+   your oracle says the best cost is 308.1  -> your cost is x1.000 of it
+=== public day 10, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 267.15     
+   your oracle says the best cost is 252.0  -> your cost is x1.060 of it
+
+real	0m51.842s
+user	0m0.061s
+sys	0m0.123s
+
+[exited with code 0]

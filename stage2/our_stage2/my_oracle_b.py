@@ -1,7 +1,7 @@
 """
 my_oracle_b.py - team 9: oracle for TINY days (2 robots, 5 orders), built from oracle_b_template.py.
 
-    py ../teachers_stage2/grader_b.py team09_scheduler.py --tiny --seeds 1 2 3 4 5 --oracle my_oracle_b.py
+    py ../teachers_stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 --oracle my_oracle_b.py
 
 What it tries
   - EVERY permutation of the orders, cut at EVERY place into the robots' lists (5! x 6 = 720 splits for 2 robots).
@@ -18,7 +18,7 @@ What it assumes
      are counted only by ctx.simulate on the KEEP cheapest plans of each split.
   3. Every plan must keep the reserve: after a dropoff the robot can always reach a charger (as in the baseline).
 It does NOT use the charger margin of our scheduler (an extra safety rule that can only make plans dearer).
-It is written without the Evaluator/memo of team09_scheduler.py, so a bug there does not hide here.
+It is written without the Evaluator/memo of team09_b.py, so a bug there does not hide here.
 """
 import itertools
 

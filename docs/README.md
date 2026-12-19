@@ -5,7 +5,7 @@ Start with the [project README](../README.md).
 | document | what it is |
 |---|---|
 | [`CURRENT_PLAN.md`](CURRENT_PLAN.md) | what is left to do |
-| [`stage2/submission/`](stage2/submission/README.md) | the papers for the stage 2 submission: checklist, every decision explained, code review |
+| [`stage2/submission/`](stage2/submission/) | the four PDFs to hand in, nothing else; their sources and the checklist are in [`stage2/our_stage2/`](stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
 | [`VERSION_MAP.pdf`](VERSION_MAP.pdf) | every version on one page: what it was built on, and if we accepted it (17.12) |
 | [`stage1/our_stage1/DESIGN.md`](stage1/our_stage1/DESIGN.md) | design of our router |
 | [`stage1/`](stage1/) | also the break reports with teams 08 and 10 (PDF) |

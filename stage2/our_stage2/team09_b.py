@@ -1,5 +1,5 @@
 """
-team09_scheduler.py - team 9, part B: the fleet scheduler. The robots drive with team09_router.py (our part A router).
+team09_b.py - team 9, part B: the fleet scheduler. The robots drive with team09.py (our part A router).
 
 schedule() plans the day at its start; replan() plans the remaining orders again after every event.
 
@@ -29,7 +29,7 @@ Why each part is there, and what it gained: the design document and the bug-hunt
 import heapq
 import math
 
-PART_A_FILE = "team09_router.py"
+PART_A_FILE = "team09.py"
 PROMISE = 0.9                       # share of the way from the baseline to the best known cost (hidden static days)
 CONTRACT = {"improve": PROMISE}
 

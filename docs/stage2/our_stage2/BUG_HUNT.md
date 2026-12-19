@@ -1,6 +1,6 @@
 # Bug hunt – `faulty_scheduler.py` (team 09)
 
-Commands run in the course's student package; the robots drive with our router `team09_router.py`.
+Commands run in the course's student package; the robots drive with our router `team09.py`.
 
 ## 1. How we searched
 
@@ -8,8 +8,8 @@ We ran the faulty scheduler on every day we had a baseline for, both modes, and 
 same day – before opening the code:
 
 ```
-py grader_b.py faulty_scheduler.py --router team09_router.py --seeds 1 2 3 4 5 1009
-py grader_b.py faulty_scheduler.py --router team09_router.py --size hidden --seeds 1 2 3 77 78
+py grader_b.py faulty_scheduler.py --router team09.py --seeds 1 2 3 4 5 1009
+py grader_b.py faulty_scheduler.py --router team09.py --size hidden --seeds 1 2 3 77 78
 ```
 
 | day | faulty | baseline | missed |
@@ -37,7 +37,7 @@ orders on 4 days; on some days (public 4, hidden 3) the result is identical to t
 **Public day 1, static** (0 missed, 0 stranded – and still 80,393 vs 4,687):
 
 ```
-py grader_b.py faulty_scheduler.py --router team09_router.py --seeds 1 --mode static --show
+py grader_b.py faulty_scheduler.py --router team09.py --seeds 1 --mode static --show
 ```
 
 ## 3. The symptom
@@ -85,8 +85,8 @@ Chain from the line to the symptom:
 `faulty_scheduler_fixed.py`: `reserve()` asks the router for the real energy to the nearest charger (as the baseline).
 
 ```
-py grader_b.py faulty_scheduler_fixed.py --router team09_router.py --seeds 1 2 3 4 5 1009
-py grader_b.py faulty_scheduler_fixed.py --router team09_router.py --size hidden --seeds 1 2 3 77 78
+py grader_b.py faulty_scheduler_fixed.py --router team09.py --seeds 1 2 3 4 5 1009
+py grader_b.py faulty_scheduler_fixed.py --router team09.py --size hidden --seeds 1 2 3 77 78
 ```
 
 | day (static / dynamic) | faulty | fixed |
@@ -200,6 +200,8 @@ public dynamic days.
 | very few chargers (5%) | costs more: extra charging stops |
 
 **Conclusion:** adopted; the cost on normal days is noise, the extra cost appears only with very few chargers.
+It does not cover a charging stop the router adds inside a leg: with the busiest charger removed during the day, 19 robots
+were still stranded in 24 runs, 4 of the 6 traced ones by such a stop (test log, section 4).
 
 ## [h] Final choice with and without the margin
 

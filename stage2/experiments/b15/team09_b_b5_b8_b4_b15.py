@@ -1,5 +1,5 @@
 """
-team09_scheduler.py - team 9, part B (final solution, built from proto_b.py).
+team09_b.py - team 9, part B (final solution, built from proto_b.py).
 
 What changed compared with proto_b.py (see the review for the reasons):
   1. FAST EVALUATION. try_order() is split in two:
@@ -32,7 +32,7 @@ What changed compared with proto_b.py (see the review for the reasons):
  10. SLOW-MACHINE SAFETY. Each restart gets a fair share of the remaining time, and its temperature follows the
      larger of iteration progress and time progress. Same results on a fast machine; on a 2x slower one every
      restart still runs and cools down (before: the last restarts were skipped and the cut one stopped "hot").
- 11. FAST ROUTER + ROUTE REUSE (plan B12, adopted 15.12). team09_router.py keeps the campus map across requests and uses
+ 11. FAST ROUTER + ROUTE REUSE (plan B12, adopted 15.12). team09.py keeps the campus map across requests and uses
      the exact "relaxed" A* guess (4.2x faster, same routes); _route() reuses a leg computed at a higher battery
      when it has no charging stop and fits. Same answers, more search in the same time.
  12. AVAILABILITY COST (plan B6, dynamic days only, adopted 15.12). Each robot pays AVAIL_P x 680 x
@@ -42,7 +42,7 @@ What changed compared with proto_b.py (see the review for the reasons):
 import heapq
 import math
 
-PART_A_FILE = "team09_router.py"
+PART_A_FILE = "team09.py"
 CONTRACT = {"improve": 0.5}
 
 INF = float("inf")
@@ -73,7 +73,7 @@ _PREV = {"seqs": None}              # last plan's order lists, used to warm-star
 
 # ---------------------------------------------------------------------------------- plans under test (16.12)
 # TEST COPY, not the submitted file. Made by experiments/make_plan_files.py: change the plans there, not here.
-# With all four switches off this file plans exactly like backups/b12_b6/team09_scheduler.py.
+# With all four switches off this file plans exactly like backups/b12_b6/team09_b.py.
 PLAN_B4 = True      # re-tune: 3 restarts in replan() instead of 2, with the same number of steps per restart
 PLAN_B5 = True      # partial charging: a charging stop may also charge only what the order needs + the reserve
 PLAN_B8 = True      # charger queues: the search counts the lateness caused by waiting at a busy charger

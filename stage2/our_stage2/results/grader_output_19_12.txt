@@ -1,0 +1,165 @@
+##### PUBLIC 1-3 + predictions
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static
+   cost 1977.85    late orders 3   missed 0   stranded robots 0   charger queues 495 s
+   schedule() 11.3 s | router: 55687 requests, 52889 cache hits, 2793 solver runs, 488 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 4686.65 -> yours is 58% lower | best known 2070.4 | you got 103% of the way from the baseline to the best known
+     replay written to replay_team09_b_public_1_static.html
+
+=== public day 1, dynamic
+   cost 7018.9     late orders 5   missed 0   stranded robots 0   charger queues 155 s
+   schedule() 3.1 s | router: 107672 requests, 105467 cache hits, 2189 solver runs, 392 'no route', 0 ERRORS | what-if simulations 120
+   replan(): 9 calls, max 1.59 s
+   baseline cost 13200.15 -> yours is 47% lower
+     replay written to replay_team09_b_public_1_dynamic.html
+
+=== public day 2, static
+   cost 2312.9     late orders 3   missed 0   stranded robots 0   charger queues 71 s
+   schedule() 9.1 s | router: 68344 requests, 64997 cache hits, 3336 solver runs, 637 'no route', 0 ERRORS | what-if simulations 9
+   baseline cost 8557.95 -> yours is 73% lower | best known 2495.3 | you got 103% of the way from the baseline to the best known
+     replay written to replay_team09_b_public_2_static.html
+
+=== public day 2, dynamic
+   cost 11551.45   late orders 8   missed 0   stranded robots 0   charger queues 173 s
+   schedule() 2.8 s | router: 98301 requests, 95951 cache hits, 2321 solver runs, 412 'no route', 0 ERRORS | what-if simulations 78
+   replan(): 10 calls, max 0.72 s
+   baseline cost 33072.0 -> yours is 65% lower
+     replay written to replay_team09_b_public_2_dynamic.html
+
+=== public day 3, static
+   cost 939.6      late orders 0   missed 0   stranded robots 0   charger queues 36 s
+   schedule() 14.1 s | router: 59616 requests, 56703 cache hits, 2901 solver runs, 531 'no route', 0 ERRORS | what-if simulations 18
+   baseline cost 2644.65 -> yours is 64% lower | best known 976.4 | you got 102% of the way from the baseline to the best known
+     replay written to replay_team09_b_public_3_static.html
+
+=== public day 3, dynamic
+   cost 8536.6     late orders 6   missed 0   stranded robots 0   charger queues 282 s
+   schedule() 2.6 s | router: 46984 requests, 45118 cache hits, 1844 solver runs, 333 'no route', 0 ERRORS | what-if simulations 93
+   replan(): 10 calls, max 0.62 s
+   baseline cost 55307.5 -> yours is 85% lower
+     replay written to replay_team09_b_public_3_dynamic.html
+
+=== contract: you promise to get at least 90% of the way from the baseline to the best known (static days)
+    on these 3 days together you got 103%  ->  MET
+
+=== predictions vs measurements (cost)
+  1:static: predicted 2200, measured 1978  (measured/predicted = 0.90) within 30%
+  1:dynamic: predicted 13000, measured 7019  (measured/predicted = 0.54) OFF by more than 30% - explain in the report
+  2:static: predicted 2500, measured 2313  (measured/predicted = 0.93) within 30%
+  2:dynamic: predicted 13000, measured 11551  (measured/predicted = 0.89) within 30%
+  3:static: predicted 1000, measured 940  (measured/predicted = 0.94) within 30%
+  3:dynamic: predicted 27000, measured 8537  (measured/predicted = 0.32) OFF by more than 30% - explain in the report
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/official_19_12b/results_team09_b_public.json
+##### PERSONAL 1009
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1009, static
+   cost 707.5      late orders 0   missed 0   stranded robots 0   charger queues 301 s
+   schedule() 10.8 s | router: 46150 requests, 42661 cache hits, 3477 solver runs, 847 'no route', 0 ERRORS | what-if simulations 9
+   baseline cost 828.45 -> yours is 15% lower | best known 707.5 | you got 100% of the way from the baseline to the best known
+
+=== public day 1009, dynamic
+   cost 3411.4     late orders 6   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 3.9 s | router: 136881 requests, 133764 cache hits, 3093 solver runs, 777 'no route', 0 ERRORS | what-if simulations 132
+   replan(): 9 calls, max 2.19 s
+   baseline cost 39070.15 -> yours is 91% lower
+
+=== contract: you promise to get at least 90% of the way from the baseline to the best known (static days)
+    on this day you got 100%  ->  MET
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/official_19_12b/results_team09_b_personal_1009.json
+##### HIDDEN STATIC
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, static
+   cost 2013.65    late orders 0   missed 0   stranded robots 0   charger queues 790 s
+   schedule() 25.4 s | router: 283962 requests, 276794 cache hits, 7148 solver runs, 1579 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 5658.3 -> yours is 64% lower | best known 2031.2 | you got 100% of the way from the baseline to the best known
+
+=== hidden day 2, static
+   cost 16805.35   late orders 16  missed 0   stranded robots 0   charger queues 791 s
+   schedule() 25.4 s | router: 298432 requests, 291483 cache hits, 6930 solver runs, 1630 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 41024.3 -> yours is 59% lower | best known 18621.05 | you got 108% of the way from the baseline to the best known
+
+=== hidden day 3, static
+   cost 1918.9     late orders 0   missed 0   stranded robots 0   charger queues 1548 s
+   schedule() 25.3 s | router: 282290 requests, 274663 cache hits, 7610 solver runs, 1949 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 3759.8 -> yours is 49% lower | best known 1869.15 | you got 97% of the way from the baseline to the best known
+
+=== hidden day 4, static
+   cost 1905.35    late orders 0   missed 0   stranded robots 0   charger queues 1025 s
+   schedule() 25.3 s | router: 270819 requests, 263761 cache hits, 7040 solver runs, 1602 'no route', 0 ERRORS | what-if simulations 18
+   baseline cost 6552.6 -> yours is 71% lower | best known 1855.35 | you got 99% of the way from the baseline to the best known
+
+=== hidden day 5, static
+   cost 10697.9    late orders 10  missed 0   stranded robots 0   charger queues 704 s
+   schedule() 25.3 s | router: 276900 requests, 270427 cache hits, 6458 solver runs, 1433 'no route', 0 ERRORS | what-if simulations 18
+   baseline cost 29048.0 -> yours is 63% lower | best known 13026.2 | you got 114% of the way from the baseline to the best known
+
+=== hidden day 77, static
+   cost 6289.5     late orders 9   missed 0   stranded robots 0   charger queues 1384 s
+   schedule() 25.3 s | router: 283796 requests, 277313 cache hits, 6464 solver runs, 1317 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 14547.3 -> yours is 57% lower | best known 6790.0 | you got 106% of the way from the baseline to the best known
+
+=== hidden day 78, static
+   cost 3277.8     late orders 4   missed 0   stranded robots 0   charger queues 334 s
+   schedule() 25.3 s | router: 320728 requests, 312344 cache hits, 8357 solver runs, 1870 'no route', 0 ERRORS | what-if simulations 21
+   baseline cost 16277.2 -> yours is 80% lower | best known 5238.3 | you got 118% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 90% of the way from the baseline to the best known (static days)
+    on these 7 days together you got 110%  ->  MET
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/official_19_12b/results_team09_b_hidden_static.json
+##### HIDDEN DYNAMIC
+team file team09_b.py, robots drive with team09.py
+
+=== hidden day 1, dynamic
+   cost 14532.3    late orders 16  missed 0   stranded robots 0   charger queues 715 s
+   schedule() 7.7 s | router: 752625 requests, 747382 cache hits, 5191 solver runs, 1223 'no route', 0 ERRORS | what-if simulations 297
+   replan(): 23 calls, max 3.12 s
+   baseline cost 41689.55 -> yours is 65% lower
+
+=== hidden day 2, dynamic
+   cost 41025.1    late orders 16  missed 0   stranded robots 0   charger queues 1131 s
+   schedule() 15.2 s | router: 1038630 requests, 1032882 cache hits, 5704 solver runs, 1384 'no route', 0 ERRORS | what-if simulations 261
+   replan(): 16 calls, max 3.16 s
+   baseline cost 86232.0 -> yours is 52% lower
+
+=== hidden day 3, dynamic
+   cost 11099.8    late orders 12  missed 0   stranded robots 0   charger queues 1348 s
+   schedule() 10.9 s | router: 800256 requests, 794335 cache hits, 5862 solver runs, 1489 'no route', 0 ERRORS | what-if simulations 348
+   replan(): 21 calls, max 3.14 s
+   baseline cost 11052.8 -> yours is 0% HIGHER
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/official_19_12b/results_team09_b_hidden_dynamic.json
+##### TINY + ORACLE
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 345.95     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.0 s | router: 3729 requests, 3319 cache hits, 407 solver runs, 69 'no route', 0 ERRORS | what-if simulations 9
+   your oracle says the best cost is 323.40000000000003  -> your cost is x1.070 of it
+
+=== public day 2, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 251.05     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 0.9 s | router: 4141 requests, 3626 cache hits, 510 solver runs, 62 'no route', 0 ERRORS | what-if simulations 3
+   your oracle says the best cost is 223.75  -> your cost is x1.122 of it
+
+=== public day 3, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 344.85     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.2 s | router: 3370 requests, 2849 cache hits, 519 solver runs, 38 'no route', 0 ERRORS | what-if simulations 6
+   your oracle says the best cost is 337.95000000000005  -> your cost is x1.020 of it
+
+=== public day 4, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 360.7      late orders 0   missed 0   stranded robots 0   charger queues 343 s
+   schedule() 1.2 s | router: 4446 requests, 3862 cache hits, 584 solver runs, 120 'no route', 0 ERRORS | what-if simulations 6
+   your oracle says the best cost is 352.3  -> your cost is x1.024 of it
+
+=== public day 5, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 355.8      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.0 s | router: 5350 requests, 4826 cache hits, 521 solver runs, 64 'no route', 0 ERRORS | what-if simulations 9
+   your oracle says the best cost is 354.35  -> your cost is x1.004 of it
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/414839878738/scratchpad/official_19_12b/results_team09_b_tiny_oracle.json
