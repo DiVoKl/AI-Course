@@ -23,7 +23,7 @@ Logs (exact grader output): [`stage2/our_stage2/measurements/predictions_05_12/`
 `proto_hidden77_static.txt` (prototype). Commands used:
 
 ```
-py grader_b.py ../ourstage/team09_b.py                                   # baseline, public days 1-3
+py grader_b.py ../ourstage/team09_scheduler.py                                   # baseline, public days 1-3
 py grader_b.py proto_b.py --mode static  --runs 3                        # prototype, spread
 py grader_b.py proto_b.py --mode dynamic --runs 3
 py grader_b.py proto_b.py --size hidden --mode static --seeds 77
@@ -56,5 +56,5 @@ py grader_b.py proto_b.py --size hidden --mode static --seeds 77
 ## Found on the way
 
 - Our Part A router returned `[]` for "no route" (Part A required it never return None). In Part B that counts as
-  an invalid plan: **215–295 router ERRORS per day**. Fixed in `stage2/ourstage/team09.py` by returning `None` for
+  an invalid plan: **215–295 router ERRORS per day**. Fixed in `stage2/ourstage/team09_router.py` by returning `None` for
   unreachable goals (`[]` stays for start == goal). After the fix: 0 ERRORS on every day.

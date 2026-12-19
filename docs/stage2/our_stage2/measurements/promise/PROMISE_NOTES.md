@@ -1,6 +1,6 @@
-# Step 8 – CONTRACT measurements
+# Promise (CONTRACT) measurements
 
-Commands (from `stage2/our_stage2/measurements/step8`):
+Commands (from `stage2/our_stage2/measurements/promise`):
 ```
 python ../../../teachers_stage2/grader_b.py ../../team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78 --runs 3
 python ../../../teachers_stage2/grader_b.py team09_b_slow_copy.py --router ../../team09.py --size hidden --mode static --seeds 1 2 3 4 5 77 78 --runs 3

@@ -12,17 +12,17 @@ A delivery-robot project in two stages:
 | stage 1 | handed in, break reports done |
 | stage 2 solution | final version since 16.12; promise 90% (`CONTRACT`), set 18.12 |
 | stage 2 grader results | run 18.12 on every graded kind of day: 0 errors, nothing missed or stranded, promise met (110% on the hidden days) |
-| stage 2 papers | in progress: [`docs/submission/`](docs/submission/README.md) lists what is handed in and its state |
+| stage 2 papers | in progress: [`docs/stage2/submission/`](docs/stage2/submission/README.md) lists what is handed in and its state |
 
 ## Where to start
 
 | you want | go to |
 |---|---|
 | the stage 1 solution | [`stage1/our_stage1/team09.py`](stage1/our_stage1/team09.py) |
-| the stage 2 solution | [`stage2/our_stage2/team09_b.py`](stage2/our_stage2/team09_b.py), with its router [`team09.py`](stage2/our_stage2/team09.py) |
+| the stage 2 solution | [`stage2/our_stage2/team09_scheduler.py`](stage2/our_stage2/team09_scheduler.py), with its router [`team09_router.py`](stage2/our_stage2/team09_router.py) |
 | how it works | [stage 1 design](docs/stage1/our_stage1/DESIGN.md), [stage 2 design](docs/stage2/our_stage2/DESIGN.md) |
 | what is left to do | [`docs/CURRENT_PLAN.md`](docs/CURRENT_PLAN.md) |
-| what we hand in, and every decision in plain words | [`docs/submission/`](docs/submission/README.md) |
+| what we hand in, and every decision in plain words | [`docs/stage2/submission/`](docs/stage2/submission/README.md) |
 | what we tested and why we decided it | [`TEST_LOG_BY_THEME.md`](docs/stage2/our_stage2/TEST_LOG_BY_THEME.md) |
 
 ## Folders
@@ -45,7 +45,7 @@ On Windows, with Python 3:
 
 ```
 cd stage2/our_stage2
-py ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --out results/results_team09_b_public.json
+py ../teachers_stage2/grader_b.py team09_scheduler.py --seeds 1 2 3 --out results/results_team09_b_public.json
 ```
 
 More commands are in the [stage 2 README](docs/stage2/our_stage2/README.md).

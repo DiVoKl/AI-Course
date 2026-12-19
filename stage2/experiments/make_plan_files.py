@@ -2,10 +2,10 @@
 """
 make_plan_files.py - writes the plan files that are still needed (docs/CURRENT_PLAN.md). It runs no days.
 
-Every plan (B4, B5, B8, B15) is written once, here, behind an on/off switch, and added to backups/b12_b6/team09_b.py:
-    backups/b12_b6/team09_b_b5_b8_static.py     backup: B5 + B8 on static days, plain B12 + B6 on dynamic days
-    experiments/b15/team09_b_b5_b8_b4_b15.py    open test: the main solution + B15
-The main solution, our_stage2/team09_b.py, is this file's B5 + B8 + B4 version; this script never writes to it.
+Every plan (B4, B5, B8, B15) is written once, here, behind an on/off switch, and added to backups/b12_b6/team09_scheduler.py:
+    backups/b12_b6/team09_scheduler_b5_b8_static.py     backup: B5 + B8 on static days, plain B12 + B6 on dynamic days
+    experiments/b15/team09_scheduler_b5_b8_b4_b15.py    open test: the main solution + B15
+The main solution, our_stage2/team09_scheduler.py, is this file's B5 + B8 + B4 version; this script never writes to it.
 Until 16.12 it wrote 8 files in each of base/, b12/ and b12_b6/. To get one back, add it to VARIANTS and FOLDERS.
 """
 import ast, os, re
@@ -20,7 +20,7 @@ SETTINGS = '''
 
 # ---------------------------------------------------------------------------------- plans under test (16.12)
 # TEST COPY, not the submitted file. Made by experiments/make_plan_files.py: change the plans there, not here.
-# With all four switches off this file plans exactly like backups/b12_b6/team09_b.py.
+# With all four switches off this file plans exactly like backups/b12_b6/team09_scheduler.py.
 PLAN_B4 = %(B4)s      # re-tune: 3 restarts in replan() instead of 2, with the same number of steps per restart
 PLAN_B5 = %(B5)s      # partial charging: a charging stop may also charge only what the order needs + the reserve
 PLAN_B8 = %(B8)s      # charger queues: the search counts the lateness caused by waiting at a busy charger
@@ -345,7 +345,7 @@ def patch(src, plans):
 
 
 def static_only(src):
-    """The plans work on static days only; on dynamic days the file plans like the folder's team09_b.py."""
+    """The plans work on static days only; on dynamic days the file plans like the folder's team09_scheduler.py."""
     a = "\n\ndef _schedule(day, ctx):\n"
     assert src.count(a) == 1
     src = src.replace(a, """
@@ -365,16 +365,16 @@ def _plans_for(day):
 
 def main():
     for folder in FOLDERS:
-        raw = open(os.path.join(BACKUPS, folder, "team09_b.py"), "rb").read().decode("utf-8")
+        raw = open(os.path.join(BACKUPS, folder, "team09_scheduler.py"), "rb").read().decode("utf-8")
         nl = "\r\n" if "\r\n" in raw else "\n"
         for plans in VARIANTS:
-            name = "team09_b_%s.py" % "_".join(p.lower() for p in plans)
+            name = "team09_scheduler_%s.py" % "_".join(p.lower() for p in plans)
             out = patch(raw.replace("\r\n", "\n"), plans)
             with open(os.path.join(HERE, "b15", name), "wb") as f:
                 f.write(out.replace("\n", nl).encode("utf-8"))
             print("%-7s %-26s %s" % ("b15", name, " + ".join(plans)))
         if folder == STATIC_ONLY[0]:
-            name = "team09_b_%s_static.py" % "_".join(p.lower() for p in STATIC_ONLY[1])
+            name = "team09_scheduler_%s_static.py" % "_".join(p.lower() for p in STATIC_ONLY[1])
             out = static_only(patch(raw.replace("\r\n", "\n"), STATIC_ONLY[1]))
             with open(os.path.join(BACKUPS, folder, name), "wb") as f:
                 f.write(out.replace("\n", nl).encode("utf-8"))

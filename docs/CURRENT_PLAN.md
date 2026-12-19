@@ -1,7 +1,7 @@
 # Current plan
 
-**Status on 17.12.2026: one current version for static and dynamic days, chosen by the team on 16.12.** **Submission: 23.12.2026.** What is left: the
-papers to hand in and preparing the defence. Papers are prepared in [`submission/`](submission/README.md).
+**Status on 19.12.2026: one current version for static and dynamic days, chosen by the team on 16.12; design document done.** **Submission: 23.12.2026.** What is left: the
+papers to hand in and preparing the defence. Papers are prepared in [`stage2/submission/`](stage2/submission/README.md).
 
 ## Rules of this file
 
@@ -17,7 +17,7 @@ page, with the current one in blue: [`VERSION_MAP.pdf`](VERSION_MAP.pdf).
 
 ## The current version (our main solution)
 
-**One version for all days:** `stage2/our_stage2/team09_b.py`, with the router `team09.py` next to it. It sees which kind of day it
+**One version for all days:** `stage2/our_stage2/team09_scheduler.py`, with the router `team09_router.py` next to it. It sees which kind of day it
 is and switches on the right parts:
 - **static day:** `schedule()` makes one plan at the start of the day
 - **dynamic day:** `schedule()` makes the first plan, and `replan()` updates it after every event
@@ -44,23 +44,25 @@ one version.
 
 | backup | use it if |
 |---|---|
-| `b12_b6/team09_b_b5_b8_static.py` (B5 + B8 on static days only) | `replan()` turns out too slow |
-| `b12_b6/team09_b.py` (plain B12 + B6) | B5 or B8 turns out unsafe |
-| `b12/`, `base/` (deleted 18.12, in git commit 92c1fea) | something is wrong with B6, or with the new router |
+| `b12_b6/team09_scheduler_b5_b8_static.py` (B5 + B8 on static days only) | `replan()` turns out too slow |
+| `b12_b6/team09_scheduler.py` (plain B12 + B6) | B5 or B8 turns out unsafe |
 
 ## To do before the submission on 23.12, in this order
 
-*Checked against the project document on 17.12: the code meets its rules; the papers are behind the code.*
-
-- [ ] **1. Design document: cut to 3 pages** (added 17.12). The limit is 3 pages; `DESIGN.md` has ~2,400 words, about 5 pages. Keep
-      for each of the 7 questions: decision, reason, alternative, one measurement. Question g: promise 90% (team, 18.12); reasons in [`submission/DECISIONS.md`](submission/DECISIONS.md)
-- [ ] **2. Oracle: explain or extend it** (added 17.12). It always charges to full, so our scheduler now beats it on 4 of 5 tiny days
-      and the grader asks for an explanation. Best: let it try partial charging too
-- [ ] **3. Short test log to hand in** (added 17.12): oracle and what it assumes, spread over 5 runs (run again with the current code),
+- [ ] **1. Commit** (added 19.12): nothing from 18-19.12 is in git yet (rename to `team09_scheduler.py` / `team09_router.py`,
+      cleaner code, design PDF, bug-hunt part 2, docs)
+- [ ] **2. Oracle: adopt the extended one** (added 17.12; new oracle built 19.12, scratch copy). It also tries every charging
+      choice (full or just enough, at any charger); then replace `my_oracle_b.py` and write what it assumes in the test log
+- [ ] **3. Official results run with the final code** (added 19.12): fresh `results_*.json` from the grader, on a quiet PC
+- [ ] **4. Short test log to hand in** (added 17.12): oracle and what it assumes, spread over 5 runs (run again with the current code),
       low battery, busy charger, an order that arrives late (no test of its own yet), and what we found
-- [ ] **4. Apply the code review** (added 18.12; after tasks 1-3, set by the team). The review is done: every proposal is in
-      [`submission/CODE_REVIEW.md`](submission/CODE_REVIEW.md). The team approves each one first; each code change is then
-      proven with the same robot moves on the 52 check runs
+- [ ] **5. Predictions analysis: update the table** with the run of task 3 (added 18.12)
+- [ ] **6. Bug hunt: fix one baseline number** (added 19.12): public day 2 dynamic baseline is 33,072 with today's router, the
+      table says 33,247
+- [ ] **7. Solution file name** (added 19.12): the task asks for `teamNN_b.py`; decide or ask the lecturer whether
+      `team09_scheduler.py` is accepted
+- [ ] **8. Optional: rest of the code review** (added 18.12): B2.3, B3, B5, B6 in
+      [`stage2/submission/CODE_REVIEW.md`](stage2/submission/CODE_REVIEW.md); each changes results, so each needs a test run
 
 ## Waiting (cannot start yet)
 
@@ -97,11 +99,11 @@ one version.
 From `stage2/bench`:
 
 ```
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 4 --seeds 1 3
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 4 --seeds 8001 8100
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 1 5
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 77 78
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 8001 8030
+py bench.py run ../experiments/b15/team09_scheduler_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09_router.py --mode dynamic --jobs 4 --seeds 1 3
+py bench.py run ../experiments/b15/team09_scheduler_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09_router.py --mode dynamic --jobs 4 --seeds 8001 8100
+py bench.py run ../experiments/b15/team09_scheduler_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09_router.py --mode dynamic --jobs 1 --size hidden --seeds 1 5
+py bench.py run ../experiments/b15/team09_scheduler_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09_router.py --mode dynamic --jobs 1 --size hidden --seeds 77 78
+py bench.py run ../experiments/b15/team09_scheduler_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09_router.py --mode dynamic --jobs 1 --size hidden --seeds 8001 8030
 py bench.py report main_b15 --vs b12_b6__b5_b8_b4
 ```
 

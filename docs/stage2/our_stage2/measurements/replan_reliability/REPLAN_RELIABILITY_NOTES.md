@@ -1,4 +1,4 @@
-# Step 4 – replan(): reliability first, then cost
+# replan(): reliability first, then cost
 
 All commands are run from `stage2/our_stage2`. Every number below is in the `.txt`/`.json` next to this file.
 

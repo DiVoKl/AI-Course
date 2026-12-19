@@ -1,4 +1,4 @@
-# Step 5 – oracle on tiny days (2 robots, 5 orders)
+# Oracle on tiny days (2 robots, 5 orders)
 
 Oracle: `my_oracle_b.py` (Dmitry). It tries every permutation of the 5 orders cut at every place into the 2
 robots' lists (5! x 6 = 720 plans) and scores each with `ctx.simulate` (real cost, including charger queues).

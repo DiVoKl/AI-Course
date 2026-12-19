@@ -1,10 +1,10 @@
 # Predictions vs measurements (team 09, part B)
 
 - **Predictions:** `predictions_b.json`, submitted on 09.12.2026, before the final scheduler.
-- **Measurement:** the final `team09_b.py`, 17.12.2026, one grader run:
+- **Measurement:** the final `team09_scheduler.py`, 17.12.2026, one grader run:
 
 ```
-python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json
+python ../teachers_stage2/grader_b.py team09_scheduler.py --seeds 1 2 3 --predictions predictions_b.json
 ```
 
 ## The result
@@ -34,9 +34,9 @@ From 3 runs of the prototype (static means 2,170 / 3,061 / 1,430, best runs 2,03
   there. `replan()` cannot change the task a robot is doing, so the waiting robot could not take an urgent order.
 - **How we found out:** on day 1 dynamic we compared every order with the baseline. Robot 0 stood at building 46 from t = 0 to
   t = 4,080, 68 minutes, waiting for order 9, while orders 5 and 7 needed a robot nearby
-  (`measurements/step4/day1_dynamic_ours_vs_baseline.txt`).
+  (`measurements/replan_reliability/day1_dynamic_ours_vs_baseline.txt`).
 - **The update in the code:** a penalty for every second a robot would wait at a pickup. The same code with and without it
-  (`measurements/step4/tune_wait_penalty.txt`, 12.12):
+  (`measurements/replan_reliability/tune_wait_penalty.txt`, 12.12):
 
 | day | without the penalty | with it (0.1) |
 |---|---|---|

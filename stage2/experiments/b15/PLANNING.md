@@ -1,6 +1,6 @@
 # Planning – open plans (part B, dynamic days)
 
-Plan numbers are plan names ("plan B15"), not the section numbers of `our_stage2/archive/TEST_LOG.md`.
+Plan numbers are plan names ("plan B15"), not the section numbers of `our_stage2/archive/CHATLOG_1.md`.
 Baseline for every comparison: the main solution since 16.12 (B12 + B6 + B5 + B8 + B4). The numbers below were measured with
 B12 + B6.
 
@@ -11,7 +11,7 @@ arrives, it helps the others by taking ONE of their known orders at a time, so i
 
 **Why it could pay (measured, official version, 103 public dynamic days, bench 15.12):** cost 1,068,541 =
 lateness of orders that arrived during the day 593,266 (56%) + lateness of orders known at the start 348,563 (33%)
-+ work 126,712 (12%). In 89% of arrivals no robot is idle (TEST_LOG B25), and an arriving order has only 15-45 min
++ work 126,712 (12%). In 89% of arrivals no robot is idle (CHATLOG_1 B25), and an arriving order has only 15-45 min
 of slack while every robot must first finish its current task. The 3 days we still lose (8016, 8036, 8080) are lost
 on priority orders that arrived during the day.
 
@@ -47,4 +47,4 @@ responder is 1 of 3 robots (33% of the fleet) for ~9 arrivals; on hidden days 1 
 
 **Time:** implementation ~1.5 h (with the work score); runs ~30 min per variant (dynamic only) -> ~3 h for 6
 variants; report ~15 min.
-**File:** `team09_b_b5_b8_b4_b15.py` in this folder (the main solution + B15), made by `../make_plan_files.py`.
+**File:** `team09_scheduler_b5_b8_b4_b15.py` in this folder (the main solution + B15), made by `../make_plan_files.py`.
