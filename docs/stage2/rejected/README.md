@@ -3,7 +3,7 @@
 **The code was removed on 16.12; this table keeps the results and reasons.** To get it back: `git checkout d063e0c -- stage2/rejected`.
 
 Each folder held a test copy of `team09_b.py` that was measured with `stage2/bench/bench.py` (results in
-`stage2/bench/results.db`, tags below) on seeds 8001-8100 and rejected. Details and numbers: `our_stage2/archive/CHATLOG_1.md`.
+`stage2/bench/results.db`, tags below) on seeds 8001-8100 and rejected. Details and numbers: `docs/logs/CHATLOG_1.md`.
 To run a copy directly with the grader, copy `../our_stage2/team09.py` (our part A router) next to it first; `bench.py` does not need that.
 
 | folder | file | idea | result (100 public dynamic days, vs the solution before it) | why rejected |

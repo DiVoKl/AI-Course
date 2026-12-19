@@ -1,6 +1,6 @@
 # Planning – open plans (part B, dynamic days)
 
-Plan numbers are plan names ("plan B15"), not the section numbers of `our_stage2/archive/CHATLOG_1.md`.
+Plan numbers are plan names ("plan B15"), not the section numbers of `docs/logs/CHATLOG_1.md`.
 Baseline for every comparison: the main solution since 16.12 (B12 + B6 + B5 + B8 + B4). The numbers below were measured with
 B12 + B6.
 

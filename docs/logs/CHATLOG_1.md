@@ -4,7 +4,7 @@ Every test: what we wanted to check, why it matters, the exact command (run from
 and what we changed because of it. Raw outputs are in `measurements/` (folder given per test).
 "Baseline" = the official `baseline_b.py` with our router; "best known" = `reference_b.json`.
 
-**Archived on 16.12.** New results go into [`../TEST_LOG_BY_THEME.md`](../TEST_LOG_BY_THEME.md). `stage2/check/` is now
+**Archived on 16.12.** New results go into [`../stage2/our_stage2/TEST_LOG_BY_THEME.md`](../stage2/our_stage2/TEST_LOG_BY_THEME.md). `stage2/check/` is now
 `stage2/backups/`.
 
 **Moved on 16.12** (the old paths below are kept as they were; every old file is in git, commit be728b7):
@@ -349,7 +349,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   (`stage2/check/candidate_b12_b6/`). Remaining choice: the candidate or the current solution.
 
 ### B30. Final check on a quiet machine and adoption of B12 + B6 (15.12)
-- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in [`docs/SUMMARY_before_reset.md`](../../../SUMMARY_before_reset.md)
+- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in [`docs/SUMMARY_before_reset.md`](../SUMMARY_before_reset.md)
   and was erased. New runs: one day at a time (`--jobs 1`), 1 run per day, lecturer / solution / candidate, on public
   days 1-3 and 8001-8100 and hidden-size days 1-5, 77, 78, 8001-8010, static and dynamic (240 runs per version).
 - **Result (lower is better; W/T/L vs the lecturer, +-10%):**
