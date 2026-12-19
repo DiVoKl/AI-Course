@@ -29,6 +29,7 @@
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
 | `tools/router_check.py` | test tool: the old router against ours on 2,500 random routes |
+| `measurements/bench_16_12/` | per-day results (cost, lateness, work, missed, stranded, times) of the final version and the baseline on the 140 bench days, exported 19.12 from `results.db` – the source of the 100-day and 30-day numbers in the papers |
 | `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `docs/logs/CHATLOG_1.md` B16. Reset 15.12: old data summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md), new runs one day at a time (B30) |
 | `../backups/base/`, `../backups/b12/` | deleted 18.12 (in git commit 92c1fea): the version before 15.12, and the same with the fast router only |
 | `../backups/b12_b6/` | backup: B12 + B6, the version before 16.12; also `team09_b_b5_b8_static.py` (B5 + B8 on static days only) |
