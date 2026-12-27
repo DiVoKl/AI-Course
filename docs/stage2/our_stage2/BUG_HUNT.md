@@ -1,6 +1,8 @@
 # Bug hunt – `faulty_scheduler.py` (team 09)
 
-Commands run in the course's student package; the robots drive with our router `team09.py`.
+Commands run in the course's student package; the robots drive with our router `team09.py`. The numbers of part 1 are with fastest
+routes on every map (`LOW_ENERGY_ROUTES = False` in `team09.py`), as when we did the hunt. Repeated on 27.12 with the final router: the same symptom,
+missed orders on the same days, and the fixed file equals the baseline in all 22 runs.
 
 ## 1. How we searched
 
@@ -107,7 +109,7 @@ and that day it happened not to get trapped: a lower cost bought with a risk tha
 
 Besides the course's faulty scheduler, we hunted problems in our own scheduler. We wanted to upgrade our version to
 be much faster and to stop wasting search time, so each problem below was found by measuring, then fixed, then measured
-again. The design document points here as [a]-[i].
+again. The design document points here as [a]-[l]. [j] was found by team 10, not by us.
 
 ## [a] Charger queues ignored by the estimate
 
@@ -237,3 +239,63 @@ pickup costs a penalty.
 | **0.05** | 1,063,649 (**-2.9%**) |
 
 **Conclusion:** 0.05 – the difference is four times the noise.
+
+## [j] Reserve too high: an order that is never delivered (found by team 10)
+
+**What and why:** team 10 broke our scheduler on two solvable days (public 7173 and 7337, dynamic, 2 robots, 18 orders, battery 40, 5%
+chargers): one order was never delivered. The bug is real; our answer to them has the full story (`../answer_to_team10/`).
+
+**Cause:** `reserve()` asked the router for the way to a charger with a *full* battery. The router returns the **fastest** way, not the one that
+needs the least battery. So the reserve could be higher than any robot can have at that dropoff, and no plan was accepted.
+
+| day, order | our reserve | most a robot can arrive with | really needed |
+|---|---|---|---|
+| 7173, order 17 | 22 | 19 | 14 |
+| 7337, order 15 | 19 | 18 | 15 |
+
+It is the mirror image of the course's bug in part 1: there the reserve was too *low*, here too *high*.
+
+**Change:** if an order cannot be done with the normal reserve even from a full charge at any charger, it is planned with the least battery that
+still reaches a charger. That number is found by asking the router again with one unit less until no charger can be reached.
+
+| | missed orders on the 2 days | cost 7173 / 7337 | 159 other runs |
+|---|---|---|---|
+| before | 1 / 1 | 24,499 / 28,280 | – |
+| least battery for *every* order (rejected) | 0 / 0 | 19,191 / 17,567 | +1.8% |
+| **only for blocked orders** | 0 / 0 | 18,361 / 25,239 | used in none but 7173 itself |
+
+**Conclusion:** adopted.
+
+## [k] Low-energy routes
+
+**What and why:** while tracing [j] we saw that the fastest route can save 17 s and cost 8 units more battery, which take 48 s to charge again. The router
+does not know that.
+
+**How:** the router minimises time + half the charging time of the used battery. On all maps: 108 days better, 61 worse, but a few expensive
+late orders. So it is on only where it helped: battery under 50, or chargers close by (at most 17.2% of the battery on average).
+
+| days (dynamic) | change |
+|---|---|
+| team 10's settings, 40 days | **-4.7%** (19 better, 7 worse) |
+| public 8001-8100 / 8101-8200 (unseen) | -0.9% / +1.4% (noise; most of these days have the same routes) |
+
+It also removes the cause of [j]: with these routes the old scheduler delivers both orders without the fix. The fix stays for the other maps.
+
+**Conclusion:** adopted; `LOW_ENERGY_ROUTES = False` switches it off.
+
+## [l] Fast orders first
+
+**What and why:** on dynamic days the search did not care in which order it did two orders that are both on time. Doing the quick one first leaves less open
+when a new order arrives.
+
+**How:** a small price for every second until an order is delivered. Alone it did not hold on unseen days (hidden size +0.7%), because long orders were
+pushed back until they were late. A second price in the last 10 minutes before the deadline stops that.
+
+| days (dynamic) | change |
+|---|---|
+| public 8001-8100 / 8101-8200 (unseen) | -5.4% / **-4.7%** |
+| hidden size 8001-8030 (unseen) | -1.7% (not proven, range -5.2 to +2.0) |
+| 2 robots (team 10's settings) | +18.5%, so it needs 3 or more robots |
+
+**Conclusion:** adopted for 3 or more robots. We tested about 30 other ideas that day; several looked good on known days and failed on unseen ones, so
+only changes checked on unseen days were kept.

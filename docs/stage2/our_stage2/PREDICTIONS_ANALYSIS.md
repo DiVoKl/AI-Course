@@ -1,8 +1,7 @@
 # Predictions vs measurements (team 09, part B)
 
 - **Predictions:** `predictions_b.json`, submitted on 09.12.2026, before the final scheduler.
-- **Measurement:** the final `team09_b.py`, official grader run of 19.12.2026 (the handed-in `results/` files;
-  the same numbers as the runs of 17.12 and 18.12, except day 1 dynamic: 9,455 then):
+- **Measurement:** the final `team09_b.py`, official grader run of 27.12.2026:
 
 ```
 py grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json
@@ -12,12 +11,12 @@ py grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json
 
 | day | predicted | measured | measured / predicted | verdict |
 |---|---|---|---|---|
-| 1 static | 2,200 | 1,978 | 0.90 | within 30% |
-| 2 static | 2,500 | 2,313 | 0.93 | within 30% |
-| 3 static | 1,000 | 940 | 0.94 | within 30% |
-| 1 dynamic | 13,000 | 7,019 | **0.54** | **off by more than 30%** |
-| 2 dynamic | 13,000 | 11,551 | 0.89 | within 30% |
-| 3 dynamic | 27,000 | 8,537 | **0.32** | **off by more than 30%** |
+| 1 static | 2,200 | 1,466 | **0.67** | **off by more than 30%** |
+| 2 static | 2,500 | 2,280 | 0.91 | within 30% |
+| 3 static | 1,000 | 926 | 0.93 | within 30% |
+| 1 dynamic | 13,000 | 10,075 | 0.78 | within 30% |
+| 2 dynamic | 13,000 | 12,397 | 0.95 | within 30% |
+| 3 dynamic | 27,000 | 8,828 | **0.33** | **off by more than 30%** |
 
 Every day is cheaper than we predicted. **The reason is updates in the code:** we predicted from the prototype (05.12), and the
 scheduler was improved after that.
@@ -27,7 +26,14 @@ scheduler was improved after that.
 From 3 runs of the prototype (static means 2,170 / 3,061 / 1,430, best runs 2,039 / 2,495 / 962; dynamic means 14,036 / 13,144 /
 28,458). We expected the final version to be "about as good as the prototype, a little better after fixing `replan()`".
 
-## The gaps over 30%: day 3 dynamic (27,000 -> 8,537) and day 1 dynamic (13,000 -> 7,019)
+## The gap on day 1 static (2,200 -> 1,466)
+
+- **The wrong assumption:** that the router is finished. We predicted from the prototype (mean 2,170) and expected only the search to improve.
+- **What it really was:** the fastest route is not always the best one, because the battery it uses must be charged again. On this map the
+  chargers are close, so our router now takes routes that need less battery (27.12).
+- **How we know:** the same final code with these routes switched off (`LOW_ENERGY_ROUTES = False`) costs 1,744, within 30% of the prediction; with them 1,466.
+
+## The gap on day 3 dynamic (27,000 -> 8,828)
 
 - **The wrong assumption:** that lateness on dynamic days mostly cannot be avoided, because orders arrive late and robots break
   down. So we expected only a small gain from a better `replan()`.
@@ -45,20 +51,21 @@ From 3 runs of the prototype (static means 2,170 / 3,061 / 1,430, best runs 2,03
 | 3 dynamic | **28,458** | **5,641** |
 
 Without the penalty, day 3 costs 28,458, within 6% of our prediction, and day 1 costs 14,036, within 8% of it. So the predictions
-fitted the code we had then, and this one update explains both gaps.
+fitted the code we had then, and this one update explains the gap.
 
 ## Why a single dynamic day still moves
 
-Later updates were chosen on 100-140 days, not on these three. They are better or equal in total, but move single days both ways:
+Later updates were chosen on 100-200 days, not on these three. They are better or equal in total, but move single days both ways:
 
-| day | 15.12, before B12 + B6 | B12 + B6 | final (+ B5 + B8 + B4) |
-|---|---|---|---|
-| 1 dynamic | 7,995 | 11,816 | 9,455 (17-18.12), 7,019 (19.12) |
-| 2 dynamic | 9,808 | 15,649 | 11,551 |
-| 3 dynamic | 5,922 | 5,004 | 8,537 |
+| day | 15.12, before B12 + B6 | B12 + B6 | + B5 + B8 + B4 (19.12) | final (27.12) |
+|---|---|---|---|---|
+| 1 dynamic | 7,995 | 11,816 | 7,019 | 10,075 |
+| 2 dynamic | 9,808 | 15,649 | 11,551 | 12,397 |
+| 3 dynamic | 5,922 | 5,004 | 8,537 | 8,828 |
 
-Even the same final code moves: day 1 dynamic gave 9,455 in four runs and 7,019 in two (19.12), and 3,361 to 7,019 over 5 runs with
-other random numbers (test log, section 2), because `replan()` stops on the clock. So "day 2 dynamic is within 30%" is partly luck. What we learned: a prediction for one dynamic day needs a range, not one number.
+Day 1 dynamic shows it best. Without our last update (fast orders first) it costs 5,365, with it 10,075, although that update saves 5% over 200 public days. And even
+the same final code moves: 4,711 to 10,075 over 5 runs with other random numbers (test log, section 2). So "day 1 dynamic is within 30%" is partly luck.
+What we learned: a prediction for one dynamic day needs a range, not one number.
 
 ## The older draft
 

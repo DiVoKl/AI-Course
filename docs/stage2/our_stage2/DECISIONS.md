@@ -1,6 +1,6 @@
 # Every decision in our solution, and why
 
-*Written 18.12.2026 for the design document and the defence. Every number comes from our test log,
+*Written 18.12.2026 for the design document and the defence; 27.12: three decisions added at the end of part 3. The other numbers are of the version of 18.12. Every number comes from our test log,
 [`TEST_LOG_BY_THEME.md`](TEST_LOG_BY_THEME.md), where the full tables and commands are.*
 
 **How to read the numbers:** "cost" is the grader's cost (lower is better). A loss is a day where we cost more than 10% above
@@ -76,6 +76,23 @@ fast router it made public dynamic days 1.9% cheaper, with 3 days more than 10% 
 **Third restart**
 `replan()` runs the search 3 times instead of 2. The faster router left enough time for one more run. The longest
 `replan()` is still 3.11 s of the 5 s.
+
+**Fast orders first** *(27.12, 3 or more robots)*
+Every order costs a little for each second until it is delivered, and more in the last 10 minutes before its deadline. Quick orders are done early, so less is
+open when a new order arrives, and no order is pushed back until it is late. 5.1% cheaper on 200 public days, 4.7% on the 100 that no decision
+had used; on hidden-size days 1.7%, which is not proven. With 2 robots it cost 18.5% more, so it is off there.
+
+**Low-energy routes** *(27.12)*
+The fastest route can use much more battery than another one, and that battery must be charged later. On maps with a small battery or chargers close by, the router counts
+half of that charging time. 4.7% cheaper with team 10's settings, no clear change on normal days.
+
+**Blocked orders** *(27.12, found by team 10)*
+Our battery reserve came from the fastest way to a charger, so it could be higher than any robot can have, and the order was never delivered. Such an order is now
+planned with the least battery that still reaches a charger. Doing it for every order cost 1.8% more, so only blocked orders use it.
+
+**What we did not keep**
+On 27.12 we tried about 30 other changes. Several looked good on the days we knew and failed on days we had not used. The reasons and the improvements we tried are in
+[`rejected/README.md`](../rejected/README.md).
 
 ## 4. Speed
 

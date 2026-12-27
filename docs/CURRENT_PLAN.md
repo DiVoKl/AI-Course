@@ -1,7 +1,7 @@
 # Current plan
 
 **Status on 19.12.2026: one current version for static and dynamic days (`team09_b.py` + `team09.py`); design document, test log, bug hunt, predictions and official results done.** **Submission: 23.12.2026.** What is left: the
-papers to hand in and preparing the defence. The folder `stage2/submission/` was emptied on 27.12 and must be filled again; checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
+papers to hand in and preparing the defence. `stage2/submission/` has the final code and the break reports (27.12); the PDFs of the papers must still be built; checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
 
 ## Rules of this file
 
@@ -52,8 +52,8 @@ one version.
 
 ## To do before the submission on 23.12, in this order
 
-- [ ] **0. Added 27.12:** add the reserve fix, router2 and d17v6 ([log, 5.8](stage2/our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2))
-      to the papers; build the PDFs; fill `stage2/submission/`
+- [ ] **0. Added 27.12:** build the PDFs of the four papers (sources updated) and of the answer to team 10, check that the design document has
+      at most 3 pages, copy them and the result files into `stage2/submission/`
 - [ ] **1. Commit** (added 19.12): nothing from 18-19.12 is in git yet (cleaner code, extended oracle, design PDF, test log,
       bug-hunt part 2, official results of 19.12, docs)
 - [ ] **2. Team reads the papers once** (added 19.12): the four PDFs for `stage2/submission/`, once they are built again (DESIGN, TEST_LOG, BUG_HUNT,
@@ -63,8 +63,7 @@ one version.
 
 ## Waiting (cannot start yet)
 
-- [ ] **Part B peer breaking** (added 17.12; put away 18.12, we do not have the other team's file yet): run `break_it_b.py` on
-      their scheduler and write the report; answer what they found in ours. Only stage 1 reports exist now
+Nothing: the break report on team 08 and the answer to team 10 are written (27.12).
 
 ## After that
 

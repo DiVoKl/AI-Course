@@ -2,8 +2,8 @@
 
 | file | what it is |
 |---|---|
-| `team09_b.py` | our scheduler (simulated annealing over each robot's order list) – the submission file; since 16.12 B12 + B6 + B5 + B8 + B4 (CHATLOG_1 B31) |
-| `team09.py` | our part A router (stage 1 solution + returns `None` when there is no route, so part B sees "no route", not an invalid plan); since 15.12 the fast version of plan B12 (map kept across requests, exact "relaxed" A* guess – same routes, ~4x faster) |
+| `team09_b.py` | our scheduler (simulated annealing over each robot's order list) – the submission file; since 16.12 B12 + B6 + B5 + B8 + B4 (CHATLOG_1 B31), since 27.12 also the reserve fix and d17v6, fast orders first (log 5.8) |
+| `team09.py` | our part A router (stage 1 solution + returns `None` when there is no route, so part B sees "no route", not an invalid plan); since 15.12 the fast version of plan B12 (map kept across requests, exact "relaxed" A* guess – same routes, ~4x faster); since 27.12 low-energy routes on some maps (router2, log 5.8) |
 | `DESIGN.md` | source of the design document (handed in as `docs/stage2/submission/DESIGN.pdf`): the results and the 7 questions (3 pages); changes made because of a problem point to bug-hunt part 2 [a]-[i] |
 | `docs/logs/CHATLOG_1.md` | chat log 1 (was `archive/TEST_LOG.md`, moved to `docs/logs/` on 19.12): the old log by date, entries B1-B31 (closed 16.12) |
 | `TEST_LOG_BY_THEME.md` | **the log:** every test by theme, with every decision and its reason; every finished version and the removed files in section 10 |

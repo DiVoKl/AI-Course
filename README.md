@@ -5,14 +5,14 @@ A delivery-robot project in two stages:
 - **Stage 1, the router:** finds the fastest route for one robot with a limited battery (A*).
 - **Stage 2, the scheduler:** decides which robot delivers which order, and when it charges (simulated annealing).
 
-## Status (18.12.2026, submission 23.12)
+## Status (27.12.2026)
 
 | part | state |
 |---|---|
 | stage 1 | handed in, break reports done |
-| stage 2 solution | final version since 16.12; promise 90% (`CONTRACT`), set 18.12 |
-| stage 2 grader results | run 19.12 with the final code on every graded kind of day: 0 errors, nothing missed or stranded, promise met (110% on the hidden days) |
-| stage 2 papers | done 19.12; [`docs/stage2/submission/`](docs/stage2/submission/) was emptied on 27.12 and must be filled again with the version that has the reserve fix; checklist: [`SUBMISSION_CHECKLIST.md`](docs/stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
+| stage 2 solution | final version since 27.12: reserve fix, low-energy routes, fast orders first; promise 90% (`CONTRACT`) |
+| stage 2 grader results | run 27.12 with the final code: 0 errors, nothing missed or stranded, promise met (109% on the hidden days); `stage2/our_stage2/results/final_27_12/` |
+| stage 2 papers | sources updated 27.12, **PDFs still to be built**; the final code and the break reports are in [`docs/stage2/submission/`](docs/stage2/submission/); checklist: [`SUBMISSION_CHECKLIST.md`](docs/stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
 
 ## Where to start
 
@@ -35,7 +35,7 @@ A delivery-robot project in two stages:
 | `stage1/break_report_from_team08/`, `stage1/answer_to_team08/` | team 08's report on our router, and our answer |
 | `stage2/our_stage2/` | our scheduler; `results/` grader results and replays, `tools/` test tools, `measurements/` raw output |
 | `stage2/bench/` | test bench: runs any version on many days and compares the costs |
-| `stage2/backups/b12_b6/` | the version before 16.12, to go back to if needed (older ones are in git) |
+| `stage2/backups/` | `fix_router2/`: the final version without fast orders first; `b12_b6/`: the version before 16.12 |
 | `stage2/experiments/` | the script that wrote our December backup; the test files of the rejected plans were deleted on 27.12 |
 | `stage1/teachers_stage1/`, `stage2/teachers_stage2/` | the lecturer's files; do not change them |
 

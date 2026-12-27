@@ -239,5 +239,6 @@ its cost on some maps.
 - **Final version (team):** submitted + reserve fix + router2 + d17v6, in `stage2/our_stage2/team09_b.py` + `team09.py`.
 - **Cleaned up (27.12):** all test files of the d plans, `both_reserves/` the separate copy of d17v6, and the scripts that wrote and ran them. The results are kept.
 - **Backup:** the version without d17v6, in `stage2/backups/fix_router2/`.
-- **Not done yet:** design document / bug-hunt report / short test log with the fix and
-  router2, new PDFs, filling `docs/stage2/submission/`. The team makes the commits.
+- **Papers:** design document, bug hunt, short test log and predictions updated, their tests run again with the final version. The answer to team 10 is in
+  `docs/stage2/answer_to_team10/`: it accepts the bug and explains cause, lessons, decisions and proof.
+- **Not done yet:** the PDFs, and copying them and the result files into `docs/stage2/submission/`. The team makes the commits.

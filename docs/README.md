@@ -5,7 +5,8 @@ Start with the [project README](../README.md).
 | document | what it is |
 |---|---|
 | [`CURRENT_PLAN.md`](CURRENT_PLAN.md) | what is left to do |
-| [`stage2/submission/`](stage2/submission/) | emptied on 27.12, to be filled again. For everything to hand in: the four PDFs and copies of the code and result files; sources and the checklist are in [`stage2/our_stage2/`](stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
+| [`stage2/submission/`](stage2/submission/) | what we hand in: the final code and the break reports; the PDFs of the papers are still to be built. Checklist: [`SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
+| [`stage2/answer_to_team10/`](stage2/answer_to_team10/) | our answer to team 10's break of our scheduler (27.12) |
 | [`VERSION_MAP.pdf`](VERSION_MAP.pdf) | every version on one page: what it was built on, and if we accepted it (17.12) |
 | [`stage1/our_stage1/DESIGN.md`](stage1/our_stage1/DESIGN.md) | design of our router |
 | [`stage1/`](stage1/) | also the break reports with teams 08 and 10 (PDF) |
