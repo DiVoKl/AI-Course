@@ -1,6 +1,9 @@
 # Part B submission (due 23.12.2026)
 
-Everything to hand in is in [`docs/stage2/submission/`](../submission/): the four PDFs and copies of the code and result files. Their
+**27.12: the folder was emptied and must be filled again; until then the PDF links below do not work**
+([how to restore the old files](../submission/README.md)).
+
+Everything to hand in goes into [`docs/stage2/submission/`](../submission/): the four PDFs and copies of the code and result files. Their
 sources (`.md`) are in this folder. The plan for finishing is in [`docs/CURRENT_PLAN.md`](../../CURRENT_PLAN.md).
 
 ## What we hand in (from the project document)

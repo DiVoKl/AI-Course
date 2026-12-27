@@ -1,0 +1,132 @@
+{
+ "team_file": "team10_b.py",
+ "router_file": "team09.py",
+ "size": "public",
+ "contract": {
+  "improve": 0.9
+ },
+ "days": [
+  {
+   "seed": 7173,
+   "size": "public",
+   "mode": "dynamic",
+   "params": {
+    "robots": 2,
+    "orders": 18,
+    "tightness": 1.0,
+    "downs": 1,
+    "campus": {
+     "cap": 40,
+     "charger_frac": 0.05,
+     "one_way_frac": 0.3
+    }
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 20015.6,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 0.29,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 209.0,
+     "replans": [
+      {
+       "time": 440,
+       "kind": "new_orders",
+       "secs": 0.063,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1020,
+       "kind": "new_orders",
+       "secs": 0.043,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2080,
+       "kind": "new_orders",
+       "secs": 0.044,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3630,
+       "kind": "new_orders",
+       "secs": 0.092,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4830,
+       "kind": "robot_down",
+       "secs": 0.027,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6440,
+       "kind": "new_orders",
+       "secs": 0.034,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7890,
+       "kind": "new_orders",
+       "secs": 0.016,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8420,
+       "kind": "new_orders",
+       "secs": 0.017,
+       "error": null,
+       "over": false
+      }
+     ],
+     "router": {
+      "requests": 8964,
+      "cache_hits": 8296,
+      "solver_runs": 640,
+      "edge_calls": 38400,
+      "no_route": 165,
+      "errors": 0,
+      "solver_secs": 0.27753805200069337,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 68,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 20015.6
+  }
+ ],
+ "contract_check": null
+}

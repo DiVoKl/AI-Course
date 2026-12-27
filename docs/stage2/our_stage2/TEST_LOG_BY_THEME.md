@@ -63,6 +63,13 @@ decision rested on them. The old log is kept in the archive.
 | 16.12 | Backup only: B5 + B8 on static days only | loses more dynamic days | total 0.4% lower, but 4 losses against 2 | [7.5](#75-the-main-solution-and-what-was-scrapped) |
 | 16.12 | Scrapped: testing B4, B5, B8 one by one, in pairs, or on the other variants | gains of 0.5-2% cannot be seen below ~8% | not run | [7.5](#75-the-main-solution-and-what-was-scrapped) |
 | 17.12 | Rejected: B16, avoid tight charging, for a charger that disappears | helps only there, normal days get worse | 19 -> 11 robots stranded; normal dynamic days +4.5%, losses 2 -> 6 | [3.8](#38-plan-b16--a-fix-for-the-missing-charger-rejected) |
+| 27.12 | **Adopted:** reserve fix, least battery only for blocked orders | team 10 found 2 days with an order we never deliver | both orders delivered; used on only 1 of 159 test runs (day 7173) | [3.9](#39-team-10s-break-and-the-reserve-fix-adopted) |
+| 27.12 | Rejected: least reserve for every order | robots run nearly empty without need | +1.8% over 159 days | [3.9](#39-team-10s-break-and-the-reserve-fix-adopted) |
+| 27.12 | Rejected: B15, "responder" robot | too few robots left for the known orders | public dynamic +6.7%, worse days 3 -> 7 | [5.7](#57-plans-b15-c1-and-c2--responder-and-reshuffle-by-work-time-rejected) |
+| 27.12 | Rejected: C1, C2, B15 + C1, B15 + C2, reshuffle by work time | the rule never improves its plan | public dynamic +112% / +76% / +41% / +6.2% | [5.7](#57-plans-b15-c1-and-c2--responder-and-reshuffle-by-work-time-rejected) |
+| 27.12 | **Adopted:** router2, low-energy routes on some maps, in `team09.py` | battery used now must be charged later | team 10's settings -4.7%, public +0.3% over 200 days; solves team 10's break too | [5.8](#58-plans-d1-to-d17-and-router2) |
+| 27.12 | **Adopted, final version:** d17v6, fast first with protected orders, 3+ robots | leaves less open when new orders arrive | public -5% (200 days), unseen hidden-size -1.7% (not proven) | [5.8](#58-plans-d1-to-d17-and-router2) |
+| 27.12 | Rejected: d1 to d5, d7 to d13, d15, d16, d17 to d17v3, d17v5 | no gain, or a gain only on known days | one table | [5.8](#58-plans-d1-to-d17-and-router2) |
 | 16.12 | Stopped: running the special days again | the same random numbers give the same cost | 68 of 69 checks identical | [7.3](#73-the-three-versions-again-on-another-pc) |
 | 12.12 | **Adopted:** search over order lists only | far smaller search space | = oracle on 9 of 10 tiny days | [8](#8-design-decisions-not-in-the-test-log) |
 | 12.12 | Rejected: simulator inside the search | far too slow | – | [8](#8-design-decisions-not-in-the-test-log) |
@@ -346,6 +353,33 @@ So the first guess (1, the reserve at the dropoff) was wrong.
 - **For the defence:** on public days 1-5 with the busiest charger removed, the current version cost 101,028 and the lecturer's
   solution 486,128 (3.6, one run). What breaks: a robot cannot drop the task it is doing, so it drives to the missing charger and
   may stop there. What still works: `replan()` gives its other orders to the other robots.
+
+### 3.9 Team 10's break and the reserve fix (ADOPTED)
+*Date: 27.12*
+
+- **The break:** public days 7173 and 7337, dynamic, with 2 robots, 18 orders, 1 breakdown, battery 40, 5% chargers and 30%
+  one-way roads. We never delivered order 17 / 15; team 10 delivered all orders. Files: `docs/stage2/team10break/`.
+- **Cause:** the reserve at a dropoff was the energy of the *fastest* route to a charger, not the least energy. No robot could
+  arrive with that much, so no plan was accepted.
+
+| day, order | our reserve | most a robot can arrive with | really needed |
+|---|---|---|---|
+| 7173, order 17 | 22 | 19 | 14 |
+| 7337, order 15 | 19 | 18 | 15 |
+
+- **Fix:** if an order cannot be done with the normal reserve even from a full charge at any charger (`_blocked_by_reserve`), it is
+  planned with the least battery that still reaches a charger (`_least_battery_to_charger`). Nothing changes for other orders.
+
+| day | baseline | before | with the fix |
+|---|---|---|---|
+| 7173 | 63,275, 1 missed | 24,499 to 24,886, 1 missed | **18,361, 0 missed** |
+| 7337 | 45,418, 1 missed | 28,280, 1 missed | **25,239, 0 missed** |
+
+- **Other days:** 159 runs (public 1001-1040 and hidden-size 1-10, static and dynamic; 20 days with battery 30; 39 days with team
+  10's settings). The fix was used in one of them, day 7173. It was also never used on 8001-8100 dynamic.
+- **Charger that disappears** (24 runs as in 3.6): 14 robots stranded against 17, inside the noise.
+- **Rejected on the way:** the least reserve for *every* order. It solves both days too (19,191 / 17,567) but costs +1.8% over the 159
+  days. Also using it whenever one robot position had no plan: replaced by the stricter rule above before a fair comparison.
 
 ---
 
@@ -640,6 +674,141 @@ Each reason led to a plan: 1 and 4 -> A1, 2 -> A3, 3 -> A2. All three failed (5.
 | **Removing slow roads** | a slow road can be the low-energy way or the only way. Only a road that is both slower and uses more energy can go, and the better A* guess already skips those |
 | **Tabu search or a genetic algorithm** instead of annealing | usually not better, so not worth switching |
 | **A more stable search** (fixed number of steps) | does not fix dynamic losses, because they repeat exactly (2.2) |
+
+### 5.7 Plans B15, C1 and C2 – responder and reshuffle by work time (REJECTED)
+*Date: 27.12*
+
+- **B15:** one robot, the responder, holds at most one order known at the start, so it is soon free for new orders.
+- **C1 / C2 (team):** at every event all waiting orders are shared out again by work time (drive, wait, delivery, charging) and
+  weight. C1 has a responder that holds one waiting order, C2 has none. **B15 + C1 / B15 + C2:** that plan is one more start of B15's search.
+- **How:** dynamic days with the reserve fix, 1 run: public 8001-8100. Hidden-size 1-10: 2 runs, with and without the fix (never used there).
+
+| version | public, total | change | worse than the baseline | hidden-size, change |
+|---|---|---|---|---|
+| **main + reserve fix** | **1,074,486** | – | **3 days** | – |
+| B15 + C2 | 1,140,911 | +6.2% | 7 | +9.6% (noise) |
+| B15 | 1,146,636 | +6.7% | 7 | +4.5% (noise) |
+| B15 + C1 | 1,517,204 | +41% | 18 | +36% |
+| C2 | 1,889,903 | +76% | 32 | +137% |
+| C1 | 2,281,794 | +112% | 42 | +141% |
+
+- **Noise on hidden-size days:** the main solution itself cost 221,250 and 254,071 in its two runs (15% apart).
+- **Why C1 and C2 failed:** the rule picks the best-looking next order and never goes back; the search improves the whole plan.
+- **Why the responder failed:** a public day has 3 robots, so the other two carry nearly all known orders. With 2 robots (day 7173)
+  B15 cost 45,604 against 18,361.
+- **What spoke for them:** B15 + C1 won day 8036 (8,046 against the baseline's 10,956). On hidden-size day 3, B15 cost 7,884 / 8,364
+  against 14,641 / 14,372, but this is one day.
+- **Reliability:** no missed orders, stranded robots or failed plans in these runs; longest `replan()` 3.34 s.
+- **Raw results:** `stage2/our_stage2/measurements/plans_b15_c_27_12/`. **Code:** removed, see `docs/stage2/rejected/README.md`.
+- **Not tested then:** a responder only with 4 or more working robots; tested as d3 (5.8).
+
+### 5.8 Plans d1 to d17 and router2
+*Date: 27.12*
+
+- **Current** below = submitted + reserve fix (the version before this section's decisions). Test days, all dynamic unless it says static: public 8001-8100 (1 run), hidden-size 1-10 (2 runs), public static
+  8001-8040, hidden-size static 1-10, and 40 days with team 10's settings (7150-7189 without 7170, and 7337). "–" = the plan does not change these days.
+- **Reliability:** no missed order, stranded robot, failed plan or time failure in any of these runs.
+- **Names:** v2, v3 ... are later versions of a plan. d14 became router2.
+
+**Part 1, with the normal router (router1), against current:**
+
+| plan | from | idea | public dynamic (100) | worse days (current: 3) | hidden dynamic (10) | public static (40) | hidden static (10) | team 10's settings (40) | decision |
+|---|---|---|---|---|---|---|---|---|---|
+| d1 | – | simulate a pool of 24 good plans at the end | -2.2% | 5 | +4.6% | -1.6% | +5.6% | +0.3% | rejected |
+| d2 | C2 | three reshuffled lists as extra starts of `replan()` | +1.4% | 5 | +4.1% | – | – | -0.7% | rejected |
+| d3 | B15 | responder: 4+ robots, free again in 10 min | – | – | +17.3% | – | – | – | rejected |
+| d4 | – | start that first places the order that loses most by waiting | +0.2% | 4 | +4.9% | – | – | +0.5% | rejected |
+| d5 | – | restart the search until the time is used | test stopped early: 33 days, cheaper on most of them, all known days | | | | | | rejected: far more computing time, and d2, d4, d9 did not gain |
+| d6 | – | router that also counts the charging time of the used battery | +0.5% | 4 | -4.0% | -0.3% | +4.7% | **-4.7%** | replaced by router2 |
+| d7 | B16 | safe charging as one more choice at the end | +1.0% | 4 | +10.2% | – | – | -0.7% | rejected |
+| d8 | A2 | spare time for priority orders only | +2.0% | 6 | +4.8% | – | – | +5.1% | rejected |
+| d9 | B14 | ruin and recreate only when the search is stuck | -0.7% | 4 | -1.1% | -0.4% | +1.1% | +1.1% | rejected |
+| d10 | – | both reserves: every list also planned with the least reserve | +0.1% | 4 | +5.5% | +0.1% | +7.1% | -0.8% | rejected |
+| d11 | d10 | + 2 search runs with the least reserve | +1.2% | 5 | -5.8% | -0.5% | +7.7% | -0.2% | replaced by d11v2 |
+| d12 | d3 | helper (team): the responder takes one easy known order | – | – | +7.1% | – | – | – | rejected |
+| d13 | B16 | safe charging where chargers are far away | -0.4% | 3 | +11.9% | – | – | +21.3% | rejected |
+| d15 | – | of plans within 2%, the one whose robots are ready first | +1.3% | 6 | +6.2% | – | – | +1.6% | rejected |
+| d16 | B6 | price for busy robots looks at the next task only | -2.5% | 5 | +11.9% | – | – | +1.0% | rejected |
+| d17 | team | fast first: a small price while an order waits, next 3 orders | -2.0% | 6 | -4.6% | – | – | +10.6% | rejected: not repeated on unseen days |
+| d17v2 | d17 | 3x higher price | -1.6% | 7 | +6.0% | – | – | +5.6% | rejected |
+
+**router2** (from d6): battery costs half of its charging time, but only on maps with a battery under 50 or with chargers close by (the average
+building needs at most 17.2% of the battery to a charger; d6 helped there). Elsewhere it returns the fastest route as before.
+
+| days | change against router1 |
+|---|---|
+| team 10's settings (40) | **-4.7%** (19 better, 7 worse) |
+| public dynamic 8001-8100 | -0.9% (the rule was chosen on these days) |
+| public dynamic 8101-8200, unseen | +1.4%; -2.2% on the 29 changed days where it is active |
+| public static | -0.4% |
+| hidden-size 1-10 | not active on any of these maps |
+
+- **It also solves team 10's break without the reserve fix** (18,122 / 20,194 on 7173 / 7337), because it removes the cause. Both stay: the fix protects
+  the maps where router2 is not active.
+- **Decision (team): in `team09.py` since 27.12.** `LOW_ENERGY_ROUTES = False` gives router1. The team confirmed that a part B
+  router may return a route that is not the fastest.
+
+**Part 2, with router2, against current + router2:**
+
+| plan (with router2) | public dynamic (100) | worse days (current: 4) | hidden dynamic (runs per day) | public static | hidden static | team 10's settings | decision |
+|---|---|---|---|---|---|---|---|
+| d1 | -0.8% | 4 | +1.1% (4) | -1.5% | +7.1% | +4.5% | rejected |
+| d1v2: pool on static days only | – | – | – | -1.7% | +9.0% (1 run) | – | replaced by d1v3 |
+| d1v3: d1v2, but no work on days short of time | – | – | – | -1.7%; **+1.3%** on 60 new days | +2.5% (3 runs) | – | rejected |
+| d10 | +0.6% | 4 | +2.0% (4) | -0.1% | +7.3% | -0.1% | rejected |
+| d11 | -0.2% | 3 | -2.8% (4) | -0.8% | +9.1% | -1.3% | replaced by d11v2 |
+| d11v2: d11 with a 5% rule, 1 run, none on static days | +0.7% | 4 | -5.3% (2) | -0.6% | +1.1% | -1.1% | rejected: +2.3% on unseen days |
+| d17 | -1.9% | 5 | -4.4% (4) | – | – | +13.9% | rejected |
+| d17v2 | -0.2% | 8 | +0.9% (4) | – | – | +1.0% | rejected |
+| d17v3: off when the robots are overloaded | -1.1% | 6 | -4.1% (2) | – | – | +14.1% | rejected: the switch rarely acts |
+| d17v4: + a price in the last 10 minutes before a deadline | **-5.5%** | 5 | -7.7% (4) | – | – | +18.5% | replaced by d17v6 |
+| d17v5: d17 with 4+ robots | = current | 4 | +1.3% (2) | – | – | = current | rejected |
+| **d17v6: d17v4 with 3+ robots** | **-5.4%** | 3 | -4.2% (2) | – | – | 0.0% | **adopted** |
+| d11v2d17v6 | -4.9% | 5 | -8.4% (2) | -0.1% | -0.4% | -1.1% | tested; no better than d17v6 alone |
+
+**Checks on days no plan was chosen on:**
+
+| unseen dynamic days | version | change against current + router2 | 90% range | better / worse | days worse than the baseline |
+|---|---|---|---|---|---|
+| public 8101-8200 | d17v4 (= d17v6 with 3 robots) | **-4.7%** | -9.2 to -0.1 | 51 / 41 | 6 (current: 8) |
+| hidden-size 8001-8030, 2 runs per day | **d17v6** (8001-8010: d17v4) | **-1.7%** | -5.2 to +2.0 | 17 / 13 | 0 (current: 0) |
+| hidden-size 8001-8030, 2 runs per day | d11v2 | +2.3% | -3.1 to +7.7 | 12 / 18 | 1 |
+| hidden-size 8001-8030, 2 runs per day | d11v2d17v6 | -2.3% | -6.9 to +3.1 | 19 / 11 | 0 |
+| hidden-size 8001-8010, 2 runs per day | d17v5 | +4.2% | -2.0 to +10.9 | 5 / 5 | 0 |
+
+Over all 200 public days d17v4 / d17v6 is 5.1% cheaper (90% range -8.1 to -2.0). The rule set before the hidden-size check (at least 3% cheaper) was **not** met by
+d17v6; it is better or equal on every kind of day, but on hidden-size days the gain is not proven.
+**Decision (team): d17v6 is the final version.** Built into `team09_b.py` without the leftovers of the test file; with the clock switched off both plan
+identically on 31 of 31 days.
+
+**Official grader run of the final version** *(27.12, `stage2/our_stage2/results/final_27_12/`)*
+
+| days | final version | 19.12 (submitted) | baseline |
+|---|---|---|---|
+| public static 1 / 2 / 3 | 1,466 / 2,280 / 926 (share 109%) | 1,978 / 2,313 / 940 | 4,496 / 8,438 / 2,645 |
+| public dynamic 1 / 2 / 3 | 10,075 / 12,397 / 8,828 | 7,019 / 11,551 / 8,537 | 15,345 / 32,914 / 55,308 |
+| **hidden-size static 1-5, 77, 78** | share 100 / 100 / 100 / 100 / 108 / 126 / 123%: **109% together, 90% promise met** | 110% | – |
+| hidden-size dynamic 1 / 2 / 3 | 11,283 / 37,349 / **6,750** | 14,532 / 41,025 / 11,100 | 41,690 / 86,232 / 11,053 |
+| personal day 1009 static / dynamic | 707.5 (= best known) / 5,345 | 707.5 / 3,411 | 828 / 38,470 |
+| team 10's days 7173 / 7337 | 18,122 / 20,194, all orders delivered | 1 order missed on each | – |
+
+0 missed orders, 0 stranded robots, 0 router errors; longest `schedule()` 25.2 s of 30 s. The public dynamic days 1-3 and day 1009 dynamic are dearer than on
+19.12; single dynamic days differ much between versions, the comparison is the 200 public days above. The baseline uses our router, so router2 changes
+its cost on some maps.
+
+**What we learned:**
+1. **The search is good enough.** More or better search (d2, d4, d9) gives the same plans on about half of the days.
+2. **More plans to choose from do not help on dynamic days** (d1, d7, d10, d15): the simulator knows only today's orders.
+3. **Holding a robot back costs more than it brings** (B15, C1, d3, d12), also with 5 robots.
+4. **On hidden-size static days nothing may cost time:** d1, d10 and d11 were 7-9% dearer there. The promise is measured on these days.
+5. **Saving battery pays off on maps with a small battery** (d6, router2).
+6. **A gain on known days is not a result.** d17, d17v4 and d13 looked fine on the usual days and did not hold on unseen hidden-size days or new public days.
+   The same code differs by up to 15% between runs on hidden-size days.
+7. **Our "97 better / 3 worse" is optimistic:** on 8101-8200 the version with router1 is worse than the baseline on 8 days (6 of them by more than 10%).
+   Over both sets: 189 better, 11 worse; the total is 62% below the baseline on both.
+
+**Raw results:** `stage2/our_stage2/measurements/plans_d_27_12/`. The test files and their scripts were deleted on 27.12 (never in git);
+what every plan did is in the tables above and in `docs/stage2/rejected/README.md`.
 
 ---
 
@@ -943,7 +1112,7 @@ clear. These plans were expected to give 0.5-2%.
 | B5 + B4, B8 + B4 | would complete the comparison | B5 and B8 work best together, so half a package is not a candidate |
 | B5 + B8 + B4 on `base` and B12 | would show if the gain is general; B12 was the cheapest on hidden dynamic days | the three variants cost the same within 0.6%, and B12 + B6 loses the fewest days |
 | the other B4 settings (cross-exchange on dynamic days, search steps, the 680 of B6, the margin rule) | some were tuned on only 13 days, or with the old router | same noise problem; trying many values also finds "winners" by luck |
-| B15 on `base` and B12, and its other 5 variants | B6 and B15 both keep a robot free and may disturb each other | B15 itself has not shown a gain; first one run on the main solution |
+| B15 on `base` and B12, and its other 5 variants | B6 and B15 both keep a robot free and may disturb each other | B15 itself has not shown a gain; run on 27.12 and rejected (5.7) |
 | the other 33 special days | the hidden-size ones were never repeated | 68 of 69 repeats gave exactly the same cost |
 | other random numbers (`--rng 1`) | the only way to see if 2 losses against 4 is luck | if it is luck, the dynamic cost is still equal and the static gain stays, so the choice would not change |
 
@@ -1007,14 +1176,13 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 |---|---|---|---|
 | 16.12 | Robots get stranded when the busiest charger disappears | all versions, 4-5 of 8 days; possible in the live change of the defence; accepted weakness: the fix B16 was rejected on 17.12; explain it in the defence | sections 3.6-3.8 |
 | 16.12 | Make the grader result files and replays again | the files in `our_stage2/` are from 15.12 (B12 + B6) | section 7.5 |
-| 15.12 | **Plan B15, "responder" robot** | built on the main solution and crash-tested on public dynamic day 1 (16.12): no errors, 4,692 against 9,455. The 140 days are not run | `stage2/experiments/b15/PLANNING.md` |
 | 15.12 | Public dynamic days 1 and 2 got worse with B12 + B6 | better with the main solution: 11,816 -> 9,455 and 15,649 -> 11,551, still above the 7,995 and 9,808 before B12 + B6 | log B30 |
 | 12.12 | Keep a pool of 20-30 plans for the final simulation | proposed, not applied | `measurements/diag/hidden3_diagnosis.md` |
 | 14.12 | A1 with a better model of future orders | kept for later | log B17 |
 | 17.12 | Raise the promise from 50% to 90%? | the slow-machine check allows it; team decision open | section 7.2 |
 | 14.12 | Low-energy routes that avoid a charging stop | not measured; charging is ~30% of work time; needs a router change | [chat] |
 | 14.12 | Keep restarting the search while there is time, instead of 4 fixed restarts | not tested | [chat] |
-| 15.12 | Regret insertion: in `replan()`, first place the order that loses most by waiting | not tested; small gain expected | [chat] |
+| 15.12 | Regret insertion: in `replan()`, first place the order that loses most by waiting | tested 27.12 as d4: no gain (5.8) | [chat] |
 
 ---
 
@@ -1033,6 +1201,9 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 | 15.12 | B12 | 4x faster router, route reuse | only together with B6: alone it was worse on public dynamic days (6.2) | git commit 92c1fea (`backups/b12/`) |
 | 15.12 | B12 + B6 | availability cost | -2.7% over 240 runs, losses 5 -> 3 (5.4) | `backups/b12_b6/` |
 | **16.12** | **+ B5 + B8 + B4, the main solution** | partial charging, charger queues, 3rd `replan()` restart | static -5.6%, dynamic the same, losses 4 -> 2 (7.4, 7.5) | `our_stage2/` |
+| **27.12** | **+ reserve fix** | least battery reserve for orders that are blocked otherwise | delivers the orders of team 10's break (3.9) | `our_stage2/` |
+| 27.12 | + router2 | low-energy routes on maps with a small battery or close chargers | -4.7% with team 10's settings (5.8) | `backups/fix_router2/` |
+| **27.12** | **+ d17v6, the final version** | fast orders first, protected near their deadline, 3+ robots | public -5% over 200 days (5.8) | `our_stage2/` |
 
 **Finished and not accepted.** Reasons and numbers in 5.5; one row per file in `docs/stage2/rejected/README.md`.
 
@@ -1049,8 +1220,12 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 | B6 alone, B6 at 50% / 200% | availability cost without B12, or weaker / stronger | no gain, or worse than 100% |
 | B12 + A2 | fast router + spare time | public dynamic +9.9% |
 | B16 (17.12) | avoid tight charging, for a charger that disappears | normal dynamic days +4.5%, losses 2 -> 6 |
+| B15 (27.12) | one robot kept almost free for new orders | public dynamic +6.7%, worse days 3 -> 7 (5.7) |
+| C1, C2, B15 + C1, B15 + C2 (27.12) | waiting orders shared out again by work time | public dynamic +112% / +76% / +41% / +6.2% (5.7) |
+| least reserve for every order (27.12) | first version of the reserve fix | +1.8% over 159 days (3.9) |
+| d1 to d17 (27.12), all versions | extra choices, better starts, responder, fast first and others | one table in 5.8 |
 
-**Folders renamed on 16.12:** `stage2/check/` -> `stage2/backups/`, with plan B15 in `stage2/experiments/`; grader results and
+**Folders renamed on 16.12:** `stage2/check/` -> `stage2/backups/`, with plan B15 in `stage2/experiments/` (deleted 27.12, in git commit b22dc05); grader results and
 replays -> `our_stage2/results/`.
 
 **Files removed on 16.12** (with their old paths). Their results are in this log. All of them are in git, commit d063e0c.

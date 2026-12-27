@@ -1,0 +1,482 @@
+[
+{
+"name": "main",
+"seed": 1,
+"rep": 0,
+"cost": 2025.9,
+"baseline": 5658.3,
+"late": 0,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.44,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 1,
+"rep": 0,
+"cost": 2023.3,
+"baseline": 5658.3,
+"late": 2,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.72,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 1,
+"rep": 0,
+"cost": 2134.8,
+"baseline": 5658.3,
+"late": 1,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.59,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 2,
+"rep": 0,
+"cost": 17681.15,
+"baseline": 41024.3,
+"late": 13,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.42,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 2,
+"rep": 0,
+"cost": 19246.9,
+"baseline": 41024.3,
+"late": 12,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 26.09,
+"replan": 0,
+"log": [
+"low 1 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 2,
+"rep": 0,
+"cost": 17051.3,
+"baseline": 41024.3,
+"late": 14,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.7,
+"replan": 0,
+"log": [
+"low 1 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 3,
+"rep": 0,
+"cost": 1884.05,
+"baseline": 3759.8,
+"late": 0,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.41,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 3,
+"rep": 0,
+"cost": 1923.85,
+"baseline": 3759.8,
+"late": 1,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.64,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 3,
+"rep": 0,
+"cost": 1939.85,
+"baseline": 3759.8,
+"late": 0,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.52,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 4,
+"rep": 0,
+"cost": 1979.35,
+"baseline": 6552.6,
+"late": 0,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.41,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 4,
+"rep": 0,
+"cost": 2069.45,
+"baseline": 6552.6,
+"late": 1,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.7,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 4,
+"rep": 0,
+"cost": 1947.85,
+"baseline": 6552.6,
+"late": 0,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.61,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 5,
+"rep": 0,
+"cost": 12155.35,
+"baseline": 29048.0,
+"late": 12,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.36,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 5,
+"rep": 0,
+"cost": 12671.0,
+"baseline": 29048.0,
+"late": 12,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.59,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 5,
+"rep": 0,
+"cost": 13254.15,
+"baseline": 29048.0,
+"late": 12,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.48,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 6,
+"rep": 0,
+"cost": 2137.05,
+"baseline": 4868.15,
+"late": 1,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.36,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 6,
+"rep": 0,
+"cost": 2119.0,
+"baseline": 4868.15,
+"late": 2,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.72,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 6,
+"rep": 0,
+"cost": 2085.65,
+"baseline": 4868.15,
+"late": 1,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.58,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 7,
+"rep": 0,
+"cost": 10172.35,
+"baseline": 59484.3,
+"late": 8,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.47,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 7,
+"rep": 0,
+"cost": 9695.45,
+"baseline": 59484.3,
+"late": 10,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 26.03,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 7,
+"rep": 0,
+"cost": 10455.0,
+"baseline": 59484.3,
+"late": 10,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.67,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 8,
+"rep": 0,
+"cost": 7284.75,
+"baseline": 27827.75,
+"late": 5,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.42,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 8,
+"rep": 0,
+"cost": 9340.95,
+"baseline": 27827.75,
+"late": 6,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.77,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 8,
+"rep": 0,
+"cost": 10170.1,
+"baseline": 27827.75,
+"late": 10,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.67,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 9,
+"rep": 0,
+"cost": 2288.4,
+"baseline": 3718.35,
+"late": 2,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.39,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 9,
+"rep": 0,
+"cost": 2237.55,
+"baseline": 3718.35,
+"late": 3,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.67,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 9,
+"rep": 0,
+"cost": 2517.15,
+"baseline": 3718.35,
+"late": 4,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.44,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "main",
+"seed": 10,
+"rep": 0,
+"cost": 2857.55,
+"baseline": 10981.95,
+"late": 5,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.44,
+"replan": 0,
+"log": []
+},
+{
+"name": "both_final",
+"seed": 10,
+"rep": 0,
+"cost": 3408.8,
+"baseline": 10981.95,
+"late": 6,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.77,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+},
+{
+"name": "both_search",
+"seed": 10,
+"rep": 0,
+"cost": 3558.3,
+"baseline": 10981.95,
+"late": 4,
+"missed": [],
+"stranded": [],
+"valid": true,
+"sched": 25.58,
+"replan": 0,
+"log": [
+"low 0 1",
+"low 0 0"
+]
+}
+]

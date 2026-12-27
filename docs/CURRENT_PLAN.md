@@ -1,7 +1,7 @@
 # Current plan
 
 **Status on 19.12.2026: one current version for static and dynamic days (`team09_b.py` + `team09.py`); design document, test log, bug hunt, predictions and official results done.** **Submission: 23.12.2026.** What is left: the
-papers to hand in and preparing the defence. The PDFs to hand in are in `stage2/submission/`; checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
+papers to hand in and preparing the defence. The folder `stage2/submission/` was emptied on 27.12 and must be filled again; checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
 
 ## Rules of this file
 
@@ -34,6 +34,9 @@ is and switches on the right parts:
 | waiting penalty 0.05 | – | yes | 14.12 |
 | **B6** availability cost | – | yes | 15.12 |
 | **B4** third `replan()` restart | – | yes | 16.12 |
+| **reserve fix** for orders that are blocked otherwise | yes | yes | 27.12 |
+| **router2** low-energy routes on maps with a small battery or close chargers (`team09.py`) | yes | yes | 27.12 |
+| **d17v6** fast orders first, protected near their deadline, with 3+ robots | – | yes | 27.12 |
 
 Results: [log, 7.5](stage2/our_stage2/TEST_LOG_BY_THEME.md#75-the-main-solution-and-what-was-scrapped).
 
@@ -49,9 +52,11 @@ one version.
 
 ## To do before the submission on 23.12, in this order
 
+- [ ] **0. Added 27.12:** add the reserve fix, router2 and d17v6 ([log, 5.8](stage2/our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2))
+      to the papers; build the PDFs; fill `stage2/submission/`
 - [ ] **1. Commit** (added 19.12): nothing from 18-19.12 is in git yet (cleaner code, extended oracle, design PDF, test log,
       bug-hunt part 2, official results of 19.12, docs)
-- [ ] **2. Team reads the papers once** (added 19.12): the four PDFs in `stage2/submission/` (DESIGN, TEST_LOG, BUG_HUNT,
+- [ ] **2. Team reads the papers once** (added 19.12): the four PDFs for `stage2/submission/`, once they are built again (DESIGN, TEST_LOG, BUG_HUNT,
       PREDICTIONS_ANALYSIS)
 - [ ] **3. Optional: rest of the code review** (added 18.12): B2.3, B3, B5, B6 in
       [`stage2/our_stage2/CODE_REVIEW.md`](stage2/our_stage2/CODE_REVIEW.md); each changes results, so each needs a test run
@@ -66,41 +71,8 @@ one version.
 - [ ] **1. Prepare the defence: the live change** (added 17.12). Be ready to explain what breaks and what still works when the
       campus changes, for example when a charger disappears: [log, 3.6 to 3.8](stage2/our_stage2/TEST_LOG_BY_THEME.md#36-safety-check-of-the-main-solution)
 - [ ] **2. Optional: less computing time** (added 17.12). It is 5% of the grade; half the search time gave the same static results
-- [ ] **3. Optional: one run of B15** (added 16.12), see below. B15 is no longer in our file, only in the test
-      copy; if it wins, it must be added
-
-# Plan B15 – "responder" robot (optional)
-
-*Plan added 15.12. Full design: [`stage2/experiments/b15/PLANNING.md`](../stage2/experiments/b15/PLANNING.md)*
-
-**Idea:** one robot mainly serves orders that arrive during the day, and holds at most one order known at the start.
-
-**Why it is still worth one run:** orders that arrive during the day are our biggest cost, and B5 + B8 + B4 did not help them.
-
-**Main risk:** the other robots carry more of the known orders, which may then be late.
-
-- [ ] The 140 dynamic days, ~25-30 min (added 16.12)
-- [ ] Record the result, accepted or not (added 16.12)
-
-**Accept it only if all of these hold:**
-- dynamic cost about 8% lower: at most 1,840,000 against 2,000,369 of the main solution
-- at most 2 days lost to the lecturer
-- no errors, and `replan()` under 3.5 s
-- nothing changes on static days
-
-From `stage2/bench`:
-
-```
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 4 --seeds 1 3
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 4 --seeds 8001 8100
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 1 5
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 77 78
-py bench.py run ../experiments/b15/team09_b_b5_b8_b4_b15.py --tag main_b15 --router ../backups/b12_b6/team09.py --mode dynamic --jobs 1 --size hidden --seeds 8001 8030
-py bench.py report main_b15 --vs b12_b6__b5_b8_b4
-```
-
-The full test of the main solution is stored under the tag `b12_b6__b5_b8_b4`. `results.db` is not in git, so it is only on
-this PC.
+The full test of the main solution (16.12, without the reserve fix) is stored under the tag `b12_b6__b5_b8_b4`. `results.db` is not in git,
+so it is only on this PC.
 
 **Days of the full test:** public 8001-8100 and 1-3; hidden-size 1-5, 77, 78 and 8001-8030. That is 140 days, static and dynamic.
 
@@ -142,9 +114,6 @@ py bench.py report <tag> --vs <other tag> --only-repeat 0
 
 Sorted by preference; the order was suggested on 17.12 and is not agreed yet.
 
-1. Low-energy routes that avoid a charging stop: charging is ~30% of the work time, but the router must change (added 14.12)
-2. Regret insertion in `replan()`: place the order that loses most by waiting first; a small gain is expected (added 15.12)
 3. Keep restarting the search while there is time, instead of 4 fixed restarts (added 14.12)
 4. A pool of 20-30 plans for the final simulation (added 12.12)
-5. B15 with a lower B6 weight for the other robots, only if B15 helps (added 15.12)
 6. The B12 router without the route reuse: explains a result, but brings no gain by itself (added 15.12)

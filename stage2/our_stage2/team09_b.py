@@ -9,6 +9,8 @@ HOW IT WORKS
   Score of a plan    an estimate of the real cost: weighted lateness + alpha * work, plus the lateness caused by robots
                      waiting for each other at chargers (queue_cost). On dynamic days also two terms that keep robots
                      free for orders that arrive later: a price for waiting at a pickup, and a price for being busy.
+                     With 3 or more robots also a small price for every order that still waits (waiting_cost), so
+                     that fast orders are done first and little is left open when a new order arrives.
   Search             simulated annealing (anneal) with several restarts. A move changes at most two lists, so only the
                      changed ends of those lists are scored again.
   Final choice       every list found is turned into plans with three charging styles, and ctx.simulate - the real cost,
@@ -71,6 +73,15 @@ CHARGER_MARGIN = True
 CROSS_P = 0.1
 # Dynamic days only: average weighted lateness of an order that arrives while no robot is free (measured on 100 days).
 AVAIL_LATE = 680.0
+
+# Fast orders first (plan D17v6), dynamic days only, while new orders can still arrive: every order pays a little for the
+# time until it is delivered. A late second costs 1, so urgent orders still go before fast ones. The second price keeps an
+# order from being pushed back until it is late. Measured on 200 public days: -5%; with 2 robots it did harm, so it is off.
+WAITING_PRICE = 0.02                # per second until the delivery and weight
+SOON = 3                            # only the next orders of a robot count one by one: replan() changes the later ones
+LAST_SECONDS = 600                  # from this long before its deadline an order also pays ...
+LAST_PRICE = 0.1                    # ... this per second and weight
+FAST_FIRST_ROBOTS = 3               # only with at least this many robots (stranded ones do not count)
 
 # ---- memory kept between calls
 _PREV = {"seqs": None}                   # the last plan's order lists: the warm start of the next replan()
@@ -138,22 +149,26 @@ class Evaluator:
         self.avail_on, self.now, self.W, self.lam = False, 0, 0, 0.0          # see set_avail
         self._reserve = {}
         self._reserve2 = {}
+        self._blocked = {}
         self._opts = {}
         self.eager = False                                  # True = do not count the charging left for later
+        self.fast_first = False                             # True = every waiting order has a price (waiting_cost)
 
-    def set_avail(self, known, now):
+    def set_avail(self, known, now, robots):
         """Dynamic days: the price for keeping a robot busy. While new orders can still arrive (until W, the last release
         we know), a robot that is busy for D more seconds misses one with probability 1 - exp(-lam * D). lam = orders per
-        second, estimated from the orders known at the start."""
+        second, estimated from the orders known at the start. `robots` = how many robots we have."""
         known = list(known)
         W = max([o.release for o in known] + [now])
         n_start = sum(1 for o in known if o.known_at <= 0)
         self.avail_on = W > now and n_start > 0
         self.now, self.W, self.lam = now, W, (n_start / W if W > 0 else 0.0)
+        self.fast_first = robots >= FAST_FIRST_ROBOTS
 
     def copy_avail_to(self, other):
         """Give another Evaluator the same price for busy robots."""
         other.avail_on, other.now, other.W, other.lam = self.avail_on, self.now, self.W, self.lam
+        other.fast_first = self.fast_first
 
     def avail_cost(self, end_time):
         """Price for a robot that is busy until end_time (see set_avail)."""
@@ -161,7 +176,8 @@ class Evaluator:
         return AVAIL_LATE * (1.0 - math.exp(-self.lam * d)) if d > 0 else 0.0
 
     def _nearest_charger_energy(self, frm, skip=None):
-        """Least energy from building frm to a charger (other than `skip`); None if no charger can be reached."""
+        """Energy of the full-battery (fastest) routes from frm to the chargers other than `skip`: the lowest of them.
+        None if no charger can be reached."""
         best = None
         for c in self.chargers:
             if c != skip:
@@ -170,8 +186,22 @@ class Evaluator:
                     best = leg.energy
         return best
 
+    def _least_battery_to_charger(self, building):
+        """The router returns the FASTEST route the battery allows, not the one with the least energy. So ask again with
+        one unit less than the best route needs, until no charger can be reached. Full battery if none can be reached."""
+        best = None
+        battery = self.cap
+        while battery >= 0:
+            legs = [_route(self.ctx, building, c, battery) for c in self.chargers]
+            used = [leg.energy for leg in legs if leg is not None and not _has_charge_stop(leg)]
+            if not used:
+                break
+            best = min(used)
+            battery = int(best) - 1
+        return best if best is not None else self.cap
+
     def reserve(self, building):
-        """Battery needed to get from `building` to the nearest charger."""
+        """Battery needed to get from `building` to the nearest charger by the fastest route."""
         r = self._reserve.get(building)
         if r is None:
             if building in self.ctx.campus.chargers:
@@ -212,10 +242,26 @@ class Evaluator:
         pickup and between pickup and dropoff. Does not depend on the clock, so it is worked out only once."""
         key = (at, bat, order.id)
         opts = self._opts.get(key)
-        if opts is not None:
-            return opts
+        if opts is None:
+            opts = self._options_with(at, bat, order, self.reserve(order.dropoff))
+            if not opts and self._blocked_by_reserve(order):
+                opts = self._options_with(at, bat, order, self._least_battery_to_charger(order.dropoff))
+            self._opts[key] = opts
+        return opts
+
+    def _blocked_by_reserve(self, order):
+        """True if no robot could ever do `order` with the normal reserve, not even fully charged at any charger. Only then
+        is the least reserve used: it lets robots arrive emptier, which made ordinary days more expensive."""
+        blocked = self._blocked.get(order.id)
+        if blocked is None:
+            need = self.reserve(order.dropoff)
+            blocked = not any(self._options_with(c, self.cap, order, need) for c in self.chargers)
+            self._blocked[order.id] = blocked
+        return blocked
+
+    def _options_with(self, at, bat, order, need):
+        """The options of _options that arrive at the dropoff with at least `need` battery."""
         route, cap, tc = (lambda a, b, bat: _route(self.ctx, a, b, bat)), self.cap, self.tc
-        need = self.reserve(order.dropoff)
         # option = (before_tasks, task, work0, leg1_time, secs, end_battery, debt, q0, q1)
         #   debt   = charging seconds a partial charge leaves for later (0 for a full charge)
         #   q0, q1 = (charger, seconds until the robot gets there, charging seconds) before / after the pickup, or None
@@ -259,9 +305,7 @@ class Evaluator:
             for task, secs, end_battery, safe1, debt1, q1 in ways:
                 (opts if safe0 and safe1 else unsafe).append((before, task, work0, leg1.time, secs, end_battery,
                                                               debt0 + debt1, q0, q1))
-        opts = tuple(opts or unsafe)                       # keep the margin when we can, never drop the order
-        self._opts[key] = opts
-        return opts
+        return tuple(opts or unsafe)                       # keep the margin when we can, never drop the order
 
     def best(self, now, order):
         """The cheapest option for `order` for a robot that is free at now = (building, battery, time).
@@ -308,6 +352,19 @@ class RobotTrack:
         return self.cum[-1] + self.extra
 
 
+def waiting_cost(ev, items):
+    """The price of the orders of one robot that still wait (see WAITING_PRICE); items as in Evaluator.best.
+    Orders after the SOON-th pay as if they were delivered with it, so pushing an order back does not make it free."""
+    waiting = close = seconds = 0.0
+    for i, item in enumerate(items):
+        t_drop, deadline, weight = item[7:10]
+        if i < SOON:
+            seconds = t_drop - ev.now
+        waiting += weight * seconds
+        close += weight * max(0, min(LAST_SECONDS, t_drop + LAST_SECONDS - deadline))
+    return WAITING_PRICE * waiting + LAST_PRICE * close
+
+
 def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
     """Decode `seq`; reuse base's prefix up to from_idx (base must share seq[:from_idx]). INF if infeasible."""
     if base is None or from_idx == 0:
@@ -330,6 +387,8 @@ def decode_robot(ev, orders, start_state, seq, base=None, from_idx=0):
     track = RobotTrack(seq, states, cum, items)
     if ev.avail_on:
         track.extra = ev.avail_cost(states[-1][2])
+        if ev.fast_first:
+            track.extra += waiting_cost(ev, items)
     return track
 
 
@@ -694,7 +753,7 @@ def _schedule(day, ctx):
     known = known_orders(day)
     orders = {o.id: o for o in known}
     if ev.dynamic:
-        ev.set_avail(known, 0)
+        ev.set_avail(known, 0, len(robots_now))
     greedy = greedy_seqs(ev, robots_now, known)
     cost, plan, seqs = search(ctx, ev, orders, robots_now, [greedy],
                               SCHEDULE_ITERS_PER_ORDER * max(1, len(known)), SCHEDULE_RESTARTS, SCHEDULE_MIN_LEFT,
@@ -721,7 +780,7 @@ def _replan(state, event, ctx):
     pending = [state.orders[oid] for oid in state.pending]
     orders = {o.id: o for o in pending}
     if ev.dynamic:
-        ev.set_avail(state.orders.values(), state.time)
+        ev.set_avail(state.orders.values(), state.time, len(robots_now))
     starts = [greedy_seqs(ev, robots_now, pending)]
     warm = _warm_start(ctx, ev, orders, robots_now, REPLAN_MIN_LEFT + WARM_START_EXTRA)
     if warm is not None:

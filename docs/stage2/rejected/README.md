@@ -24,3 +24,35 @@ To run a copy directly with the grader, copy `../our_stage2/team09.py` (our part
 | `b6_availability/` | `team09_b_b6_p050/p100/p200.py` (tags `b6_p050/100/200`, current line); `team09_b_b12_b6_p050/p200.py` (tags `b12_b6_p050/200`, need the B12 router `rejected/b12_alone/team09.py`) | plan B6: availability cost p x 680 x (1 - exp(-lam x D)) per robot on dynamic days, in the search and the final choice; p = 50 / 100 / 200% | current line: public dynamic +0.4% / +1.6% / +1.5% (hidden +1.0% at 100%); B12 line: +1.1% (50%), -1.0% (200%) vs the solution | no gain on the current line; on the B12 line p = 100% was best (-1.9%) and became the candidate `backups/b12_b6/`, adopted 15.12 (CHATLOG_1 B30) |
 | `b12_alone/` | `team09_b_b12.py` + `team09.py` (B12 router) + `router_check.py` (tag `b12`); `team09_b_b12_b6_p100.py` = the tested source of the candidate | plan B12 alone: fast exact router + route reuse | public static -0.3%, public dynamic +1.4% (6 losses to the baseline), hidden static -34.5% (4 days at once), hidden dynamic 30 days -5.1% | scrapped as a stand-alone option: B12 + B6 (`backups/b12_b6/`) has the same static gains and is better on public dynamic days; the B12 router lives on in the official files since 15.12 (CHATLOG_1 B30) |
 | `stage2/experiments/b16/` (deleted 18.12; in git commit 92c1fea) | `team09_b_b16.py` (tag `b16`) | plan B16 (17.12): avoid legs where the router adds its own charging stop, so that a charger that disappears does not strand a robot | 8 robots fewer stranded in 24 missing-charger runs (19 -> 11); normal public dynamic days +4.5% against the main solution, losses 2 -> 6 | normal days are worth more than one possible live change; 11 of 24 runs still had a stranded robot |
+| `stage2/experiments/b15/` (deleted 27.12; in git commit b22dc05) | `team09_b_b5_b8_b4_b15.py`, `PLANNING.md` | plan B15 (tested 27.12): one "responder" robot is kept almost free for orders that arrive during the day | +6.7%, worse days 3 -> 7; 5 other settings, run on days 8036 / 8080 / 8082 only, did not win them either; hidden-size days +4.5% (noise) | a public day has 3 robots: with one held back, the other two carry nearly all known orders |
+| `stage2/experiments/c1_c2/` (deleted 27.12; never in git, see [`C1_C2.md`](C1_C2.md)) | `team09_b_c1/c2/b15c1/b15c2_*.py` | plans C1 / C2 (27.12): at every event share out all waiting orders again by work time, with / without a responder; alone, or as one more start of B15's search | C1 +112%, C2 +76%, B15 + C1 +41%, B15 + C2 +6.2% | the rule takes the best-looking next order and never improves the plan; the search does |
+| not a file of its own | `team09_b.py` with the least reserve for every order | the first version of the reserve fix (27.12) | +1.8% over 159 days | robots end deliveries nearly empty also when it is not needed; the adopted fix does it only for blocked orders ([log, 3.9](../our_stage2/TEST_LOG_BY_THEME.md#39-team-10s-break-and-the-reserve-fix-adopted)) |
+| `stage2/experiments/d_plans/` (deleted 27.12, never in git) | `dN/team09_b_dN_*.py` | plans d1 to d17 (27.12) | one table in the [log, 5.8](../our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2) | see the section at the end |
+| `stage2/experiments/both_reserves/` (deleted 27.12, never in git) | `team09_b_both_*.py` | the first files of d10 and d11 | the same as d10 and d11 | replaced by d10 and d11, same plans |
+
+## The plans of 27.12: why they were rejected, and how we tried to improve them
+
+**The rule we followed:** a plan that failed got a reason and, where we saw a way, an improved version. If that failed too and no real improvement was
+left, the plan was rejected. Two improvements worked and are in the final version: **router2** (from d6) and **d17v6** (from d17). Numbers:
+[test log, 5.8](../our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2).
+
+| idea | why it was rejected | how we tried to improve it | what came out |
+|---|---|---|---|
+| responder robot (B15) | one robot fewer for the known orders | **d3:** only with 4+ robots, free again in 10 minutes; **d12:** the responder also takes one easy known order | +17% and +7% on hidden-size days: holding a robot back costs more than it brings |
+| reshuffle by work time (C1, C2) | takes the best-looking next order and never improves the plan | with B15's search; **d2:** three such lists only as starts of the search | +6% to +41%, and +1.4%: the search finds equally good plans from any start |
+| safe charging (B16) | more charging and detours on normal days | **d7:** only as a choice at the end; **d13:** only on maps with far chargers | no gain, and +12% to +21%: the map rule was a coincidence |
+| spare time before deadlines (A2) | new orders had to wait | **d8:** only for priority orders | +2%: the normal orders became late instead |
+| ruin and recreate (B14) | one move costs about 40 normal ones | **d9:** only when the search is stuck | no change: the search is rarely stuck |
+| better start by regret (d4) | half of the days came out the same | none: d2 and d9 showed the same, the start is not the problem | – |
+| more restarts (d5) | needs far more computing time, which is graded | test stopped after 33 days (cheaper on most of them, too few to prove anything) | – |
+| pool of good plans (d1) | dearer on hidden-size days | **d1v2:** only on static days; **d1v3:** only with time to spare | the gain existed only on 40 known days; +1.3% on 60 new ones |
+| both reserves (d10) | robots are emptier when new orders arrive | **d11:** also in the search; **d11v2:** only if 5% cheaper; **d11v2d17v6:** together with the final plan | +2.3% on 30 unseen days; adds nothing to d17v6 |
+| safest of nearly equal plans (d15) | pays a little more after every event | none: a smaller limit only leads back to the old version | – |
+| price for the next task only (d16) | the work is spread less evenly | **d17:** keep the old price and add one for waiting orders | led to the final version |
+| fast orders first (d17) | gain not repeated on unseen days | **v2:** higher price; **v3:** off when overloaded; **v5:** only 4+ robots; **v4:** orders near their deadline protected; **v6:** v4 with 3+ robots | v2, v3, v5 rejected; **v6 adopted:** -5% on 200 public days |
+| low-energy routes (d6) | no gain on normal maps | **router2:** only where a small battery or close chargers make it pay off | **adopted:** -4.7% with team 10's settings |
+
+**Not tested, only judged:** d7v2 and d10v2 (their first versions had failed), the pairs of d1v3 (rejected with it), and the triple d1v3d11v2d17v6 (stopped).
+
+**Conclusion.** We improved every plan for which we saw a way. What is left as our main cost are orders that arrive while all robots are busy; no plan that keeps
+robots free for them paid off. We do not claim that nothing better exists: we claim that every idea we had was built and measured, or has a written reason why not.
