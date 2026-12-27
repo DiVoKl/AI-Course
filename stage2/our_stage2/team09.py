@@ -1,8 +1,10 @@
 """
 team09.py - team 9, part B: the router the robots drive with (our part A solution, made faster).
 
-solve() finds the fastest route for one robot, as an exact A* search over states (building, battery). Two things make
-it faster than in part A without changing any answer:
+solve() finds the best route for one robot, as an exact A* search over states (building, battery). On most maps that is the
+fastest route, as in part A. Where a small battery or close chargers make it pay off, it is the route with the least
+time + ENERGY_SHARE * (time to charge the used battery again): a little slower, but the robot charges less later
+(router2, 27.12). LOW_ENERGY_ROUTES = False gives the fastest route on every map again. Two things make the search faster:
   1. The campus map is kept between calls. Every call still reads all roads (one world.edges_from per building, well
      inside the call budget) and compares them with the kept copy, so a changed campus (world_change) is noticed and
      the map is rebuilt.
@@ -13,8 +15,14 @@ it faster than in part A without changing any answer:
 """
 import heapq
 
-CONTRACT = {"optimal": True}
+CONTRACT = {"optimal": True}           # part A only; with low-energy routes the answer is not always the fastest route
 INF = float("inf")
+
+# ---------------------------------------------------------------------------------------- low-energy routes (router2, 27.12)
+LOW_ENERGY_ROUTES = True            # False = always the fastest route (router1)
+ENERGY_SHARE = 0.5                  # one unit of battery costs this share of the time to charge it again ...
+SMALL_BATTERY = 50                  # ... on maps with less capacity than this
+NEAR_CHARGERS = 0.172               # ... or where the average building needs at most this share of the battery to a charger
 
 # ---------------------------------------------------------------------------------------- the campus, kept between calls
 # The kept campus: "signature" (to notice changes), roads out of and into every building, and the guess tables per goal.
@@ -37,7 +45,27 @@ def _read_campus(world):
                 roads_in.setdefault(e.to, []).append((u, e))
         _CAMPUS.clear()
         _CAMPUS.update(signature=signature, roads_out=roads_out, roads_in=roads_in, guess_tables={})
+        _CAMPUS["share"] = _energy_share(_CAMPUS, world)
     return _CAMPUS
+
+
+def _energy_share(campus, world):
+    """ENERGY_SHARE on maps where low-energy routes pay off, else 0 (the fastest route)."""
+    if not LOW_ENERGY_ROUTES:
+        return 0
+    if world.capacity < SMALL_BATTERY:
+        return ENERGY_SHARE
+    need = {c: 0 for c in world.chargers}                    # least energy from every building to its nearest charger
+    queue = [(0, c) for c in sorted(need)]
+    while queue:
+        d, v = heapq.heappop(queue)
+        if d > need[v]:
+            continue
+        for u, e in campus["roads_in"].get(v, ()):
+            if d + e.energy < need.get(u, INF):
+                need[u] = d + e.energy
+                heapq.heappush(queue, (need[u], u))
+    return ENERGY_SHARE if sum(need.values()) <= NEAR_CHARGERS * world.capacity * len(need) else 0
 
 
 # ----------------------------------------------------------------------------- the A* guess: exact distances to the goal
@@ -62,8 +90,8 @@ def _guess_tables(campus, world, goal):
     """Fastest time, least energy and least time + charging to the goal, from every building (kept per goal)."""
     tables = campus["guess_tables"].get(goal)
     if tables is None:
-        tc = world.charge_time
-        tables = (_distance_to(campus, goal, lambda e: e.time),
+        tc, share = world.charge_time, campus["share"]
+        tables = (_distance_to(campus, goal, lambda e: e.time + share * tc * e.energy),
                   _distance_to(campus, goal, lambda e: e.energy),
                   _distance_to(campus, goal, lambda e: e.time + tc * e.energy))
         campus["guess_tables"][goal] = tables
@@ -82,11 +110,12 @@ def _plan_to(state, parent):
 
 
 def solve(world, start, goal, battery):
-    """Fastest plan from start to goal with this battery: a list of ("move", v) / ("charge",); None = no route."""
+    """Best plan (least time, or time + battery, see above) from start to goal with this battery: a list of ("move", v) / ("charge",); None = no route."""
     if start == goal:
         return []
     campus = _read_campus(world)
     time_to, energy_to, cost_to = _guess_tables(campus, world, goal)
+    share = campus["share"]
     tc, cap, chargers, roads_out = world.charge_time, world.capacity, world.chargers, campus["roads_out"]
 
     def guess(u, b):
@@ -96,7 +125,7 @@ def solve(world, start, goal, battery):
         t = time_to.get(u)
         if t is None:
             return INF                           # the goal cannot be reached from u
-        return max(t + tc * max(0, energy_to[u] - b), cost_to[u] - tc * b)
+        return max(t + (1 - share) * tc * max(0, energy_to[u] - b), cost_to[u] - (1 - share) * tc * b)
 
     first_guess = guess(start, battery)
     if first_guess == INF:
@@ -116,9 +145,9 @@ def solve(world, start, goal, battery):
         if any(b2 >= b and t2 <= t for b2, t2 in done):
             continue                             # already here earlier with at least this battery: nothing new
         done.append((b, t))
-        steps = [(e.to, b - e.energy, e.time, ("move", e.to)) for e in roads_out[u] if b >= e.energy]
+        steps = [(e.to, b - e.energy, e.time + share * tc * e.energy, ("move", e.to)) for e in roads_out[u] if b >= e.energy]
         if u in chargers and b < cap:
-            steps.append((u, b + 1, tc, ("charge",)))
+            steps.append((u, b + 1, (1 - share) * tc, ("charge",)))
         for v, nb, dt, action in steps:
             nt = t + dt
             if nt < best_time.get((v, nb), INF):

@@ -1,6 +1,9 @@
 # Part B submission (due 23.12.2026)
 
-The papers to hand in are the PDFs in [`docs/stage2/submission/`](../submission/); that folder holds nothing else. Their
+**27.12: the folder was emptied and must be filled again; until then the PDF links below do not work**
+([how to restore the old files](../submission/README.md)).
+
+Everything to hand in goes into [`docs/stage2/submission/`](../submission/): the four PDFs and copies of the code and result files. Their
 sources (`.md`) are in this folder. The plan for finishing is in [`docs/CURRENT_PLAN.md`](../../CURRENT_PLAN.md).
 
 ## What we hand in (from the project document)
@@ -16,6 +19,11 @@ sources (`.md`) are in this folder. The plan for finishing is in [`docs/CURRENT_
 | Grader result files | `stage2/our_stage2/results/` | done 19.12 with the final code: 0 errors, promise met (110%) |
 
 After editing a source `.md`, build its PDF again and replace the one in `submission/`.
+
+**The submission folder also holds copies of the files to hand in** (19.12): `team09_b.py`, `team09.py`,
+`faulty_scheduler_fixed.py`, `my_oracle_b.py`, `predictions_b.json` and `results/results_*.json`. The working originals stay
+in `stage2/our_stage2/`; if one of them changes, copy it into `submission/` again. Checked: the grader runs the copies from
+the submission folder (public day 1 static 1,977.85, 0 errors).
 
 ## Other preparation files (not handed in)
 

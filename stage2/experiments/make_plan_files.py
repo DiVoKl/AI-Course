@@ -4,7 +4,8 @@ make_plan_files.py - writes the plan files that are still needed (docs/CURRENT_P
 
 Every plan (B4, B5, B8, B15) is written once, here, behind an on/off switch, and added to backups/b12_b6/team09_b.py:
     backups/b12_b6/team09_b_b5_b8_static.py     backup: B5 + B8 on static days, plain B12 + B6 on dynamic days
-    experiments/b15/team09_b_b5_b8_b4_b15.py    open test: the main solution + B15
+Plan B15 was tested and rejected on 27.12 (docs: TEST_LOG_BY_THEME.md 5.7), so its test file is no longer written. Its switch
+stays here, off, because the backup file contains it.
 The main solution, our_stage2/team09_b.py, is this file's B5 + B8 + B4 version; this script never writes to it.
 Until 16.12 it wrote 8 files in each of base/, b12/ and b12_b6/. To get one back, add it to VARIANTS and FOLDERS.
 """
@@ -13,7 +14,7 @@ import ast, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 BACKUPS = os.path.join(os.path.dirname(HERE), "backups")
 FOLDERS = ["b12_b6"]
-VARIANTS = [("B5", "B8", "B4", "B15")]
+VARIANTS = []                                    # was B5 + B8 + B4 + B15, rejected 27.12
 STATIC_ONLY = ("b12_b6", ("B5", "B8"))           # one more file: these plans on static days only
 
 SETTINGS = '''

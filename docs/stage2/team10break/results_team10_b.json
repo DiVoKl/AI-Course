@@ -1,0 +1,134 @@
+{
+ "team_file": "team09_b.py",
+ "router_file": "team09.py",
+ "size": "public",
+ "contract": {
+  "improve": 0.9
+ },
+ "days": [
+  {
+   "seed": 7173,
+   "size": "public",
+   "mode": "dynamic",
+   "params": {
+    "robots": 2,
+    "orders": 18,
+    "tightness": 1.0,
+    "downs": 1,
+    "campus": {
+     "cap": 40,
+     "charger_frac": 0.05,
+     "one_way_frac": 0.3
+    }
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 24499.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 7.24,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16
+     ],
+     "missed": [
+      17
+     ],
+     "stranded": [],
+     "queue_wait": 60.0,
+     "replans": [
+      {
+       "time": 440,
+       "kind": "new_orders",
+       "secs": 2.037,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1020,
+       "kind": "new_orders",
+       "secs": 1.678,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2080,
+       "kind": "new_orders",
+       "secs": 1.74,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3630,
+       "kind": "new_orders",
+       "secs": 1.721,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4830,
+       "kind": "robot_down",
+       "secs": 1.049,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6440,
+       "kind": "new_orders",
+       "secs": 1.6,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7890,
+       "kind": "new_orders",
+       "secs": 0.435,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8420,
+       "kind": "new_orders",
+       "secs": 0.131,
+       "error": null,
+       "over": false
+      }
+     ],
+     "router": {
+      "requests": 33003,
+      "cache_hits": 32266,
+      "solver_runs": 724,
+      "edge_calls": 43440,
+      "no_route": 161,
+      "errors": 0,
+      "solver_secs": 0.6105084080001006,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 99,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 24499.2,
+   "replay": "replay_team09_b_public_7173_custom.html"
+  }
+ ],
+ "contract_check": null
+}

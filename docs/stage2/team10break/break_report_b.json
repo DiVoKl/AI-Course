@@ -1,0 +1,6 @@
+try  0 seed 7173 {"robots": 2, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}} -> BROKEN
+       orders never delivered: [17]
+
+Remember: it counts only if the day is solvable - run YOUR scheduler on the same day and compare.
+Saved break_report_b.json. Reproduce:
+  py grader_b.py team09_b.py --seeds 7173 --mode dynamic --params "{\"robots\": 2, \"orders\": 18, \"tightness\": 1.0, \"downs\": 1, \"campus\": {\"cap\": 40, \"charger_frac\": 0.05, \"one_way_frac\": 0.3}}" --show

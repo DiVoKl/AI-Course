@@ -29,11 +29,16 @@
 | `tools/diag_day.py` | test tool: rebuilds a static day, compares our estimate with the simulator per order |
 | `tools/event_test.py` | test tool: injects events the grader does not generate (unknown kind, world_change ...) |
 | `tools/router_check.py` | test tool: the old router against ours on 2,500 random routes |
+| `measurements/bench_16_12/` | per-day results (cost, lateness, work, missed, stranded, times) of the final version and the baseline on the 140 bench days, exported 19.12 from `results.db` – the source of the 100-day and 30-day numbers in the papers |
 | `../bench/` | test bench (14.12): `bench.py` runs any version on seeds 8001-8100 and stores every run in `results.db` (not in git); see `docs/logs/CHATLOG_1.md` B16. Reset 15.12: old data summarized in [`docs/SUMMARY_before_reset.md`](../../SUMMARY_before_reset.md), new runs one day at a time (B30) |
 | `../backups/base/`, `../backups/b12/` | deleted 18.12 (in git commit 92c1fea): the version before 15.12, and the same with the fast router only |
 | `../backups/b12_b6/` | backup: B12 + B6, the version before 16.12; also `team09_b_b5_b8_static.py` (B5 + B8 on static days only) |
-| `../experiments/make_plan_files.py` | writes the two test files `../backups/b12_b6/team09_b_b5_b8_static.py` and `../experiments/b15/team09_b_b5_b8_b4_b15.py`; change a plan here, not in the files |
-| `../experiments/b15/PLANNING.md` | design of plan B15 (optional, not run yet) |
+| `../experiments/make_plan_files.py` | writes the backup `../backups/b12_b6/team09_b_b5_b8_static.py`; change a plan here, not in the file. Plan B15 was rejected on 27.12, so its test file is no longer written |
+| `measurements/plans_b15_c_27_12/` | raw results of the rejected plans B15, C1 and C2 (27.12); the code was removed, see `docs/stage2/rejected/README.md` |
+| `results/final_27_12/` | official grader run of the final version (27.12): the source of its numbers; the files one level up are from 19.12 |
+| `measurements/plans_d_27_12/` | raw results of plans d1 to d17 and router2 (27.12); test log 5.8 |
+| `../backups/fix_router2/` | backup: the final version without d17v6 |
+| `tools/update_version_map.py` | adds the results of 27.12 to `docs/VERSION_MAP.pdf` |
 
 The official course files stay untouched in `../teachers_stage2/` (updated on 14.12 to the lecturer's new `fleet.py`, `grader_b.py`, `break_it_b.py`; the previous versions are in git, before commit 1103020). There is no need to copy them: run the grader
 from there, with this folder as the current directory (the grader finds `team09.py` next to `team09_b.py`):
