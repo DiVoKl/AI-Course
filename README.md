@@ -12,7 +12,7 @@ A delivery-robot project in two stages:
 | stage 1 | handed in, break reports done |
 | stage 2 solution | final version since 27.12: reserve fix, low-energy routes, fast orders first; promise 90% (`CONTRACT`) |
 | stage 2 grader results | run 27.12 with the final code: 0 errors, nothing missed or stranded, promise met (109% on the hidden days); `stage2/our_stage2/results/final_27_12/` |
-| stage 2 papers | sources updated 27.12, **PDFs still to be built**; the final code and the break reports are in [`docs/stage2/submission/`](docs/stage2/submission/); checklist: [`SUBMISSION_CHECKLIST.md`](docs/stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
+| stage 2 papers | updated 27.12, with the final code in [`docs/stage2/submission/`](docs/stage2/submission/); checklist: [`SUBMISSION_CHECKLIST.md`](docs/stage2/our_stage2/SUBMISSION_CHECKLIST.md) |
 
 ## Where to start
 

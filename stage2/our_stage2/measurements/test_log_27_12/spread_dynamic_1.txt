@@ -1,0 +1,10 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, dynamic
+   cost 10075.05   late orders 7   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 6.0 s | router: 89072 requests, 86942 cache hits, 2111 solver runs, 391 'no route', 0 ERRORS | what-if simulations 102
+   replan(): 9 calls, max 3.05 s
+   5 runs: mean 9002, min 4711, max 10075, stdev 2399
+   baseline cost 15344.85 -> yours is 41% lower
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/spread_dynamic_1.json

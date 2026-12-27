@@ -55,7 +55,7 @@ versions smaller than this spread proves nothing.
 **Result:** static days hardly move; a dynamic day can move by a factor of 2 (day 1: 4,711 to 10,075).
 
 **What we did about it:** we never judge a change on one day or one run. Changes are judged on the total of 100 test days
-(public size) and 30 at hidden size, and since 27.12 also on days we never chose anything on (section 5).
+(public size) and 30 at hidden size, and since 27.12 also on fresh days (section 5).
 
 ## 3. Our own tests: low battery, busy chargers, late orders
 
@@ -105,14 +105,15 @@ baseline's 1,157,765: `replan()` gives a stranded robot's orders to the others.
 **What we did:** a fix that avoids such legs halved the strandings but cost +4.5% on 103 normal dynamic days and lost 6 days
 to the baseline instead of 2, so we rejected it and kept this as a known weakness (design document, c).
 
-## 5. Days we never chose anything on
+## 5. Checking the changes of 27.12 on fresh days
 
-**What and why:** on 27.12 we tried about 30 changes on the same test days. The best of many versions always looks better than it is, so every
-candidate had to repeat its gain on days that no decision had used.
+**What and why:** on 27.12 we tried about 30 changes on the same test days. The best of many versions always looks better than it is, so the
+best candidates had to repeat their gain on days that were not used to find them.
 
-**How:** the same runs on 100 other public days (8101-8200) and 30 hidden-size days (8001-8030, 2 runs each), dynamic.
+**How:** the same runs on 100 other public days (8101-8200) and 30 hidden-size days (8001-8030, 2 runs each), dynamic. The public ones
+were never used before; the hidden-size ones had helped to choose versions up to 19.12, but none of these changes.
 
-| change | on known days | on unseen days | decision |
+| change | on known days | on fresh days | decision |
 |---|---|---|---|
 | fast orders first, protected near the deadline ([l]) | public -5.4% | public **-4.7%**, hidden size -1.7% | adopted |
 | fast orders first without protection | hidden size -4.4% | +0.7% | rejected |

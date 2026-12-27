@@ -1,0 +1,18 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, dynamic {"tightness": 0.4}
+   cost 15310.7    late orders 11  missed 0   stranded robots 0   charger queues 410 s
+   schedule() 5.4 s | router: 80372 requests, 78480 cache hits, 1873 solver runs, 350 'no route', 0 ERRORS | what-if simulations 93
+   replan(): 9 calls, max 2.12 s
+
+=== public day 2, dynamic {"tightness": 0.4}
+   cost 28046.15   late orders 14  missed 0   stranded robots 0   charger queues 154 s
+   schedule() 3.3 s | router: 91012 requests, 88907 cache hits, 2082 solver runs, 374 'no route', 0 ERRORS | what-if simulations 102
+   replan(): 10 calls, max 0.98 s
+
+=== public day 3, dynamic {"tightness": 0.4}
+   cost 24754.15   late orders 10  missed 0   stranded robots 0   charger queues 25 s
+   schedule() 3.8 s | router: 48356 requests, 46606 cache hits, 1731 solver runs, 317 'no route', 0 ERRORS | what-if simulations 84
+   replan(): 10 calls, max 0.62 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/late_ours.json

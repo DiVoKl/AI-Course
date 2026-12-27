@@ -1,0 +1,226 @@
+{
+ "team_file": "team09_b.py",
+ "router_file": "team09.py",
+ "size": "public",
+ "contract": {
+  "improve": 0.9
+ },
+ "days": [
+  {
+   "seed": 1,
+   "size": "public",
+   "mode": "static",
+   "params": {
+    "robots": 2,
+    "orders": 5,
+    "downs": 0
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 344.4,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 1.3,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 0.0,
+     "replans": [],
+     "router": {
+      "requests": 3786,
+      "cache_hits": 3373,
+      "solver_runs": 410,
+      "edge_calls": 24600,
+      "no_route": 69,
+      "errors": 0,
+      "solver_secs": 0.15094679986941628,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 9,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 344.4,
+   "oracle_cost": 322.20000000000005
+  },
+  {
+   "seed": 2,
+   "size": "public",
+   "mode": "static",
+   "params": {
+    "robots": 2,
+    "orders": 5,
+    "downs": 0
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 250.0,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 1.22,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 0.0,
+     "replans": [],
+     "router": {
+      "requests": 4093,
+      "cache_hits": 3584,
+      "solver_runs": 506,
+      "edge_calls": 30360,
+      "no_route": 62,
+      "errors": 0,
+      "solver_secs": 0.22176390001550317,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 3,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 250.0,
+   "oracle_cost": 223.75
+  },
+  {
+   "seed": 3,
+   "size": "public",
+   "mode": "static",
+   "params": {
+    "robots": 2,
+    "orders": 5,
+    "downs": 0
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 344.85,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 1.83,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 0.0,
+     "replans": [],
+     "router": {
+      "requests": 3370,
+      "cache_hits": 2849,
+      "solver_runs": 519,
+      "edge_calls": 31140,
+      "no_route": 38,
+      "errors": 0,
+      "solver_secs": 0.2997270999767352,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 6,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 344.85,
+   "oracle_cost": 337.95000000000005
+  },
+  {
+   "seed": 4,
+   "size": "public",
+   "mode": "static",
+   "params": {
+    "robots": 2,
+    "orders": 5,
+    "downs": 0
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 360.7,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 1.95,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 343.0,
+     "replans": [],
+     "router": {
+      "requests": 4444,
+      "cache_hits": 3831,
+      "solver_runs": 613,
+      "edge_calls": 36780,
+      "no_route": 128,
+      "errors": 0,
+      "solver_secs": 0.5370373999176081,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 6,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 360.7,
+   "oracle_cost": 352.3
+  },
+  {
+   "seed": 5,
+   "size": "public",
+   "mode": "static",
+   "params": {
+    "robots": 2,
+    "orders": 5,
+    "downs": 0
+   },
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 355.9,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 2.06,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 0.0,
+     "replans": [],
+     "router": {
+      "requests": 5417,
+      "cache_hits": 4892,
+      "solver_runs": 522,
+      "edge_calls": 31320,
+      "no_route": 64,
+      "errors": 0,
+      "solver_secs": 0.7190201001722016,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 9,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 355.9,
+   "oracle_cost": 345.1
+  }
+ ],
+ "contract_check": null
+}

@@ -1,0 +1,30 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 739.6      late orders 0   missed 0   stranded robots 0   charger queues 207 s
+   schedule() 5.2 s | router: 18424 requests, 16122 cache hits, 2289 solver runs, 584 'no route', 0 ERRORS | what-if simulations 18
+
+=== public day 1, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 862.4      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 3.7 s | router: 31016 requests, 29174 cache hits, 1819 solver runs, 476 'no route', 0 ERRORS | what-if simulations 120
+   replan(): 7 calls, max 1.34 s
+
+=== public day 2, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 970.55     late orders 0   missed 0   stranded robots 0   charger queues 51 s
+   schedule() 4.0 s | router: 15828 requests, 14075 cache hits, 1741 solver runs, 330 'no route', 0 ERRORS | what-if simulations 21
+
+=== public day 2, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 1461.55    late orders 2   missed 0   stranded robots 0   charger queues 508 s
+   schedule() 1.9 s | router: 25359 requests, 24224 cache hits, 1119 solver runs, 195 'no route', 0 ERRORS | what-if simulations 132
+   replan(): 11 calls, max 0.61 s
+
+=== public day 3, static {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 872.1      late orders 0   missed 0   stranded robots 0   charger queues 60 s
+   schedule() 3.4 s | router: 14588 requests, 12845 cache hits, 1732 solver runs, 435 'no route', 0 ERRORS | what-if simulations 18
+
+=== public day 3, dynamic {"robots": 6, "campus": {"charger_frac": 0.05}}
+   cost 1044.0     late orders 0   missed 0   stranded robots 0   charger queues 473 s
+   schedule() 2.5 s | router: 22912 requests, 21593 cache hits, 1301 solver runs, 358 'no route', 0 ERRORS | what-if simulations 96
+   replan(): 7 calls, max 0.59 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/busy_ours.json

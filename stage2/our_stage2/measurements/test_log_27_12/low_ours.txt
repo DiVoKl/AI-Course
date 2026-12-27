@@ -1,0 +1,30 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static {"campus": {"cap": 30}}
+   cost 725.0      late orders 0   missed 0   stranded robots 0   charger queues 33 s
+   schedule() 7.8 s | router: 53434 requests, 51665 cache hits, 1755 solver runs, 523 'no route', 0 ERRORS | what-if simulations 9
+
+=== public day 1, dynamic {"campus": {"cap": 30}}
+   cost 1293.05    late orders 2   missed 0   stranded robots 0   charger queues 41 s
+   schedule() 2.2 s | router: 92594 requests, 91264 cache hits, 1307 solver runs, 381 'no route', 0 ERRORS | what-if simulations 108
+   replan(): 11 calls, max 0.91 s
+
+=== public day 2, static {"campus": {"cap": 30}}
+   cost 767.65     late orders 0   missed 0   stranded robots 0   charger queues 310 s
+   schedule() 5.1 s | router: 38917 requests, 37463 cache hits, 1440 solver runs, 630 'no route', 0 ERRORS | what-if simulations 18
+
+=== public day 2, dynamic {"campus": {"cap": 30}}
+   cost 1501.2     late orders 7   missed 0   stranded robots 0   charger queues 109 s
+   schedule() 1.3 s | router: 96248 requests, 95019 cache hits, 1205 solver runs, 520 'no route', 0 ERRORS | what-if simulations 138
+   replan(): 12 calls, max 0.73 s
+
+=== public day 3, static {"campus": {"cap": 30}}
+   cost 482.65     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 5.3 s | router: 37549 requests, 36267 cache hits, 1268 solver runs, 591 'no route', 0 ERRORS | what-if simulations 18
+
+=== public day 3, dynamic {"campus": {"cap": 30}}
+   cost 567.0      late orders 0   missed 0   stranded robots 0   charger queues 15 s
+   schedule() 3.5 s | router: 65829 requests, 64789 cache hits, 1022 solver runs, 480 'no route', 0 ERRORS | what-if simulations 81
+   replan(): 7 calls, max 0.89 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/low_ours.json

@@ -1,0 +1,4 @@
+hidden day 1 no_charger    cost   16777.3 | sched 13.0s, replans 24 (max 3.12s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+hidden day 2 no_charger    cost   53233.3 | sched 18.7s, replans 18 (max 3.14s, 0 crashed) | stranded [4] missed [] warnings 1 router_err 0 checker ok
+      warning: t=7200: robot 4 STRANDED at building 3 (battery 2): router failed from 3 to 103 with battery 2
+hidden day 3 no_charger    cost   24682.9 | sched 8.2s, replans 22 (max 2.50s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok

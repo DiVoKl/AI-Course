@@ -1,7 +1,7 @@
 # Current plan
 
 **Status on 19.12.2026: one current version for static and dynamic days (`team09_b.py` + `team09.py`); design document, test log, bug hunt, predictions and official results done.** **Submission: 23.12.2026.** What is left: the
-papers to hand in and preparing the defence. `stage2/submission/` has the final code and the break reports (27.12); the PDFs of the papers must still be built; checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
+papers to hand in and preparing the defence. `stage2/submission/` has the final code, the papers and the break reports (27.12); checklist: [`stage2/our_stage2/SUBMISSION_CHECKLIST.md`](stage2/our_stage2/SUBMISSION_CHECKLIST.md).
 
 ## Rules of this file
 
@@ -52,8 +52,7 @@ one version.
 
 ## To do before the submission on 23.12, in this order
 
-- [ ] **0. Added 27.12:** build the PDFs of the four papers (sources updated) and of the answer to team 10, check that the design document has
-      at most 3 pages, copy them and the result files into `stage2/submission/`
+- [x] **0. Added 27.12:** the PDFs of the four papers and of the answer to team 10 are built and in `stage2/submission/`; the design document has 3 pages
 - [ ] **1. Commit** (added 19.12): nothing from 18-19.12 is in git yet (cleaner code, extended oracle, design PDF, test log,
       bug-hunt part 2, official results of 19.12, docs)
 - [ ] **2. Team reads the papers once** (added 19.12): the four PDFs for `stage2/submission/`, once they are built again (DESIGN, TEST_LOG, BUG_HUNT,

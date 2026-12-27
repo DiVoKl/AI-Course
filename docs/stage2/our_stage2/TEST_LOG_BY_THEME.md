@@ -1160,6 +1160,7 @@ These were decided while building the scheduler and are explained in `DESIGN.md`
 **Dropping very late orders to lower the cost** – *declined* (`DESIGN.md` e)
 - **Why it looks attractive:** an order more than 7,200 s late costs more than a missed one. On public day 2 with 35 orders,
   two orders were 7,803 s and 9,945 s late: (7,803 - 7,200) + (9,945 - 7,200) = 3,348 saved, about 5%.
+- **Repeated 27.12, final version, two runs:** 3 and 4 orders over 2 h late (7,639 to 10,478 s); dropping them would save 6,837 (9%) and 3,517 (5%).
 - **Why declined:** two customers would never get their parcels.
 
 **Promising 75% or 90% in the contract** – *declined on 12.12, changed to 90% on 18.12* (`PROMISE_NOTES.md`, 7.2)

@@ -28,7 +28,7 @@ py grader_b.py faulty_scheduler.py --router team09.py --size hidden --seeds 1 2 
 | hidden 77 static / dynamic | 265,385 / 255,334 | 14,547 / 116,886 | 8 / 8 |
 | hidden 78 static / dynamic | 153,625 / 187,233 | 16,277 / 54,160 | 6 / 6 |
 
-Rechecked on 19.12 with our final router: every faulty number repeats; two baseline numbers moved slightly with the router
+Rechecked on 19.12 with our router of that day: every faulty number repeats; two baseline numbers moved slightly with the router
 (public 2 dynamic 33,247 -> 33,072, hidden 77 dynamic 117,090 -> 116,886); the table shows the new ones.
 
 Observations before reading code: **"stranded robots 0" on every day**, yet costs up to 17x the baseline and missed
@@ -203,7 +203,7 @@ public dynamic days.
 
 **Conclusion:** adopted; the cost on normal days is noise, the extra cost appears only with very few chargers.
 It does not cover a charging stop the router adds inside a leg: with the busiest charger removed during the day, 19 robots
-were still stranded in 24 runs, 4 of the 6 traced ones by such a stop (test log, section 4).
+were still stranded in 24 runs (16 with the final version), 4 of the 6 traced ones by such a stop (test log, section 4).
 
 ## [h] Final choice with and without the margin
 
@@ -243,7 +243,7 @@ pickup costs a penalty.
 ## [j] Reserve too high: an order that is never delivered (found by team 10)
 
 **What and why:** team 10 broke our scheduler on two solvable days (public 7173 and 7337, dynamic, 2 robots, 18 orders, battery 40, 5%
-chargers): one order was never delivered. The bug is real; our answer to them has the full story (`../answer_to_team10/`).
+chargers): one order was never delivered. The bug is real; our answer to them has the full story.
 
 **Cause:** `reserve()` asked the router for the way to a charger with a *full* battery. The router returns the **fastest** way, not the one that
 needs the least battery. So the reserve could be higher than any robot can have at that dropoff, and no plan was accepted.
@@ -262,7 +262,7 @@ still reaches a charger. That number is found by asking the router again with on
 |---|---|---|---|
 | before | 1 / 1 | 24,499 / 28,280 | – |
 | least battery for *every* order (rejected) | 0 / 0 | 19,191 / 17,567 | +1.8% |
-| **only for blocked orders** | 0 / 0 | 18,361 / 25,239 | used in none but 7173 itself |
+| **only for blocked orders** | 0 / 0 | 18,361 / 25,239 | used only on day 7173 |
 
 **Conclusion:** adopted.
 
@@ -288,14 +288,14 @@ It also removes the cause of [j]: with these routes the old scheduler delivers b
 **What and why:** on dynamic days the search did not care in which order it did two orders that are both on time. Doing the quick one first leaves less open
 when a new order arrives.
 
-**How:** a small price for every second until an order is delivered. Alone it did not hold on unseen days (hidden size +0.7%), because long orders were
+**How:** a small price for every second until an order is delivered. Alone it did not hold on fresh days (hidden size +0.7%), because long orders were
 pushed back until they were late. A second price in the last 10 minutes before the deadline stops that.
 
 | days (dynamic) | change |
 |---|---|
 | public 8001-8100 / 8101-8200 (unseen) | -5.4% / **-4.7%** |
-| hidden size 8001-8030 (unseen) | -1.7% (not proven, range -5.2 to +2.0) |
+| hidden size 8001-8030 (not used to find it) | -1.7% (not proven, range -5.2 to +2.0) |
 | 2 robots (team 10's settings) | +18.5%, so it needs 3 or more robots |
 
-**Conclusion:** adopted for 3 or more robots. We tested about 30 other ideas that day; several looked good on known days and failed on unseen ones, so
-only changes checked on unseen days were kept.
+**Conclusion:** adopted for 3 or more robots. We tested about 30 other ideas that day; several looked good on known days and failed on fresh ones, so
+only changes checked on fresh days were kept.

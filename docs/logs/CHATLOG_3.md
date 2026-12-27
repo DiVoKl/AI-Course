@@ -241,4 +241,6 @@ its cost on some maps.
 - **Backup:** the version without d17v6, in `stage2/backups/fix_router2/`.
 - **Papers:** design document, bug hunt, short test log and predictions updated, their tests run again with the final version. The answer to team 10 is in
   `docs/stage2/answer_to_team10/`: it accepts the bug and explains cause, lessons, decisions and proof.
-- **Not done yet:** the PDFs, and copying them and the result files into `docs/stage2/submission/`. The team makes the commits.
+- **PDFs:** built with `tools/build_pdfs.py` into `docs/stage2/submission/`; the design document has exactly 3 pages. Its section e had named public day 2 without saying
+  that the test used 35 orders; repeated with the final version and corrected.
+- **Result files:** the grader's `results_*.json` of 27.12 are copied into `docs/stage2/submission/results/`. The team makes the commits.

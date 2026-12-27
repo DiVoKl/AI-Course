@@ -1,0 +1,12 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 3, static
+   cost 926.4      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 22.6 s | router: 59165 requests, 56243 cache hits, 2910 solver runs, 531 'no route', 0 ERRORS | what-if simulations 15
+   5 runs: mean 929, min 926, max 940, stdev 6
+   baseline cost 2644.65 -> yours is 65% lower | best known 976.4 | you got 103% of the way from the baseline to the best known
+
+=== contract: you promise to get at least 90% of the way from the baseline to the best known (static days)
+    on this day you got 103%  ->  MET
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/spread_static_3.json

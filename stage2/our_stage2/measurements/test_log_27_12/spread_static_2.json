@@ -1,0 +1,198 @@
+{
+ "team_file": "team09_b.py",
+ "router_file": "team09.py",
+ "size": "public",
+ "contract": {
+  "improve": 0.9
+ },
+ "days": [
+  {
+   "seed": 2,
+   "size": "public",
+   "mode": "static",
+   "params": {},
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 2280.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 18.31,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      12,
+      14,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 71.0,
+     "replans": [],
+     "router": {
+      "requests": 68677,
+      "cache_hits": 65281,
+      "solver_runs": 3386,
+      "edge_calls": 203160,
+      "no_route": 621,
+      "errors": 0,
+      "solver_secs": 2.040688099885301,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 9,
+     "warnings": [],
+     "valid": true
+    },
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 2280.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 20.92,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      12,
+      14,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 71.0,
+     "replans": [],
+     "router": {
+      "requests": 70511,
+      "cache_hits": 67066,
+      "solver_runs": 3431,
+      "edge_calls": 205860,
+      "no_route": 637,
+      "errors": 0,
+      "solver_secs": 2.7682278001957457,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 12,
+     "warnings": [],
+     "valid": true
+    },
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 2280.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 19.77,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      12,
+      14,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 71.0,
+     "replans": [],
+     "router": {
+      "requests": 70451,
+      "cache_hits": 67030,
+      "solver_runs": 3406,
+      "edge_calls": 204360,
+      "no_route": 622,
+      "errors": 0,
+      "solver_secs": 2.668332999885024,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 12,
+     "warnings": [],
+     "valid": true
+    },
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 2280.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 19.08,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      12,
+      14,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 71.0,
+     "replans": [],
+     "router": {
+      "requests": 65929,
+      "cache_hits": 62600,
+      "solver_runs": 3315,
+      "edge_calls": 198900,
+      "no_route": 597,
+      "errors": 0,
+      "solver_secs": 3.063708699985,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 9,
+     "warnings": [],
+     "valid": true
+    },
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 2280.2,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 17.3,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      12,
+      14,
+      17
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 71.0,
+     "replans": [],
+     "router": {
+      "requests": 68325,
+      "cache_hits": 64931,
+      "solver_runs": 3382,
+      "edge_calls": 202920,
+      "no_route": 629,
+      "errors": 0,
+      "solver_secs": 2.1092430999560747,
+      "max_calls": 60
+     },
+     "router_failures": [],
+     "what_ifs": 9,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 2280.2,
+   "spread": {
+    "min": 2280.2,
+    "max": 2280.2,
+    "stdev": 0.0
+   },
+   "baseline": 8438.25,
+   "vs_baseline": 0.73,
+   "best_known": 2495.3,
+   "improvement": 1.036
+  }
+ ],
+ "contract_check": {
+  "promise": 0.9,
+  "share": 1.036,
+  "met": true
+ }
+}

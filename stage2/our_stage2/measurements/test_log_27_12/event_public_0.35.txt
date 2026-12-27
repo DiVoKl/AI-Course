@@ -1,0 +1,7 @@
+public day 1 no_charger    cost   27782.2  (baseline  107477.1) | sched 6.2s, replans 11 (max 3.05s, 0 crashed) | stranded [1] missed [6] warnings 1 router_err 0 checker ok
+      warning: t=5641: robot 1 STRANDED at building 2 (battery 1): router failed from 2 to 58 with battery 1
+public day 2 no_charger    cost   13015.9  (baseline   59182.7) | sched 7.8s, replans 11 (max 2.92s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 3 no_charger    cost   22410.8  (baseline   66825.8) | sched 6.8s, replans 12 (max 1.38s, 0 crashed) | stranded [0] missed [5] warnings 1 router_err 0 checker ok
+      warning: t=5105: robot 0 STRANDED at building 15 (battery 0): router failed from 15 to 13 with battery 0
+public day 4 no_charger    cost    4467.2  (baseline   35077.3) | sched 5.5s, replans 12 (max 1.48s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok
+public day 5 no_charger    cost   27017.7  (baseline  216903.2) | sched 4.3s, replans 12 (max 2.08s, 0 crashed) | stranded [] missed [] warnings 0 router_err 0 checker ok

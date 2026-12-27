@@ -1,0 +1,5 @@
+27.12, final version, static public days with 35 orders (--params "{\"orders\": 35}"), rng seed = seed x 1000. Orders more than 2 h late: (order, weight, seconds late)
+run 1: day 1 cost 41565.5 none | day 2 cost 75870.6 [(13,1,10478),(17,1,9006),(25,1,8953)] dropping saves 6837 | day 3 cost 34933.3 none
+run 2: day 1 cost 43223.2 none | day 2 cost 69946.6 [(13,1,8901),(17,1,7639),(19,1,7654),(25,1,8123)] dropping saves 3517 | day 3 cost 36484.4 none
+router2 off: day 1 43105.3 [(13,1,7707)] | day 2 70663.6 [(13,1,10482),(29,1,7515),(10,1,11563)] | day 3 33795.7 [(16,1,8277)]
+version of 12.12: 39357 / 64224 / 27546. Several runs at the same time on one computer; these heavy days stop on the clock, so costs move between runs.

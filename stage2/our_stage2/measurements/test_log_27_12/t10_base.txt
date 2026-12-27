@@ -1,0 +1,13 @@
+team file baseline_b.py, robots drive with team09.py
+
+=== public day 7173, dynamic {"robots": 2, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}}
+   cost 58661.85   late orders 17  missed 0   stranded robots 0   charger queues 558 s
+   schedule() 0.1 s | router: 7048 requests, 6646 cache hits, 384 solver runs, 83 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 8 calls, max 0.02 s
+
+=== public day 7337, dynamic {"robots": 2, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}}
+   cost 46822.7    late orders 17  missed 0   stranded robots 0   charger queues 133 s
+   schedule() 0.2 s | router: 5640 requests, 5259 cache hits, 364 solver runs, 151 'no route', 0 ERRORS | what-if simulations 1
+   replan(): 9 calls, max 0.03 s
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/t10_base.json

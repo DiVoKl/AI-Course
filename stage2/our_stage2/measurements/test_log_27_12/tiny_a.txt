@@ -1,0 +1,28 @@
+team file team09_b.py, robots drive with team09.py
+
+=== public day 1, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 344.4      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.3 s | router: 3786 requests, 3373 cache hits, 410 solver runs, 69 'no route', 0 ERRORS | what-if simulations 9
+   your oracle says the best cost is 322.20000000000005  -> your cost is x1.069 of it
+
+=== public day 2, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 250.0      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.2 s | router: 4093 requests, 3584 cache hits, 506 solver runs, 62 'no route', 0 ERRORS | what-if simulations 3
+   your oracle says the best cost is 223.75  -> your cost is x1.117 of it
+
+=== public day 3, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 344.85     late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 1.8 s | router: 3370 requests, 2849 cache hits, 519 solver runs, 38 'no route', 0 ERRORS | what-if simulations 6
+   your oracle says the best cost is 337.95000000000005  -> your cost is x1.020 of it
+
+=== public day 4, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 360.7      late orders 0   missed 0   stranded robots 0   charger queues 343 s
+   schedule() 1.9 s | router: 4444 requests, 3831 cache hits, 613 solver runs, 128 'no route', 0 ERRORS | what-if simulations 6
+   your oracle says the best cost is 352.3  -> your cost is x1.024 of it
+
+=== public day 5, static {"robots": 2, "orders": 5, "downs": 0}
+   cost 355.9      late orders 0   missed 0   stranded robots 0   charger queues 0 s
+   schedule() 2.1 s | router: 5417 requests, 4892 cache hits, 522 solver runs, 64 'no route', 0 ERRORS | what-if simulations 9
+   your oracle says the best cost is 345.1  -> your cost is x1.031 of it
+
+results written to C:/Users/Dima/AppData/Local/Temp/claude/s/283257469460/scratchpad/papers/tiny_a.json
