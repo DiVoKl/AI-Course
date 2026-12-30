@@ -1,0 +1,3 @@
+ec844e0e5bf45e1c4e361bd87082b9f192643d65 *stage2/our_stage2/team09_b.py
+a6a8a06f6345846ce0c2ea601aecc74fc88ba15a *stage2/our_stage2/team09.py
+447b94240b8a358324c7be3235b7d5f56ae7503f *stage2/bench/bench.py

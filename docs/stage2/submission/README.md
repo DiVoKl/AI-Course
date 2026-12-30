@@ -11,5 +11,5 @@
 | `team09_response_to_team10.pdf` | our answer to team 10, who broke ours |
 | `results/` | the result files the grader wrote in our runs of 27.12 |
 
-The PDFs are built from the `.md` sources in `docs/stage2/` with `python stage2/our_stage2/tools/build_pdfs.py`. The result files are copies of
+The four papers and the answer to team 10 are built from the `.md` sources in `docs/stage2/` with `python stage2/our_stage2/tools/build_pdfs.py`. The result files are copies of
 `stage2/our_stage2/results/final_27_12/`. [Checklist](../our_stage2/SUBMISSION_CHECKLIST.md).

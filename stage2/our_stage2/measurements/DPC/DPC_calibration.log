@@ -1,0 +1,110 @@
+﻿DPC_cal_seq1 [team09_b.py, file e0574c53a030, env f621ba54d9e0]: 20 day-runs to do, 0 already in the database
+[1/20] DPC_cal_seq1 seed 7000 dynamic repeat 0  cost 1905 
+[2/20] DPC_cal_seq1 seed 7001 dynamic repeat 0  cost 1079 
+[3/20] DPC_cal_seq1 seed 7002 dynamic repeat 0  cost 21842 
+[4/20] DPC_cal_seq1 seed 7003 dynamic repeat 0  cost 16562 
+[5/20] DPC_cal_seq1 seed 7004 dynamic repeat 0  cost 7812 
+[6/20] DPC_cal_seq1 seed 7005 dynamic repeat 0  cost 20961 
+[7/20] DPC_cal_seq1 seed 7006 dynamic repeat 0  cost 10376 
+[8/20] DPC_cal_seq1 seed 7007 dynamic repeat 0  cost 3999 
+[9/20] DPC_cal_seq1 seed 7008 dynamic repeat 0  cost 15047 
+[10/20] DPC_cal_seq1 seed 7009 dynamic repeat 0  cost 3745 
+[11/20] DPC_cal_seq1 seed 7010 dynamic repeat 0  cost 20453 
+[12/20] DPC_cal_seq1 seed 7011 dynamic repeat 0  cost 1125 
+[13/20] DPC_cal_seq1 seed 7012 dynamic repeat 0  cost 2132 
+[14/20] DPC_cal_seq1 seed 7013 dynamic repeat 0  cost 11905 
+[15/20] DPC_cal_seq1 seed 7014 dynamic repeat 0  cost 16113 
+[16/20] DPC_cal_seq1 seed 7015 dynamic repeat 0  cost 8260 
+[17/20] DPC_cal_seq1 seed 7016 dynamic repeat 0  cost 9444 
+[18/20] DPC_cal_seq1 seed 7017 dynamic repeat 0  cost 5453 
+[19/20] DPC_cal_seq1 seed 7018 dynamic repeat 0  cost 9878 
+[20/20] DPC_cal_seq1 seed 7019 dynamic repeat 0  cost 8112 
+LEVEL DPC_cal_seq1 jobs=1 wall=164.8 min_free_GB=15.0
+DPC_cal_seq2 [team09_b.py, file e0574c53a030, env f621ba54d9e0]: 20 day-runs to do, 0 already in the database
+[1/20] DPC_cal_seq2 seed 7000 dynamic repeat 0  cost 1905 
+[2/20] DPC_cal_seq2 seed 7001 dynamic repeat 0  cost 1079 
+[3/20] DPC_cal_seq2 seed 7002 dynamic repeat 0  cost 21842 
+[4/20] DPC_cal_seq2 seed 7003 dynamic repeat 0  cost 16562 
+[5/20] DPC_cal_seq2 seed 7004 dynamic repeat 0  cost 7812 
+[6/20] DPC_cal_seq2 seed 7005 dynamic repeat 0  cost 20961 
+[7/20] DPC_cal_seq2 seed 7006 dynamic repeat 0  cost 10376 
+[8/20] DPC_cal_seq2 seed 7007 dynamic repeat 0  cost 3999 
+[9/20] DPC_cal_seq2 seed 7008 dynamic repeat 0  cost 15047 
+[10/20] DPC_cal_seq2 seed 7009 dynamic repeat 0  cost 3745 
+[11/20] DPC_cal_seq2 seed 7010 dynamic repeat 0  cost 20453 
+[12/20] DPC_cal_seq2 seed 7011 dynamic repeat 0  cost 1125 
+[13/20] DPC_cal_seq2 seed 7012 dynamic repeat 0  cost 2132 
+[14/20] DPC_cal_seq2 seed 7013 dynamic repeat 0  cost 11905 
+[15/20] DPC_cal_seq2 seed 7014 dynamic repeat 0  cost 16113 
+[16/20] DPC_cal_seq2 seed 7015 dynamic repeat 0  cost 8260 
+[17/20] DPC_cal_seq2 seed 7016 dynamic repeat 0  cost 9444 
+[18/20] DPC_cal_seq2 seed 7017 dynamic repeat 0  cost 5453 
+[19/20] DPC_cal_seq2 seed 7018 dynamic repeat 0  cost 9878 
+[20/20] DPC_cal_seq2 seed 7019 dynamic repeat 0  cost 8112 
+LEVEL DPC_cal_seq2 jobs=1 wall=162.8 min_free_GB=15.4
+DPC_cal_j10 [team09_b.py, file e0574c53a030, env f621ba54d9e0]: 20 day-runs to do, 0 already in the database
+[1/20] DPC_cal_j10 seed 7007 dynamic repeat 0  cost 3999 
+[2/20] DPC_cal_j10 seed 7003 dynamic repeat 0  cost 16562 
+[3/20] DPC_cal_j10 seed 7009 dynamic repeat 0  cost 3745 
+[4/20] DPC_cal_j10 seed 7005 dynamic repeat 0  cost 20961 
+[5/20] DPC_cal_j10 seed 7002 dynamic repeat 0  cost 21842 
+[6/20] DPC_cal_j10 seed 7006 dynamic repeat 0  cost 10376 
+[7/20] DPC_cal_j10 seed 7000 dynamic repeat 0  cost 1905 
+[8/20] DPC_cal_j10 seed 7004 dynamic repeat 0  cost 7812 
+[9/20] DPC_cal_j10 seed 7001 dynamic repeat 0  cost 2714 
+[10/20] DPC_cal_j10 seed 7008 dynamic repeat 0  cost 14772 
+[11/20] DPC_cal_j10 seed 7014 dynamic repeat 0  cost 16113 
+[12/20] DPC_cal_j10 seed 7017 dynamic repeat 0  cost 5453 
+[13/20] DPC_cal_j10 seed 7011 dynamic repeat 0  cost 1125 
+[14/20] DPC_cal_j10 seed 7013 dynamic repeat 0  cost 11905 
+[15/20] DPC_cal_j10 seed 7018 dynamic repeat 0  cost 9878 
+[16/20] DPC_cal_j10 seed 7015 dynamic repeat 0  cost 4937 
+[17/20] DPC_cal_j10 seed 7010 dynamic repeat 0  cost 20453 
+[18/20] DPC_cal_j10 seed 7016 dynamic repeat 0  cost 9444 
+[19/20] DPC_cal_j10 seed 7012 dynamic repeat 0  cost 2132 
+[20/20] DPC_cal_j10 seed 7019 dynamic repeat 0  cost 8112 
+LEVEL DPC_cal_j10 jobs=10 wall=31.3 min_free_GB=17.1
+DPC_cal_j19 [team09_b.py, file e0574c53a030, env f621ba54d9e0]: 20 day-runs to do, 0 already in the database
+[1/20] DPC_cal_j19 seed 7007 dynamic repeat 0  cost 3999 
+[2/20] DPC_cal_j19 seed 7017 dynamic repeat 0  cost 5453 
+[3/20] DPC_cal_j19 seed 7003 dynamic repeat 0  cost 16562 
+[4/20] DPC_cal_j19 seed 7018 dynamic repeat 0  cost 9878 
+[5/20] DPC_cal_j19 seed 7009 dynamic repeat 0  cost 3745 
+[6/20] DPC_cal_j19 seed 7014 dynamic repeat 0  cost 16113 
+[7/20] DPC_cal_j19 seed 7005 dynamic repeat 0  cost 20961 
+[8/20] DPC_cal_j19 seed 7015 dynamic repeat 0  cost 4937 
+[9/20] DPC_cal_j19 seed 7002 dynamic repeat 0  cost 21842 
+[10/20] DPC_cal_j19 seed 7016 dynamic repeat 0  cost 9444 
+[11/20] DPC_cal_j19 seed 7013 dynamic repeat 0  cost 11905 
+[12/20] DPC_cal_j19 seed 7000 dynamic repeat 0  cost 1905 
+[13/20] DPC_cal_j19 seed 7004 dynamic repeat 0  cost 5687 
+[14/20] DPC_cal_j19 seed 7006 dynamic repeat 0  cost 10772 
+[15/20] DPC_cal_j19 seed 7011 dynamic repeat 0  cost 1125 
+[16/20] DPC_cal_j19 seed 7001 dynamic repeat 0  cost 1571 
+[17/20] DPC_cal_j19 seed 7008 dynamic repeat 0  cost 14952 
+[18/20] DPC_cal_j19 seed 7010 dynamic repeat 0  cost 20453 
+[19/20] DPC_cal_j19 seed 7012 dynamic repeat 0  cost 2132 
+[20/20] DPC_cal_j19 seed 7019 dynamic repeat 0  cost 10870 
+LEVEL DPC_cal_j19 jobs=19 wall=25.9 min_free_GB=17.1
+DPC_cal_j28 [team09_b.py, file e0574c53a030, env f621ba54d9e0]: 20 day-runs to do, 0 already in the database
+[1/20] DPC_cal_j28 seed 7003 dynamic repeat 0  cost 16562 
+[2/20] DPC_cal_j28 seed 7007 dynamic repeat 0  cost 3999 
+[3/20] DPC_cal_j28 seed 7017 dynamic repeat 0  cost 5453 
+[4/20] DPC_cal_j28 seed 7018 dynamic repeat 0  cost 9878 
+[5/20] DPC_cal_j28 seed 7009 dynamic repeat 0  cost 3745 
+[6/20] DPC_cal_j28 seed 7005 dynamic repeat 0  cost 20961 
+[7/20] DPC_cal_j28 seed 7014 dynamic repeat 0  cost 16113 
+[8/20] DPC_cal_j28 seed 7002 dynamic repeat 0  cost 21842 
+[9/20] DPC_cal_j28 seed 7015 dynamic repeat 0  cost 8260 
+[10/20] DPC_cal_j28 seed 7016 dynamic repeat 0  cost 9444 
+[11/20] DPC_cal_j28 seed 7013 dynamic repeat 0  cost 11905 
+[12/20] DPC_cal_j28 seed 7006 dynamic repeat 0  cost 9424 
+[13/20] DPC_cal_j28 seed 7000 dynamic repeat 0  cost 1905 
+[14/20] DPC_cal_j28 seed 7004 dynamic repeat 0  cost 5687 
+[15/20] DPC_cal_j28 seed 7011 dynamic repeat 0  cost 1125 
+[16/20] DPC_cal_j28 seed 7001 dynamic repeat 0  cost 1571 
+[17/20] DPC_cal_j28 seed 7019 dynamic repeat 0  cost 10870 
+[18/20] DPC_cal_j28 seed 7008 dynamic repeat 0  cost 14952 
+[19/20] DPC_cal_j28 seed 7010 dynamic repeat 0  cost 20453 
+[20/20] DPC_cal_j28 seed 7012 dynamic repeat 0  cost 2132 
+LEVEL DPC_cal_j28 jobs=28 wall=24.2 min_free_GB=17.0
