@@ -244,3 +244,32 @@ its cost on some maps.
 - **PDFs:** built with `tools/build_pdfs.py` into `docs/stage2/submission/`; the design document has exactly 3 pages. Its section e had named public day 2 without saying
   that the test used 35 orders; repeated with the final version and corrected.
 - **Result files:** the grader's `results_*.json` of 27.12 are copied into `docs/stage2/submission/results/`. The team makes the commits.
+
+## 12. The papers and the submission folder (evening of 27.12)
+
+**The papers' tests, run again with the final version.** Raw results: `stage2/our_stage2/measurements/test_log_27_12/`; tables: `docs/stage2/our_stage2/TEST_LOG.md`.
+
+| test | result |
+|---|---|
+| tiny days 1-10 against the oracle | +3.4% (19.12: +3.3%), never below the oracle |
+| 5 runs of public days 1-3 | static almost no spread; day 1 dynamic 4,711 to 10,075 |
+| low battery, busy chargers, late orders | cheaper than the baseline on 14 of 15 days, nothing missed or stranded |
+| busiest charger removed, 24 runs | 16 robots stranded (version of 16.12: 19) |
+| `break_it_b.py` with team 10's settings, 40 days | 0 broken (submitted version: 2) |
+| faulty scheduler with router2, 22 runs | same symptom; the fixed file equals the baseline in all 22 |
+
+**Corrected while reading the PDFs**
+- **Section e of the design document** (very late orders) came from public day 2 with 35 orders, not from the normal day. Repeated: 3 and 4 orders over 2 h late
+  in two runs, dropping them would save 9% and 5%.
+- **"Unseen" days:** hidden-size 8001-8030 had helped to choose versions up to 19.12. They were only not used to find the changes of 27.12. Public
+  8101-8200 are really new. Older sections of this log say "unseen" for both.
+
+**Open, not examined:** with 35 orders, static public days 1-3 cost 6-32% more than with the version of 12.12 (39,357 / 64,224 / 27,546 then; 41,566-43,223 /
+69,947-75,871 / 34,933-36,484 now). Router2 is not the reason (43,105 / 70,664 / 33,796 without it). Several runs shared the computer and these days stop on the
+clock, which may explain a part. The normal grader days are not affected.
+
+**Submission folder:** the final code, four papers, the report on team 08, the answer to team 10 and the grader's result files. `predictions_b.json`,
+`faulty_scheduler_fixed.py` and `my_oracle_b.py` are only in `stage2/our_stage2/`; copy them if only the folder is handed in.
+
+**The answer to team 10:** the PDF in the submission folder was rewritten on 27.12 at 21:06. Its source `docs/stage2/answer_to_team10/team09_response_to_team10.md`
+was brought to the same text on 28.12 (checked word by word), so `tools/build_pdfs.py` builds the valid version.
