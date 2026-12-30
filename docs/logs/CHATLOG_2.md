@@ -36,7 +36,7 @@ show the plans that were neither rejected nor done.
 
 **Next request (team):** take all the data from the log, remove everything unneeded and repeated, and separate it by themes –
 while still showing why each thing was decided, with the calculations and the information. (This became
-`docs/stage2/our_stage2/TEST_LOG_BY_THEME.md`.) Later on, B5 was built and adopted (16.12), and charger queues in the estimate
+`docs/logs/LOG_B.md`.) Later on, B5 was built and adopted (16.12), and charger queues in the estimate
 became B8.
 
 ## 1. Readiness check with the lecturer's grader (before the final run)
@@ -67,7 +67,7 @@ the papers not yet; nothing failed on any kind of day the submission uses.
 - **Test log written** in the format the task asks for (what, why, exact command, result, what we did): the new oracle and
   what it assumes (we are 3.3% above it, never below); the 5-run spread; low battery, busy chargers and late orders against
   the baseline (0 stranded and 0 missed in 30 runs, cheaper on 13 of 15 days); the tests that found bugs. Raw outputs:
-  `stage2/our_stage2/measurements/test_log_19_12/`.
+  `project/stage2/our_stage2/measurements/test_log_19_12/`.
 - **Bug hunt:** two baseline numbers corrected (33,072 and 116,886).
 - **Official run as `team09_b.py`:** 0 errors, 0 missed, 0 stranded, promise MET at 110%. Longest schedule() 25.4 s, longest
   replan() 3.16 s. Clock noise moved two things against us compared with the morning's identical-code run:
@@ -125,12 +125,12 @@ checked, 0 broken.
 
 | Item | File |
 |---|---|
-| solution + part A file | `stage2/our_stage2/team09_b.py`, `team09.py` |
+| solution + part A file | `project/stage2/our_stage2/team09_b.py`, `team09.py` |
 | design document | `docs/stage2/submission/DESIGN.pdf` |
-| predictions + comparison | `stage2/our_stage2/predictions_b.json`, `docs/stage2/submission/PREDICTIONS_ANALYSIS.pdf` |
+| predictions + comparison | `project/stage2/our_stage2/predictions_b.json`, `docs/stage2/submission/PREDICTIONS_ANALYSIS.pdf` |
 | test log | `docs/stage2/submission/TEST_LOG.pdf` |
-| bug hunt | `docs/stage2/submission/BUG_HUNT.pdf`, `stage2/our_stage2/faulty_scheduler_fixed.py` |
-| grader results | `stage2/our_stage2/results/` (19.12) |
+| bug hunt | `docs/stage2/submission/BUG_HUNT.pdf`, `project/stage2/our_stage2/faulty_scheduler_fixed.py` |
+| grader results | `project/stage2/our_stage2/results/` (19.12) |
 | peer breaking | waiting |
 
 **Committed and pushed by the team** (branch `docs/test-log-by-theme`, level with origin; not yet on `main`).

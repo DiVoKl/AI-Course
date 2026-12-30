@@ -1,0 +1,89 @@
+
+## DPC lost 82 base 5782 ours 7889 | later orders cost +4736 per day, saved on others 2632
+  behind less urgent    52%  per day  2447 orders  165  main on 31 days
+  stuck                 36%  per day  1693 orders   66  main on 45 days
+  behind more urgent     8%  per day   358 orders   54  main on 1 days
+  slower trip            3%  per day   148 orders   19  main on 2 days
+  robots busy            2%  per day    90 orders   18  main on 1 days
+  lateness of stuck orders: ours 2032, baseline 704 per day
+  late orders ours 5.2 base 5.2; work ours 23062 base 23022; queue 242 / 311
+
+## IPC lost 86 base 6128 ours 8181 | later orders cost +4905 per day, saved on others 2849
+  behind less urgent    53%  per day  2585 orders  177  main on 36 days
+  stuck                 35%  per day  1706 orders   67  main on 44 days
+  behind more urgent     8%  per day   376 orders   62  main on 1 days
+  slower trip            3%  per day   143 orders   20  main on 2 days
+  robots busy            2%  per day    95 orders   19  main on 1 days
+  lateness of stuck orders: ours 2125, baseline 827 per day
+  late orders ours 5.3 base 5.3; work ours 23022 base 23082; queue 237 / 311
+
+## DPC won, same difficulty 82 base 5983 ours 3254 | later orders cost +1250 per day, saved on others 3960
+  behind less urgent    49%  per day   606 orders   80  main on 29 days
+  stuck                 34%  per day   421 orders   32  main on 24 days
+  behind more urgent    14%  per day   181 orders   37  main on 8 days
+  slower trip            2%  per day    24 orders    8  main on 3 days
+  robots busy            1%  per day    18 orders   10  main on 1 days
+  lateness of stuck orders: ours 574, baseline 831 per day
+  late orders ours 3.3 base 5.4; work ours 21278 base 21653; queue 206 / 251
+
+## DPC all won 1413 base 30948 ours 10873 | later orders cost +3147 per day, saved on others 23145
+  behind less urgent    72%  per day  2279 orders 2224  main on 794 days
+  stuck                 20%  per day   618 orders  571  main on 318 days
+  behind more urgent     6%  per day   178 orders  521  main on 96 days
+  robots busy            1%  per day    39 orders  133  main on 26 days
+  slower trip            1%  per day    34 orders  118  main on 22 days
+  lateness of stuck orders: ours 1522, baseline 2364 per day
+  late orders ours 6.7 base 11.5; work ours 25064 base 26616; queue 258 / 398
+days won if stuck orders came as in the baseline: 40 of 82
+days won if behind less urgent orders came as in the baseline: 36 of 82
+priority share of the extra on lost:  0.39931972613956174 new orders 0.5829086985964523
+
+## lost
+ stuck: orders 66 priority share of gap 0.61 | known and robot already free for it before the breakdown (locked) 0.98 | arrived during the repair 0.01 | on time without the standstill 0.72 | same order also hit in baseline 0.03
+ behind: orders 165 priority 0.26 | new orders 0.58 | already too late when first passed 0.42 | passed by 2+ 0.81 | mean number passed 2.5 | passed ones were quicker 0.37 | last order(s) of the robot 0.45
+ day facts: known at start 9.5, priority 4.5, slack mean 2241, breakdown at 4950 for 1963 s, broken robot hit in baseline 0.95, ours 0.99
+ a priority order hit: ours 0.30 baseline 0.21 | a hit order late: ours 0.88 baseline 0.51
+
+## won same difficulty
+ stuck: orders 32 priority share of gap 0.16 | known and robot already free for it before the breakdown (locked) 0.98 | arrived during the repair 0.02 | on time without the standstill 0.85 | same order also hit in baseline 0.02
+ behind: orders 80 priority 0.16 | new orders 0.66 | already too late when first passed 0.56 | passed by 2+ 0.54 | mean number passed 1.9 | passed ones were quicker 0.54 | last order(s) of the robot 0.44
+ day facts: known at start 9.6, priority 4.3, slack mean 2241, breakdown at 4756 for 1904 s, broken robot hit in baseline 0.99, ours 0.98
+ a priority order hit: ours 0.16 baseline 0.24 | a hit order late: ours 0.54 baseline 0.60
+
+## all 1500
+ stuck: orders 640 priority share of gap 0.41 | known and robot already free for it before the breakdown (locked) 0.98 | arrived during the repair 0.02 | on time without the standstill 0.64 | same order also hit in baseline 0.03
+ behind: orders 2401 priority 0.09 | new orders 0.63 | already too late when first passed 0.67 | passed by 2+ 0.85 | mean number passed 2.9 | passed ones were quicker 0.53 | last order(s) of the robot 0.51
+ day facts: known at start 9.0, priority 4.5, slack mean 2242, breakdown at 4694 for 1960 s, broken robot hit in baseline 1.00, ours 0.99
+ a priority order hit: ours 0.25 baseline 0.24 | a hit order late: ours 0.74 baseline 0.79
+either alone 6 extra cost 5233 [7007, 7221, 7915, 7967, 8229, 8337]
+several 7 extra cost 18385 [7011, 7015, 7065, 7599, 8282, 8419, 8450]
+both together 9 extra cost 39383 [7017, 7218, 7219, 7382, 7487, 7855, 7974, 7981, 8162]
+stuck 28 extra cost 44019 [7038, 7082, 7126, 7214, 7277, 7292, 7341, 7406, 7467, 7486, 7531, 7562, 7656, 7721, 7729, 7815, 7842, 7851, 7872, 7884, 8080, 8121, 8160, 8255, 8287, 8436, 8468, 8499]
+behind 22 extra cost 73892 [7049, 7076, 7179, 7236, 7263, 7352, 7356, 7576, 7611, 7933, 7992, 8030, 8125, 8200, 8278, 8296, 8346, 8351, 8355, 8379, 8387, 8492]
+practically a tie 14 extra cost 2207 [7088, 7195, 7262, 7321, 7323, 7615, 7667, 7699, 8006, 8056, 8284, 8291, 8364, 8385]
+more driving 1 extra cost 114 [7732]
+only one PC [(7321, 'only IPC'), (7884, 'only DPC'), (8006, 'only IPC'), (8030, 'only IPC'), (8287, 'only IPC'), (8296, 'only IPC')]
+10%+ lost Counter({'stuck': 24, 'behind': 18, 'both together': 9, 'several': 7, 'either alone': 4, 'more driving': 1})
+share of extra cost in top 10 days 0.4710742448544994
+{'seed': 8125, 'src': 'DPC', 'on': 'both PCs', 'ours': 35145.25, 'base': 19753.15, 'pct': 77.92225543774029, 'reason': 'behind', 'stuck': 465, 'behind': 22584, 'other': 633, 'order': 2, 'prio': False, 'tcause': 'behind less urgent', 'torder': 8005, 't': 14045, 'bt': 5982, 'dl': 6040}
+{'seed': 7576, 'src': 'DPC', 'on': 'both PCs', 'ours': 40936.4, 'base': 27474.45, 'pct': 48.99806911512332, 'reason': 'behind', 'stuck': 4326, 'behind': 17135, 'other': 4449, 'order': 6, 'prio': True, 'tcause': 'behind less urgent', 'torder': 10320, 't': 9310, 'bt': 5870, 'dl': 5490}
+{'seed': 7236, 'src': 'DPC', 'on': 'both PCs', 'ours': 20020.15, 'base': 9267.8, 'pct': 116.01836466043724, 'reason': 'behind', 'stuck': 336, 'behind': 13302, 'other': 639, 'order': 13, 'prio': True, 'tcause': 'behind less urgent', 'torder': 3873, 't': 10221, 'bt': 8771, 'dl': 8930}
+{'seed': 8162, 'src': 'DPC', 'on': 'both PCs', 'ours': 17035.65, 'base': 6644.45, 'pct': 156.3891668986899, 'reason': 'both together', 'stuck': 1291, 'behind': 9866, 'other': 1282, 'order': 1, 'prio': False, 'tcause': 'behind less urgent', 'torder': 3645, 't': 8567, 'bt': 4922, 'dl': 3860}
+{'seed': 8419, 'src': 'DPC', 'on': 'both PCs', 'ours': 17056.15, 'base': 9111.8, 'pct': 87.18749314076256, 'reason': 'several', 'stuck': 484, 'behind': 6005, 'other': 2365, 'order': 14, 'prio': True, 'tcause': 'behind less urgent', 'torder': 2628, 't': 9658, 'bt': 8782, 'dl': 8270}
+{'seed': 7382, 'src': 'DPC', 'on': 'both PCs', 'ours': 22405.45, 'base': 14895.2, 'pct': 50.420605295665716, 'reason': 'both together', 'stuck': 5217, 'behind': 5190, 'other': 4217, 'order': 3, 'prio': True, 'tcause': 'stuck', 'torder': 5217, 't': 6567, 'bt': 4828, 'dl': 4530}
+{'seed': 7729, 'src': 'DPC', 'on': 'both PCs', 'ours': 12504.85, 'base': 6763.15, 'pct': 84.89683061886845, 'reason': 'stuck', 'stuck': 6081, 'behind': 2149, 'other': 721, 'order': 5, 'prio': True, 'tcause': 'stuck', 'torder': 6081, 't': 7337, 'bt': 3860, 'dl': 5310}
+{'seed': 7015, 'src': 'DPC', 'on': 'both PCs', 'ours': 8260.35, 'base': 3035.9, 'pct': 172.0890016140189, 'reason': 'several', 'stuck': 2769, 'behind': 967, 'other': 1524, 'order': 10, 'prio': True, 'tcause': 'stuck', 'torder': 2769, 't': 7423, 'bt': 5638, 'dl': 6500}
+{'seed': 8296, 'src': 'IPC', 'on': 'only IPC', 'ours': 17832.9, 'base': 12804.4, 'pct': 39.27165661803756, 'reason': 'behind', 'stuck': 4834, 'behind': 8420, 'other': 976, 'order': 12, 'prio': True, 'tcause': 'behind less urgent', 'torder': 5943, 't': 9843, 'bt': 7862, 'dl': 7670}
+{'seed': 7356, 'src': 'DPC', 'on': 'both PCs', 'ours': 10596.85, 'base': 5727.4, 'pct': 85.0202535181758, 'reason': 'behind', 'stuck': 0, 'behind': 8270, 'other': 0, 'order': 6, 'prio': False, 'tcause': 'behind less urgent', 'torder': 2626, 't': 8416, 'bt': 5790, 'dl': 5200}
+{'seed': 7126, 'src': 'DPC', 'on': 'both PCs', 'ours': 12718.45, 'base': 7852.35, 'pct': 61.96998350812178, 'reason': 'stuck', 'stuck': 7398, 'behind': 89, 'other': 0, 'order': 7, 'prio': True, 'tcause': 'stuck', 'torder': 7398, 't': 9647, 'bt': 7181, 'dl': 6490}
+{'seed': 7352, 'src': 'DPC', 'on': 'both PCs', 'ours': 11856.95, 'base': 7150.45, 'pct': 65.821032242726, 'reason': 'behind', 'stuck': 1159, 'behind': 4722, 'other': 1476, 'order': 10, 'prio': False, 'tcause': 'behind less urgent', 'torder': 3199, 't': 10869, 'bt': 7670, 'dl': 7610}
+baseline tenth 1 829 5974 lost 53 ours/baseline 0.84
+baseline tenth 2 6012 9788 lost 18 ours/baseline 0.61
+baseline tenth 3 9806 13906 lost 5 ours/baseline 0.45
+baseline tenth 4 13999 18756 lost 2 ours/baseline 0.42
+baseline tenth 5 18785 23967 lost 3 ours/baseline 0.39
+baseline tenth 6 23974 29082 lost 1 ours/baseline 0.39
+baseline tenth 7 29104 36136 lost 0 ours/baseline 0.36
+baseline tenth 8 36211 46004 lost 0 ours/baseline 0.34
+baseline tenth 9 46007 63113 lost 0 ours/baseline 0.31
+baseline tenth 10 63237 164874 lost 0 ours/baseline 0.32

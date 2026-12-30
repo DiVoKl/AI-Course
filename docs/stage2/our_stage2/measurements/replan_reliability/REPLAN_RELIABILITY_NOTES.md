@@ -1,14 +1,14 @@
 # replan(): reliability first, then cost
 
-All commands are run from `stage2/our_stage2`. Every number below is in the `.txt`/`.json` next to this file.
+All commands are run from `project/stage2/our_stage2`. Every number below is in the `.txt`/`.json` next to this file.
 
 ## 1. Reliability of the version we started from (no code change)
 
 | test | command | result |
 |---|---|---|
-| 7 hidden-size dynamic days | `python ../teachers_stage2/grader_b.py team09_b.py --size hidden --mode dynamic --seeds 1 2 3 4 5 77 78` | 0 stranded / 0 missed / 0 warnings / 0 router ERRORS, longest replan 1.56 s |
-| public dynamic 4, 5, 1009 | `python ../teachers_stage2/grader_b.py team09_b.py --mode dynamic --seeds 4 5 1009` | same, longest replan 1.75 s |
-| break_it_b x30 | `python ../teachers_stage2/break_it_b.py team09_b.py --tries 30` | no failure in 30 tries |
+| 7 hidden-size dynamic days | `python ../../../teachers/stage2/grader_b.py team09_b.py --size hidden --mode dynamic --seeds 1 2 3 4 5 77 78` | 0 stranded / 0 missed / 0 warnings / 0 router ERRORS, longest replan 1.56 s |
+| public dynamic 4, 5, 1009 | `python ../../../teachers/stage2/grader_b.py team09_b.py --mode dynamic --seeds 4 5 1009` | same, longest replan 1.75 s |
+| break_it_b x30 | `python ../../../teachers/stage2/break_it_b.py team09_b.py --tries 30` | no failure in 30 tries |
 | unseen events, days 1-3 | `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios all --baseline` | unknown kind, fake robot_stranded, road removed, slower charging: no crash / stranding / missed order |
 | | | **charger removed: robot stranded on days 1 and 2** (it was driving to that charger with just enough battery; replan cannot change a current task) |
 | | | battery cut to 70%: 3 missed orders – physically impossible after the cut (`small_battery_missed_check.txt`), not a bug |

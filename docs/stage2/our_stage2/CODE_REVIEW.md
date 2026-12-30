@@ -96,7 +96,7 @@ plans on 4,200 requests (7 days), the same speed, and the grader gives the same 
 
 | Item | Finding | Proposal |
 |---|---|---|
-| `stage2/backups/` | all 4 ran with 0 errors. `b12_b6/team09.py` is the same as our router | **done 18.12:** `base/` and `b12/` deleted (in git commit 92c1fea); `b12_b6/` kept |
+| `project/stage2/backups/` | all 4 ran with 0 errors. `b12_b6/team09.py` is the same as our router | **done 18.12:** `base/` and `b12/` deleted (in git commit 92c1fea); `b12_b6/` kept |
 | `docs/stage2/our_stage2/README.md` line 33 | says `b12_b6/` holds `team09_b_b5_b8_b4_b15.py`; it is in `stage2/experiments/b15/` | done: the file was removed on 27.12 (rejected) |
 | `stage2/experiments/b16/` | rejected on 17.12, now saved in git | delete; the rejected list says where to find it |
 | `SUMMARY_before_reset.md` | still correct: the only record of the 4,678 runs before 15.12 | **done 18.12:** moved to `docs/`, the links in the logs and the README point there |
@@ -104,45 +104,52 @@ plans on 4,200 requests (7 days), the same speed, and the grader gives the same 
 | `measurements/` folders | every folder is linked from the log or the notes | keep |
 | `results/` | **done 18.12:** replaced with the run of the current version | `results_baseline_public.json` (lecturer's plan) can still go |
 
-## E. What each function does
+## E. What each function does *(updated 30.12 to the final version)*
 
 ### `team09.py` (router)
 
 | Function | What it does |
 |---|---|
-| `_campus(world)` | Reads all roads, compares them with the stored map, rebuilds the map if the campus changed |
-| `_backward(G, goal, weight)` | Dijkstra from the goal backwards: the least time or energy from every building to the goal |
-| `_tables(G, world, goal)` | The three backward tables for a goal (time, energy, time + charging), made once per goal |
-| `solve(world, start, goal, battery)` | A* over (building, battery): drive or charge one unit; returns the fastest list of actions, or None |
-| `h(u, b)` inside `solve` | The A* guess: the lower bound on the time left, from the three tables; never too high |
+| `_read_campus` | Reads all roads, compares them with the kept map, and rebuilds the map if the campus changed |
+| `_energy_share` | Decides if low-energy routes are used on this map: only with a small battery or chargers close by |
+| `_distance_to` | Dijkstra from the goal backwards: the least time or energy from every building to the goal |
+| `_guess_tables` | The three backward tables for a goal (time, energy, time + charging), made once per goal |
+| `solve` | A* over (building, battery): drive or charge one unit; returns the best list of actions, or None |
+| `guess` inside `solve` | The A* guess: the lower bound on the time left, from the three tables; never too high |
+| `_plan_to` | Follows the links back from the goal and returns the actions in driving order |
 
 ### `team09_b.py` (scheduler)
 
 | Function | What it does |
 |---|---|
-| `_set_avail` | Dynamic days: estimates how often new orders arrive, for the "price of being busy" |
 | `known_orders` | The orders known at the start of the day |
+| `_start_robots` / `_free_robots` | Where each robot is, with which battery and when it is free: at the start of the day / during it |
+| `_has_charge_stop` | Does the router's route charge on the way? |
 | `_route` | Asks the router, but reuses a route already found with more battery when it needs no charging stop |
 | `Evaluator` | Works out the best way for a robot to do one order (route + charging), and remembers it |
+| `.set_avail` / `.copy_avail_to` | Dynamic days: estimates how often new orders arrive, for the price of being busy; gives it to another Evaluator |
 | `.avail_cost` | The price for a robot that is busy until a given time |
 | `.reserve` / `.reserve2` | Battery needed to reach the nearest charger / to go from a charger to the nearest other charger |
+| `._nearest_charger_energy`, `._least_battery_to_charger` | Energy of the fastest way to a charger; the least battery that reaches one at all |
 | `._safe_stop` | Does arriving at this charger keep enough battery to reach another one? |
 | `._enough` | For partial charging: how much battery is needed to finish the next stops |
-| `._options` | All ways to do one order: charge before, between, both, fully or partly |
-| `.best` | The cheapest of those options for a robot at a given place, battery and time |
-| `greedy_seqs` | First plan: orders by deadline, each to the robot where it is cheapest |
+| `._options` / `._options_with` | All ways to do one order: charge before, between, both, fully or partly |
+| `._blocked_by_reserve` | Is the normal reserve so high that no robot could ever do this order? Only then the least reserve is used |
+| `.best` | The cheapest of the options for a robot at a given place, battery and time |
 | `RobotTrack` | One robot's list with its state and score after each order |
+| `waiting_cost` | Fast orders first: the small price of orders that still wait, higher close to the deadline |
 | `decode_robot` | Scores one robot's list; reuses the unchanged start of the list |
 | `plan_from_seqs` | Turns the order lists into the task list the simulator wants |
-| `plan_wait` | Total waiting at pickups (proposal B2.3: remove) |
+| `plan_wait` | Total waiting at pickups, for the final choice on dynamic days |
 | `estimate` | Our fast estimate of a whole plan |
 | `queue_cost` | Extra lateness from robots waiting for each other at chargers |
+| `greedy_seqs` | First plan: orders by deadline, each to the robot where it is cheapest |
+| `_warm_start` | For replan: the previous plan with the new orders put where they are cheapest |
+| `_greedy_plan` | The safe fallback plan when something fails |
 | `_propose` | One random change: move, swap, reverse a piece, move a block, or swap list ends |
 | `anneal` | Simulated annealing: tries changes, keeps better ones, sometimes worse ones early on |
 | `_variants` | The three charging styles for the final choice |
+| `_simulated_cost` | The real cost of a plan from the course simulator |
 | `search` | Runs the restarts, then simulates every candidate and keeps the best |
-| `_greedy_plan` | The safe fallback plan when something fails |
 | `_schedule` / `schedule` | Plans the day at the start; `schedule` catches any error |
-| `_warm_start` | For replan: the previous plan with the new orders put where they are cheapest |
-| `_robots_now` | The robots that can still work, with where and when they are free |
 | `_replan` / `replan` | Plans the remaining orders after every event; `replan` never crashes |

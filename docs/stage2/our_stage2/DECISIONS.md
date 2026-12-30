@@ -1,7 +1,7 @@
 # Every decision in our solution, and why
 
 *Written 18.12.2026 for the design document and the defence; 27.12: three decisions added at the end of part 3. The other numbers are of the version of 18.12. Every number comes from our test log,
-[`TEST_LOG_BY_THEME.md`](TEST_LOG_BY_THEME.md), where the full tables and commands are.*
+[`LOG_B.md`](../../logs/LOG_B.md), where the full tables and commands are.*
 
 **How to read the numbers:** "cost" is the grader's cost (lower is better). A loss is a day where we cost more than 10% above
 the lecturer's plan. All 140 test days together: the lecturer's plan costs 6,851,422, ours 2,482,880 (64% less).
@@ -12,8 +12,9 @@ the lecturer's plan. All 140 test days together: the lecturer's plan costs 6,851
 
 **Order lists**
 We search only which robot does which orders and in what order; the charging for each order is worked out when a list is
-scored. Searching charging stops too would make the search far larger for little gain. With this choice we already matched
-the exact best plan (the oracle) on 9 of 10 tiny days.
+scored. Searching charging stops too would make the search far larger for little gain. With this choice we matched
+the best order (the old oracle, one fixed charging rule) on 9 of 10 tiny days. Against the full oracle, which also tries every charging choice,
+we match 2 of 10 days and are 3.4% dearer in total.
 
 **Simulated annealing**
 The search makes small random changes to the lists and keeps better ones, and early on sometimes worse ones, so it can escape
@@ -79,7 +80,7 @@ fast router it made public dynamic days 1.9% cheaper, with 3 days more than 10% 
 
 **Fast orders first** *(27.12, 3 or more robots)*
 Every order costs a little for each second until it is delivered, and more in the last 10 minutes before its deadline. Quick orders are done early, so less is
-open when a new order arrives, and no order is pushed back until it is late. 5.1% cheaper on 200 public days, 4.7% on the 100 that no decision
+open when a new order arrives, and an order close to its deadline is protected. Some orders are still pushed back until they are late ([`LOSS_REASONS.md`](final_results/LOSS_REASONS.md)). 5.1% cheaper on 200 public days, 4.7% on the 100 that no decision
 had used; on hidden-size days 1.7%, which is not proven. With 2 robots it cost 18.5% more, so it is off there.
 
 **Low-energy routes** *(27.12)*
@@ -98,7 +99,7 @@ On 27.12 we tried about 30 other changes. Several looked good on the days we kne
 
 **Fast router**
 Our part A router keeps the campus map between requests (and rebuilds it if the campus changes), and uses a better A*
-guess. It gives exactly the same routes on 2,500 random tests, about 4x faster. The time saved goes into the search: hidden
+guess. It gave exactly the same routes on 2,500 random tests, about 4x faster (before the low-energy routes of 27.12). The time saved goes into the search: hidden
 static days became 5.7% cheaper.
 
 **Route reuse**
@@ -112,7 +113,7 @@ our computer the results stayed exactly the same.
 
 **Early stop**
 The search stops 5 s before the 30 s limit of `schedule()` and 2 s before the 5 s limit of `replan()`. A `replan()` that
-runs out of time keeps the old plan, which once raised a day's cost from 1,313 to 11,508. Our longest `replan()` is 3.11 s.
+runs out of time keeps the old plan, which once raised a day's cost from 1,313 to 11,508. Our longest `replan()` is 3.1 s on the two PCs and 3.6 s on the notebook.
 
 ## 5. The promise
 

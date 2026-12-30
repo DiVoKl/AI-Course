@@ -1,0 +1,136 @@
+{
+ "run": "IPC (Igal PC)",
+ "seeds": [
+  7000,
+  8499
+ ],
+ "mode": "dynamic",
+ "size": "public",
+ "workers": 7,
+ "runtime_main_pass": "47 min 30 s",
+ "retries": 0,
+ "integrity": {
+  "expected": 1500,
+  "rows": 1500,
+  "missing": [],
+  "extra": [],
+  "duplicates": [],
+  "status": {
+   "ok": 1500
+  },
+  "file_hashes": [
+   "e0574c53a030"
+  ],
+  "env_hashes": [
+   "f621ba54d9e0"
+  ],
+  "modes": [
+   "dynamic"
+  ]
+ },
+ "n_ok": 1500,
+ "mean": 10698.9303,
+ "median": 7842.475,
+ "stdev": 9400.23601073054,
+ "min": 709.05,
+ "min_seed": 7285,
+ "max": 61642.75,
+ "max_seed": 8137,
+ "ci95": [
+  10223.212721738946,
+  11174.647878261054
+ ],
+ "not_ok": [],
+ "invalid": [],
+ "sched_error": [],
+ "sched_over": [],
+ "replan_failed": [],
+ "missed": [],
+ "stranded": [],
+ "router_errors": [],
+ "warnings": [],
+ "sched_mean": 4.26658,
+ "sched_max": 12.97,
+ "max_replan": 3.109,
+ "sum_day_wall_s": 19866.5,
+ "first": "2026-12-28T14:46:34",
+ "last": "2026-12-28T15:33:57",
+ "vs_lecturer": {
+  "days": 1500,
+  "win": 1383,
+  "loss": 63,
+  "tie": 54,
+  "total_change_pct": -63.739180444940544,
+  "lecturer_mean": 29505.48396666667
+ },
+ "vs_earlier": {
+  "results_public.json:d17v6r2": {
+   "days": 100,
+   "seeds": [
+    8001,
+    8100
+   ],
+   "ipc_mean": 10104.1745,
+   "old_mean": 10036.5005,
+   "change_pct": 0.6742788484890729,
+   "mean_diff_ci95": [
+    -308.629854350798,
+    443.97785435079805
+   ],
+   "identical": 73,
+   "cheaper": 15,
+   "dearer": 12
+  },
+  "results_public_new.json:d17v4r2": {
+   "days": 100,
+   "seeds": [
+    8101,
+    8200
+   ],
+   "ipc_mean": 10677.7145,
+   "old_mean": 10751.3235,
+   "change_pct": -0.6846505920875703,
+   "mean_diff_ci95": [
+    -226.1626282003017,
+    78.94462820030151
+   ],
+   "identical": 76,
+   "cheaper": 10,
+   "dearer": 14
+  },
+  "results_public.json:current": {
+   "days": 100,
+   "seeds": [
+    8001,
+    8100
+   ],
+   "ipc_mean": 10104.1745,
+   "old_mean": 10698.2,
+   "change_pct": -5.552574264829597,
+   "mean_diff_ci95": [
+    -1258.644824257029,
+    70.59382425702927
+   ],
+   "identical": 4,
+   "cheaper": 61,
+   "dearer": 35
+  },
+  "results_public_new.json:current": {
+   "days": 100,
+   "seeds": [
+    8101,
+    8200
+   ],
+   "ipc_mean": 10677.7145,
+   "old_mean": 11125.086,
+   "change_pct": -4.0212857680381076,
+   "mean_diff_ci95": [
+    -1109.5066736909914,
+    214.76367369099142
+   ],
+   "identical": 6,
+   "cheaper": 58,
+   "dearer": 36
+  }
+ }
+}

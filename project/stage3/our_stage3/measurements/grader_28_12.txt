@@ -1,0 +1,41 @@
+team file team09_c.py, campus 1009, robots drive with team09.py
+
+=== YOUR VALIDATION TOOLS (the hidden grader runs the same kind of tests on other data)
+   split_by_day(history, 5):
+      days per fold: [10, 10, 10, 10, 10]
+      -> PASS
+   choose_threshold(probs, labels, min_recall):
+      600 orders, 30% late, min_recall 0.8: you chose 0.290 -> recall 92.8%, cost 347  (the lowest possible)
+      600 orders, 30% late, min_recall 0.9: you chose 0.320 -> recall 91.3%, cost 332  (the lowest possible)
+      400 orders, 12% late, min_recall 0.8: you chose 0.390 -> recall 80.7%, cost 190  (the lowest possible)
+      -> PASS
+
+=== MODEL: train() on history days 1-40 (720 orders), predict_proba() on days 41-50 (180 orders)
+   train() took 0.5 s
+   27% of these orders were late. Requirement: recall >= 80%, and as low a cost 5*FN + FP as possible.
+   YOUR MODEL (THRESHOLD 0.069)   recall  81.6%  precision  37.4%  flagged  59.4%  cost/order 0.622  AUC 0.794
+   rule: plan_slack_s             recall  79.6%  precision  31.0%  flagged  70.0%  cost/order 0.761  AUC 0.654
+   flag every order               recall 100.0%  precision  27.2%  flagged 100.0%  cost/order 0.728
+   requirement recall >= 80%: on these practice days MET
+   your cost is 15% lower than flagging every order (this is what the grade looks at, with recall >= 80%)
+
+=== SYSTEM: train() on all 50 history days, then the practice real days with and without your model
+   day 101 (rain): cost with model   15040.0 (late 11) | without   14122.6 (late 10)
+   day 102       : cost with model    1150.7 (late  0) | without    1150.7 (late  0)
+   day 103 (rain): cost with model    2790.9 (late  1) | without    5876.6 (late  2)
+   day 104       : cost with model    1143.0 (late  0) | without    1143.0 (late  0)
+   day 105 (rain): cost with model    8083.4 (late  7) | without   12945.7 (late  8)
+   day 106 (rain): cost with model    5311.3 (late  3) | without    8694.7 (late  7)
+   total: with 33519, without 43933
+   on an average day the model LOWERS the day's cost by 20.4%  (each day counts the same; this is what the grade looks at)
+
+=== MONITOR: monitor() on a normal week and on a week with drift (feature rows only, no labels)
+   normal  week: alarm=False  (as it should be)   why: no check yet (180 rows)
+   drift   week: alarm=False  (NOT what you want)   why: no check yet (180 rows)
+
+=== predictions vs measurements (practice data)
+   recall          predicted    0.900  measured    0.816
+   cost_per_order  predicted    0.590  measured    0.622
+   system_change   predicted   -0.050  measured   -0.204
+
+results written to results_team09_c.json

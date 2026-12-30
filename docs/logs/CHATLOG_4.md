@@ -14,8 +14,8 @@ version of 27.12. *Baseline* = the lecturer's `baseline_b.py` with our router. C
 - **Team's decisions:** do not fix team 08's code (at most suggest); our result on the day is the proof; no overall "who is better" comparison in the PDFs;
   the file with our results also shows the baseline.
 - **A first report was dropped** at the team's request and the work was done again from the start.
-- **Result:** two Hebrew PDFs in [`docs/stage2/break_report_on_team08/`](../stage2/break_report_on_team08/). Team 08's code is unchanged in
-  `stage2/team08(for break)/`.
+- **Result:** two Hebrew PDFs in [`teamwork/stage2/break_report_on_team08/`](../../teamwork/stage2/break_report_on_team08/). Team 08's code is unchanged in
+  `teamwork/stage2/break_report_on_team08/`.
 
 ## 2. What breaks team 08
 
@@ -60,7 +60,7 @@ once.
 
 ## 4. Our run on days 7001-7100
 
-**Request (team):** run days 7001 to 7100 with our own tools. From `stage2/our_stage2`, in two halves at the same time:
+**Request (team):** run days 7001 to 7100 with our own tools. From `project/stage2/our_stage2`, in two halves at the same time:
 
 ```
 python tools/break_safe.py team09_b.py --start-seed 7001 --tries 50
@@ -94,7 +94,7 @@ Made before the work of 27.12, which corrected section e of the design document 
 
 ## 6. Found and still open on 28.12
 
-- `docs/stage2/our_stage2/DECISIONS.md` line 16 still says we match the exact oracle on 9 of 10 tiny days. That was the old oracle (order only);
+- *(Fixed 30.12.)* `docs/stage2/our_stage2/DECISIONS.md` line 16 still says we match the exact oracle on 9 of 10 tiny days. That was the old oracle (order only);
   against the extended one we match 2 of 10 and are 3.3% above it in total. Not in the submission.
-- `stage1/teachers_stage1/grader.py` and `break_it.py` import `stage1.teachers_stage1...` since commit `67a8341` (5.12), so they fail when run from their own
+- *(Fixed 30.12: the original imports are back, files now in `teachers/stage1/`.)* `stage1/teachers_stage1/grader.py` and `break_it.py` import `stage1.teachers_stage1...` since commit `67a8341` (5.12), so they fail when run from their own
   folder. The originals are `import campus` and `import grader, campus`. Lecturer's files: not touched. Not in the submission.

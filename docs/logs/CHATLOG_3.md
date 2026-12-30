@@ -2,14 +2,14 @@
 
 Written on 27.12.2026 from the work session of that day. Only facts, decisions and the team's requests are kept. Earlier logs:
 [`CHATLOG_2.md`](CHATLOG_2.md) (19.12), [`CHATLOG_1.md`](CHATLOG_1.md) (5-16.12). By theme, with the reasons:
-[`TEST_LOG_BY_THEME.md`](../stage2/our_stage2/TEST_LOG_BY_THEME.md), 3.9 and 5.7.
+[`LOG_B.md`](LOG_B.md), 3.9 and 5.7.
 
 **Names:** *baseline* = the lecturer's `baseline_b.py` with our router. *Submitted* = the version of 19.12. *Current* = submitted + the
 reserve fix. From section 8 on, *current* also has router2. Cost: lower is better. One run per day unless it says otherwise.
 
 ## 1. Team 10's break on us
 
-**Request (team):** sum up the new folder `docs/stage2/team10break/`.
+**Request (team):** sum up the new folder `teamwork/stage2/break_report_from_team10/`.
 
 - **Two dynamic days where we never deliver one order**, both of public size with
   `{"robots": 2, "orders": 18, "tightness": 1.0, "downs": 1, "campus": {"cap": 40, "charger_frac": 0.05, "one_way_frac": 0.3}}`:
@@ -124,8 +124,8 @@ time. **C2:** the same, but no robot is the responder. Also test B15 + C1 and B1
 | `stage2/experiments/c1_c2/` (never in git) | rule and steps in [`rejected/C1_C2.md`](../stage2/rejected/C1_C2.md) |
 | the 15 files of `docs/stage2/submission/` | `git checkout b22dc05 -- docs/stage2/submission` |
 
-- **Raw results kept:** `stage2/our_stage2/measurements/plans_b15_c_27_12/`.
-- **`docs/VERSION_MAP.pdf` updated** with the fix, B15, C1, C2 and the combinations; script: `stage2/our_stage2/tools/update_version_map.py`.
+- **Raw results kept:** `project/stage2/our_stage2/measurements/plans_b15_c_27_12/`.
+- **`docs/VERSION_MAP.pdf` updated** with the fix, B15, C1, C2 and the combinations; script: `project/stage2/our_stage2/tools/update_version_map.py`.
 - `make_plan_files.py` now writes only the backup file, and still writes it byte for byte the same.
 
 ## 6. Ideas not tried yet (27.12)
@@ -174,7 +174,7 @@ Against current with the normal router:
 ## 8. router2
 
 - **The course's grader lets the scheduler name its router file,** so this is our own second router, not a change of the course files.
-- Rule and results: [test log, 5.8](../stage2/our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2). Submitted + router2 delivers orders 17 and 15 without the reserve fix.
+- Rule and results: [test log, 5.8](LOG_B.md#58-plans-d1-to-d17-and-router2). Submitted + router2 delivers orders 17 and 15 without the reserve fix.
 - **Decision (team): current moves to router2.** Its code is in `team09.py`; 3,760 routes compared: the same as router2, and with
   `LOW_ENERGY_ROUTES = False` the same as router1. Router1: that switch, or `git show b22dc05:stage2/our_stage2/team09.py`.
 - **Question whether the part B router may return a route that is not the fastest:** allowed (answer given by the team on 27.12).
@@ -221,7 +221,7 @@ does not touch static days.
 
 ## 11. State at the end of the session
 
-**Official grader run of the final version** *(27.12, `stage2/our_stage2/results/final_27_12/`)*
+**Official grader run of the final version** *(27.12, `project/stage2/our_stage2/results/final_27_12/`)*
 
 | days | final version | 19.12 (submitted) | baseline |
 |---|---|---|---|
@@ -236,18 +236,18 @@ does not touch static days.
 19.12; single dynamic days differ much between versions, the comparison is the 200 public days above. The baseline uses our router, so router2 changes
 its cost on some maps.
 
-- **Final version (team):** submitted + reserve fix + router2 + d17v6, in `stage2/our_stage2/team09_b.py` + `team09.py`.
+- **Final version (team):** submitted + reserve fix + router2 + d17v6, in `project/stage2/our_stage2/team09_b.py` + `team09.py`.
 - **Cleaned up (27.12):** all test files of the d plans, `both_reserves/` the separate copy of d17v6, and the scripts that wrote and ran them. The results are kept.
-- **Backup:** the version without d17v6, in `stage2/backups/fix_router2/`.
+- **Backup:** the version without d17v6, in `project/stage2/backups/fix_router2/`.
 - **Papers:** design document, bug hunt, short test log and predictions updated, their tests run again with the final version. The answer to team 10 is in
-  `docs/stage2/answer_to_team10/`: it accepts the bug and explains cause, lessons, decisions and proof.
+  `teamwork/stage2/answer_to_team10/`: it accepts the bug and explains cause, lessons, decisions and proof.
 - **PDFs:** built with `tools/build_pdfs.py` into `docs/stage2/submission/`; the design document has exactly 3 pages. Its section e had named public day 2 without saying
   that the test used 35 orders; repeated with the final version and corrected.
 - **Result files:** the grader's `results_*.json` of 27.12 are copied into `docs/stage2/submission/results/`. The team makes the commits.
 
 ## 12. The papers and the submission folder (evening of 27.12)
 
-**The papers' tests, run again with the final version.** Raw results: `stage2/our_stage2/measurements/test_log_27_12/`; tables: `docs/stage2/our_stage2/TEST_LOG.md`.
+**The papers' tests, run again with the final version.** Raw results: `project/stage2/our_stage2/measurements/test_log_27_12/`; tables: `docs/logs/LOG_A.md`.
 
 | test | result |
 |---|---|
@@ -269,7 +269,7 @@ its cost on some maps.
 clock, which may explain a part. The normal grader days are not affected.
 
 **Submission folder:** the final code, four papers, the report on team 08, the answer to team 10 and the grader's result files. `predictions_b.json`,
-`faulty_scheduler_fixed.py` and `my_oracle_b.py` are only in `stage2/our_stage2/`; copy them if only the folder is handed in.
+`faulty_scheduler_fixed.py` and `my_oracle_b.py` are only in `project/stage2/our_stage2/`; copy them if only the folder is handed in.
 
-**The answer to team 10:** the PDF in the submission folder was rewritten on 27.12 at 21:06. Its source `docs/stage2/answer_to_team10/team09_response_to_team10.md`
+**The answer to team 10:** the PDF in the submission folder was rewritten on 27.12 at 21:06. Its source `teamwork/stage2/answer_to_team10/team09_response_to_team10.md`
 was brought to the same text on 28.12 (checked word by word), so `tools/build_pdfs.py` builds the valid version.

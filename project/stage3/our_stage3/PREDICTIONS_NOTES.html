@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Team 09 - Part C predictions</title><style>
+@page{size:A4;margin:11mm 15mm}body{font:9.8pt/1.27 Calibri,Carlito,Arial,sans-serif;color:#111;margin:0}
+h1{font-size:17pt;margin:0 0 2px}h2{font-size:12.5pt;margin:8px 0 3px;border-bottom:1px solid #999;padding-bottom:2px;break-after:avoid}
+p{margin:4px 0}ul{margin:3px 0;padding-left:18px}li{margin:2px 0}table{border-collapse:collapse;width:100%;margin:5px 0;font-size:10pt}
+td,th{border:1px solid #aaa;padding:3px 6px;text-align:left;vertical-align:top}th{background:#ececec}tr{break-inside:avoid}.big td:nth-child(2){font-size:14pt;font-weight:bold;white-space:nowrap}
+code{font:9.5pt Consolas,"DejaVu Sans Mono",monospace}</style></head><body>
+<h1>Team 09 – Part C predictions</h1><p>Campus 1009. Written on 28.12.2026, before the final measurement. The same numbers are in <code>predictions_c_team09.json</code>.</p>
+<table class="big"><tr><th>Prediction</th><th>Value</th><th>Meaning</th><th>Range we think is likely</th></tr>
+<tr><td>recall</td><td>0.90</td><td>We flag 90% of the orders that are really late (required: 80%)</td><td>0.82 to 0.95</td></tr>
+<tr><td>cost_per_order</td><td>0.59</td><td>(5 × missed late orders + false alarms) / orders. Flagging every order cost 0.82 on our history</td><td>0.52 to 0.68</td></tr>
+<tr><td>system_change</td><td>−0.05</td><td>An average day costs 5% less when the scheduler uses the model</td><td>−0.22 to +0.12</td></tr></table>
+<h2>How we got recall and cost</h2>
+<p>The model is Naive Bayes on the order's features, plus the slowness and the late buildings it learns from the history. An order is flagged when its risk is at least 0.069. We measured it only on days it had not seen.</p>
+<table><tr><th>Measured on</th><th>Orders</th><th>Recall</th><th>Cost per order</th></tr>
+<tr><td>All 50 history days, 5 folds split by day, 12 different splits</td><td>900</td><td>about 0.90</td><td>about 0.60</td></tr>
+<tr><td>48 extra days we simulated on our campus</td><td>864</td><td>0.93</td><td>0.55</td></tr>
+<tr><td>The grader's own test, days 41–50</td><td>180</td><td>0.82</td><td>0.62</td></tr></table>
+<ul><li><b>Why we aim for 90% and not 80%:</b> we hid 20 random days 60 times and chose the threshold on the other 30. Aiming for 80% met the requirement on only 38% of the hidden sets; aiming for 90% met it on 80%. With all 50 days to learn from we estimate about 93%.</li>
+<li><b>Model choice, same splits, each with its own threshold (recall at least 90%):</b> cost 0.74 for k-NN and for a decision tree, 0.62 random forest, 0.61 logistic regression, 0.60 ours. The last three are close.</li></ul>
+<h2>How we got the system change</h2>
+<p>The scheduler is the part B baseline. With the model, a risky order counts as due up to 2,000 s earlier (2,000 s × risk) when a robot is chosen for it.</p>
+<table><tr><th>Measured on (with the model against without)</th><th>Days</th><th>Average change per day</th><th>Late orders</th></tr>
+<tr><td>Practice days of campus 1009</td><td>6</td><td>−20.4%</td><td>27 → 22</td></tr>
+<tr><td>48 extra days we simulated on campus 1009</td><td>48</td><td>−6.6%</td><td>181 → 146</td></tr>
+<tr><td>Practice days of the 37 other campuses, each with its own model</td><td>222</td><td>+0.1%</td><td>96 fewer</td></tr></table>
+<ul><li><b>Why only −5%:</b> 6 days are too few to believe −20%. Our own campus says about −7%, the other campuses about 0, so we predict a little less than our own campus shows.</li>
+<li><b>Most of the gain is the extra margin, not the model:</b> with a shift of 3,000 s, giving every order the same average risk helped about as much (−8.0%) as our model did (−6.1%).</li>
+<li><b>What did not work:</b> planning risky orders first. It raised the average day's cost by 6% on the 48 days and by 10% on the other campuses.</li></ul>
+<h2>What could make us wrong</h2>
+<ul><li><b>Days differ a lot:</b> 11 of the 50 history days had no late order, and two had 15 of 18. More rainy days than the usual 36% would change all three numbers.</li>
+<li><b>system_change is the least certain:</b> it is an average over only 12 hidden days, and one unusual day can move it by several points.</li>
+<li><b>The 48 extra days are not fully new:</b> their orders are new, but they reuse the delays of the 6 practice days. We used them only to measure and to choose settings, never to train.</li>
+<li><b>Changes after today:</b> if we change the model, the threshold or the scheduler before 10.01, the results can move away from these predictions.</li></ul>
+</body></html>

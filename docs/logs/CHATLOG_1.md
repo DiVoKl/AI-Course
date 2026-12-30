@@ -1,17 +1,17 @@
 # Team 09 – part B test log
 
-Every test: what we wanted to check, why it matters, the exact command (run from `stage2/our_stage2`), the result,
+Every test: what we wanted to check, why it matters, the exact command (run from `project/stage2/our_stage2`), the result,
 and what we changed because of it. Raw outputs are in `measurements/` (folder given per test).
 "Baseline" = the official `baseline_b.py` with our router; "best known" = `reference_b.json`.
 
-**Archived on 16.12.** New results go into [`../stage2/our_stage2/TEST_LOG_BY_THEME.md`](../stage2/our_stage2/TEST_LOG_BY_THEME.md). `stage2/check/` is now
-`stage2/backups/`.
+**Archived on 16.12.** New results go into [`LOG_B.md`](LOG_B.md). `stage2/check/` is now
+`project/stage2/backups/`.
 
 **Moved on 16.12** (the old paths below are kept as they were; every old file is in git, commit be728b7):
 `check/previous_official_15_12/` -> `check/base/`, `check/candidate_b12_b6/` -> `check/b12_b6/`. Removed: `check/a6/` (0.05 is
 the same code as `check/base/`) and `check/upgrade/team09_b_v3b.py` (its change is in all versions).
 Later on 16.12 `rejected/`, the raw results in `check/` and the `.json` files in `measurements/` were removed too (in git,
-commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
+commit d063e0c; list in `LOG_B.md`, section 10).
 
 ## A. Tools we wrote for testing (test code, not part of the submission)
 
@@ -32,8 +32,8 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   0 ERRORS on every day we ran (all grader outputs below).
 
 ### B2. Measure the starting version ("v2") – `measurements/v2/`
-- `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --runs 3`
-- `python ../teachers_stage2/grader_b.py team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --seeds 1 2 3 --runs 3`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78`
 - **Result:** static days at 96-101% of the way (public), 62-110% (hidden; 101% together). Dynamic day 1 6% WORSE
   than the baseline. 0 stranded / missed / warnings / ERRORS. schedule() 11.5 s (public), 25 s (hidden).
 - **Found:** on public days the search is deterministic (repeat of day 1 gave the same 2,432.15); on hidden days it
@@ -48,9 +48,9 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
 - **Changed:** nothing yet (documented; the cross-exchange move later made hidden 3 static less sensitive – B9).
 
 ### B4. Reliability of replan() under the grader's events – `measurements/step4/`
-- `python ../teachers_stage2/grader_b.py team09_b.py --size hidden --mode dynamic --seeds 1 2 3 4 5 77 78`
-- `python ../teachers_stage2/grader_b.py team09_b.py --mode dynamic --seeds 4 5 1009`
-- `python ../teachers_stage2/break_it_b.py team09_b.py --tries 30`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --size hidden --mode dynamic --seeds 1 2 3 4 5 77 78`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --mode dynamic --seeds 4 5 1009`
+- `python ../../../teachers/stage2/break_it_b.py team09_b.py --tries 30`
 - **Result:** 13 dynamic days: 0 stranded / 0 missed / 0 warnings, longest replan 1.75 s. break_it: no failure in 30.
 
 ### B5. Events the grader does not generate – `measurements/step4/`
@@ -75,7 +75,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   dynamic +1.9%, static -1.3% (noise). **Kept.**
 
 ### B8. Oracle on tiny days – `measurements/step5/`
-- `python ../teachers_stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py`
 - **Result:** with the oracle's charging rule (margin off) we equal the oracle on 9/10 days. With the margin we beat
   it on day 1 (other charging choices, 37 s less work) and lose 2.8-7.4% on 4 days (+1.7% in total).
 - **Found:** day 5 (margin off, x1.034) is a search failure: the plan with the two robots' lists swapped is better
@@ -101,7 +101,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
 
 ### B10. Spread over 5 runs (final version) – `measurements/step6/runs5.txt`
 - **Why:** the grader runs each hidden day once; we need to know how much one run can differ from another.
-- `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --runs 5`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --seeds 1 2 3 --runs 5`
 
 | day | mean | min | max | stdev | baseline |
 |---|---|---|---|---|---|
@@ -117,8 +117,8 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
 
 ### B11. Stress tests (`--params`) – `measurements/step6/stress_*.txt`
 - **Why:** the hidden days may be harder than the public ones; we want to know what breaks first.
-- Command (for every row; the baseline with the same params via `grader_b.py ../teachers_stage2/baseline_b.py --router team09.py ...`):
-  `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --params '<params>'`
+- Command (for every row; the baseline with the same params via `grader_b.py ../../../teachers/stage2/baseline_b.py --router team09.py ...`):
+  `python ../../../teachers/stage2/grader_b.py team09_b.py --seeds 1 2 3 --params '<params>'`
 
 | test | params | days ours < baseline | ours vs baseline (static / dynamic, days 1-3) | problems |
 |---|---|---|---|---|
@@ -140,8 +140,8 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
 ### B12. break_it_b against the final version – `measurements/step6/break_it_*.txt`
 - **Why:** random harsh days (2-6 robots, 10-35 orders, tight deadlines, 0-3 breakdowns, small batteries, few
   chargers, one-way roads) – what another team will try against us.
-- `python ../teachers_stage2/break_it_b.py team09_b.py --tries 60 --start-seed 8000`
-- `python ../teachers_stage2/break_it_b.py team09_b.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
+- `python ../../../teachers/stage2/break_it_b.py team09_b.py --tries 60 --start-seed 8000`
+- `python ../../../teachers/stage2/break_it_b.py team09_b.py --tries 10 --start-seed 9000 --params '{"campus": {"cap": 30, "charger_frac": 0.05}, "robots": 6, "tightness": 0.4}'`
 - **Result:** tries 0-50: all ok. **Try 51 hung `break_it_b.py` for 20 minutes** – not in our code: with battery 40,
   5% chargers and one-way roads (seed 8051) only 6 buildings are "serviceable" and no two are 200 m apart, so
   `fleet.make_day` (course file) loops forever looking for an order pair. Found by: the output file stopped growing,
@@ -156,7 +156,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   empty` while placing robots). **67 valid harsh days, 0 failures** (no crash, no stranding, no missed order, no rule
   violation, longest replan 2.98 s). Worth telling the lecturer: other teams' break_it runs can hang the same way.
 
-### B13. New course files (14.12) – now in `stage2/teachers_stage2/`
+### B13. New course files (14.12) – now in `teachers/stage2/`
 - **What changed:** `fleet.py`, `grader_b.py`, `break_it_b.py` replaced by the lecturer's new versions. `fleet.make_day`
   now raises `DayError` for a campus/settings combination it cannot make (fewer reachable buildings than robots, or no
   pair >= 200 m) instead of looping forever; the grader and break_it skip those days. This is exactly the hang we
@@ -179,7 +179,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   1,746 / 2,686 / 962 -> 1,652 / 2,489 / 962 (contract share 101% -> 104%). A version that also dropped the
   waiting penalty in the final choice made dynamic days swing both ways and was rejected (`stage2/rejected/`).
 
-### B16. Test bench and noise – `stage2/bench/`
+### B16. Test bench and noise – `project/stage2/bench/`
 - **Why:** dynamic days react strongly to small changes (8059: 2,326 -> 8,209 from one different choice); one run
   cannot tell a better version from luck.
 - `py bench.py run team09_b.py --tag current --repeat 2` / `py bench.py report current --vs <tag>`
@@ -217,7 +217,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   time of lateness: worse than before A4 on the 12 test days; R1+R2: worse still.
 
 ### B19. Final checks of the submitted version (14.12) – `stage2/check/contract/`
-- `python ../teachers_stage2/grader_b.py team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --size hidden --mode static --seeds 1 2 3 4 5 77 78`
 - **Contract (each day run alone):** 98% together (95 / 107 / 100 / 96 / 98 / 103 / 79%); with two graders running
   at the same time 81% – the hidden-size search stops on the CPU clock (25 s), as in B2 and step 8. Promise 50%: met.
 - `python tools/event_test.py team09_b.py --seeds 1 2 3 --scenarios no_charger`: days 1-2 no stranding, day 3
@@ -278,7 +278,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
 
 ### B24. Official results files regenerated with the final code (15.12) – `our_stage2/results_*.json`, `replay_*.html`
 - **Why:** the grader keeps `results_<file>.json` for grading; ours were from the 12.12 code.
-- `python ../teachers_stage2/grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json --show --no-open`
+- `python ../../../teachers/stage2/grader_b.py team09_b.py --seeds 1 2 3 --predictions predictions_b.json --show --no-open`
   (-> `results_team09_b.json`, copied to `results_team09_b_public.json`, and the 6 replays):
   static 1,652 / 2,489 / 962, dynamic 7,995 / 9,808 / 5,922; predictions: see `PREDICTIONS_ANALYSIS.md` (update).
 - `--size hidden --mode dynamic --seeds 1 2 3`: 11,794 / 42,925 / 6,870 (baseline 41,690 / 86,232 / 11,053).
@@ -349,7 +349,7 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   (`stage2/check/candidate_b12_b6/`). Remaining choice: the candidate or the current solution.
 
 ### B30. Final check on a quiet machine and adoption of B12 + B6 (15.12)
-- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in [`docs/SUMMARY_before_reset.md`](../SUMMARY_before_reset.md)
+- **Bench reset:** the old database (33 versions, 4,678 runs) is summarized in [`docs/logs/SUMMARY_before_reset.md`](SUMMARY_before_reset.md)
   and was erased. New runs: one day at a time (`--jobs 1`), 1 run per day, lecturer / solution / candidate, on public
   days 1-3 and 8001-8100 and hidden-size days 1-5, 77, 78, 8001-8010, static and dynamic (240 runs per version).
 - **Result (lower is better; W/T/L vs the lecturer, +-10%):**
@@ -393,4 +393,4 @@ commit d063e0c; list in `TEST_LOG_BY_THEME.md`, section 10).
   with fewer losses. `our_stage2/team09_b.py` is the new version; the one before is `stage2/check/b12_b6/team09_b.py`.
 - **After the swap:** public days 1-3 gave the tested costs, except static day 3 (940 instead of 926, timing).
 - **Not done yet:** safety check with unexpected events, slow-machine check, new grader result files.
-- Full tables, backups and the scrapped tests with their reasons: `TEST_LOG_BY_THEME.md` 7.3-7.5.
+- Full tables, backups and the scrapped tests with their reasons: `LOG_B.md` 7.3-7.5.

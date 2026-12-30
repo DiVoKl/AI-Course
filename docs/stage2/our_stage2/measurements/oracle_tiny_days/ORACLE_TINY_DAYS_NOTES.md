@@ -5,10 +5,10 @@ robots' lists (5! x 6 = 720 plans) and scores each with `ctx.simulate` (real cos
 **Assumption:** one fixed charging rule – the template's `try_order`, which for each order picks the charging option
 that is cheapest *for that order alone* (greedy). So the oracle is exact over assignments and orders, not over charging.
 
-Commands (from `stage2/our_stage2`):
+Commands (from `project/stage2/our_stage2`):
 ```
-python ../teachers_stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py
-python ../teachers_stage2/grader_b.py <copy with CHARGER_MARGIN = False> --router team09.py --tiny --seeds 1 ... 10 --oracle my_oracle_b.py
+python ../../../teachers/stage2/grader_b.py team09_b.py --tiny --seeds 1 2 3 4 5 6 7 8 9 10 --oracle my_oracle_b.py
+python ../../../teachers/stage2/grader_b.py <copy with CHARGER_MARGIN = False> --router team09.py --tiny --seeds 1 ... 10 --oracle my_oracle_b.py
 ```
 
 | tiny day | oracle | ours (final, margin on) | ratio | ours, margin off | ratio |

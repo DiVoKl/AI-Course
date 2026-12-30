@@ -1,0 +1,599 @@
+{
+ "team_file": "team09_b.py",
+ "router_file": "team09.py",
+ "size": "hidden",
+ "contract": {
+  "improve": 0.9
+ },
+ "days": [
+  {
+   "seed": 1,
+   "size": "hidden",
+   "mode": "dynamic",
+   "params": {},
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 8747.75,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 8.39,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      0,
+      7,
+      9,
+      14,
+      15,
+      18,
+      19,
+      20,
+      23,
+      25,
+      26
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 631.0,
+     "replans": [
+      {
+       "time": 400,
+       "kind": "new_orders",
+       "secs": 2.219,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1150,
+       "kind": "new_orders",
+       "secs": 2.281,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1360,
+       "kind": "new_orders",
+       "secs": 1.844,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1560,
+       "kind": "new_orders",
+       "secs": 2.031,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1730,
+       "kind": "new_orders",
+       "secs": 2.219,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1820,
+       "kind": "new_orders",
+       "secs": 2.359,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1920,
+       "kind": "new_orders",
+       "secs": 2.328,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2280,
+       "kind": "new_orders",
+       "secs": 2.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3070,
+       "kind": "new_orders",
+       "secs": 1.281,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3070,
+       "kind": "robot_down",
+       "secs": 1.25,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3500,
+       "kind": "robot_down",
+       "secs": 0.953,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3720,
+       "kind": "new_orders",
+       "secs": 1.078,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3990,
+       "kind": "new_orders",
+       "secs": 1.297,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4350,
+       "kind": "new_orders",
+       "secs": 1.219,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4510,
+       "kind": "new_orders",
+       "secs": 1.578,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5030,
+       "kind": "new_orders",
+       "secs": 1.469,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5360,
+       "kind": "new_orders",
+       "secs": 1.359,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5370,
+       "kind": "new_orders",
+       "secs": 1.516,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5910,
+       "kind": "new_orders",
+       "secs": 1.391,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6870,
+       "kind": "new_orders",
+       "secs": 0.75,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7230,
+       "kind": "new_orders",
+       "secs": 0.734,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7440,
+       "kind": "new_orders",
+       "secs": 0.672,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7860,
+       "kind": "new_orders",
+       "secs": 0.875,
+       "error": null,
+       "over": false
+      }
+     ],
+     "router": {
+      "requests": 736674,
+      "cache_hits": 731411,
+      "solver_runs": 5213,
+      "edge_calls": 573430,
+      "no_route": 1260,
+      "errors": 0,
+      "solver_secs": 2.356760306749493,
+      "max_calls": 110
+     },
+     "router_failures": [],
+     "what_ifs": 267,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 8747.75,
+   "baseline": 41689.55,
+   "vs_baseline": 0.79
+  },
+  {
+   "seed": 2,
+   "size": "hidden",
+   "mode": "dynamic",
+   "params": {},
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 55461.25,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 11.92,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      0,
+      8,
+      11,
+      12,
+      13,
+      14,
+      16,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 1179.0,
+     "replans": [
+      {
+       "time": 480,
+       "kind": "new_orders",
+       "secs": 3.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 790,
+       "kind": "new_orders",
+       "secs": 3.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1600,
+       "kind": "new_orders",
+       "secs": 3.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2450,
+       "kind": "new_orders",
+       "secs": 3.047,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3020,
+       "kind": "new_orders",
+       "secs": 3.0,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3420,
+       "kind": "new_orders",
+       "secs": 3.094,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3980,
+       "kind": "robot_down",
+       "secs": 2.203,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4470,
+       "kind": "new_orders",
+       "secs": 2.391,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4730,
+       "kind": "new_orders",
+       "secs": 3.359,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5410,
+       "kind": "new_orders",
+       "secs": 3.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6140,
+       "kind": "new_orders",
+       "secs": 2.328,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6220,
+       "kind": "new_orders",
+       "secs": 2.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6530,
+       "kind": "new_orders",
+       "secs": 2.141,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6980,
+       "kind": "robot_down",
+       "secs": 1.5,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7050,
+       "kind": "new_orders",
+       "secs": 1.625,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8240,
+       "kind": "new_orders",
+       "secs": 1.641,
+       "error": null,
+       "over": false
+      }
+     ],
+     "router": {
+      "requests": 1046010,
+      "cache_hits": 1040216,
+      "solver_runs": 5747,
+      "edge_calls": 632170,
+      "no_route": 1375,
+      "errors": 0,
+      "solver_secs": 4.065237698378041,
+      "max_calls": 110
+     },
+     "router_failures": [],
+     "what_ifs": 261,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 55461.25,
+   "baseline": 86232.0,
+   "vs_baseline": 0.357
+  },
+  {
+   "seed": 3,
+   "size": "hidden",
+   "mode": "dynamic",
+   "params": {},
+   "runs": [
+    {
+     "status": "ok",
+     "error": null,
+     "official_cost": 9315.85,
+     "check_ok": true,
+     "violations": [],
+     "schedule_secs": 11.53,
+     "schedule_error": null,
+     "schedule_over": false,
+     "late": [
+      7,
+      9,
+      10,
+      13,
+      14,
+      15,
+      30,
+      31,
+      32,
+      33
+     ],
+     "missed": [],
+     "stranded": [],
+     "queue_wait": 1446.0,
+     "replans": [
+      {
+       "time": 630,
+       "kind": "new_orders",
+       "secs": 2.703,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1040,
+       "kind": "new_orders",
+       "secs": 3.047,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1370,
+       "kind": "new_orders",
+       "secs": 3.125,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 1660,
+       "kind": "new_orders",
+       "secs": 2.656,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2000,
+       "kind": "new_orders",
+       "secs": 2.438,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2760,
+       "kind": "new_orders",
+       "secs": 1.922,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 2880,
+       "kind": "new_orders",
+       "secs": 2.062,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3310,
+       "kind": "robot_down",
+       "secs": 1.797,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 3890,
+       "kind": "new_orders",
+       "secs": 1.969,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4110,
+       "kind": "new_orders",
+       "secs": 2.062,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 4710,
+       "kind": "robot_down",
+       "secs": 1.266,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5550,
+       "kind": "new_orders",
+       "secs": 1.406,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 5940,
+       "kind": "new_orders",
+       "secs": 1.203,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6530,
+       "kind": "new_orders",
+       "secs": 1.047,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 6900,
+       "kind": "new_orders",
+       "secs": 1.234,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7270,
+       "kind": "new_orders",
+       "secs": 1.109,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7390,
+       "kind": "new_orders",
+       "secs": 0.906,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 7400,
+       "kind": "new_orders",
+       "secs": 1.031,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8030,
+       "kind": "new_orders",
+       "secs": 1.0,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8180,
+       "kind": "new_orders",
+       "secs": 0.703,
+       "error": null,
+       "over": false
+      },
+      {
+       "time": 8260,
+       "kind": "new_orders",
+       "secs": 0.781,
+       "error": null,
+       "over": false
+      }
+     ],
+     "router": {
+      "requests": 767862,
+      "cache_hits": 761929,
+      "solver_runs": 5879,
+      "edge_calls": 646690,
+      "no_route": 1460,
+      "errors": 0,
+      "solver_secs": 3.0092825952451676,
+      "max_calls": 110
+     },
+     "router_failures": [],
+     "what_ifs": 303,
+     "warnings": [],
+     "valid": true
+    }
+   ],
+   "cost": 9315.85,
+   "baseline": 11052.8,
+   "vs_baseline": 0.157
+  }
+ ],
+ "contract_check": null
+}

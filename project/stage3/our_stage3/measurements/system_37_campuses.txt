@@ -1,0 +1,9 @@
+37 campuses; change = mean over days of (with - without) / without, as in the grader
+order/score shift 1200/0/model      change +0.103 (median day +0.000, sd of days 0.60)  total cost -0.002  late orders -3  campuses better 14/37
+order/score shift 0/1200/model      change +0.033 (median day +0.000, sd of days 0.64)  total cost +0.005  late orders -51  campuses better 22/37
+order/score shift 0/2000/model      change +0.001 (median day +0.000, sd of days 0.67)  total cost -0.025  late orders -96  campuses better 25/37
+order/score shift 0/3000/model      change +0.020 (median day -0.000, sd of days 0.77)  total cost -0.025  late orders -108  campuses better 22/37
+order/score shift 0/4500/model      change +0.018 (median day -0.010, sd of days 0.72)  total cost -0.083  late orders -126  campuses better 27/37
+order/score shift 600/3000/model    change +0.083 (median day -0.009, sd of days 0.90)  total cost -0.026  late orders -91  campuses better 22/37
+order/score shift 1200/1200/model   change +0.112 (median day +0.000, sd of days 0.80)  total cost -0.008  late orders -38  campuses better 15/37
+order/score shift 0/3000/same       change +0.031 (median day +0.000, sd of days 0.65)  total cost -0.014  late orders -99  campuses better 22/37

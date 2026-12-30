@@ -2,8 +2,8 @@
 
 **The code was removed on 16.12; this table keeps the results and reasons.** To get it back: `git checkout d063e0c -- stage2/rejected`.
 
-Each folder held a test copy of `team09_b.py` that was measured with `stage2/bench/bench.py` (results in
-`stage2/bench/results.db`, tags below) on seeds 8001-8100 and rejected. Details and numbers: `docs/logs/CHATLOG_1.md`.
+Each folder held a test copy of `team09_b.py` that was measured with `project/stage2/bench/bench.py` (results in
+`project/stage2/bench/results.db`, tags below) on seeds 8001-8100 and rejected. Details and numbers: `docs/logs/CHATLOG_1.md`.
 To run a copy directly with the grader, copy `../our_stage2/team09.py` (our part A router) next to it first; `bench.py` does not need that.
 
 | folder | file | idea | result (100 public dynamic days, vs the solution before it) | why rejected |
@@ -26,15 +26,15 @@ To run a copy directly with the grader, copy `../our_stage2/team09.py` (our part
 | `stage2/experiments/b16/` (deleted 18.12; in git commit 92c1fea) | `team09_b_b16.py` (tag `b16`) | plan B16 (17.12): avoid legs where the router adds its own charging stop, so that a charger that disappears does not strand a robot | 8 robots fewer stranded in 24 missing-charger runs (19 -> 11); normal public dynamic days +4.5% against the main solution, losses 2 -> 6 | normal days are worth more than one possible live change; 11 of 24 runs still had a stranded robot |
 | `stage2/experiments/b15/` (deleted 27.12; in git commit b22dc05) | `team09_b_b5_b8_b4_b15.py`, `PLANNING.md` | plan B15 (tested 27.12): one "responder" robot is kept almost free for orders that arrive during the day | +6.7%, worse days 3 -> 7; 5 other settings, run on days 8036 / 8080 / 8082 only, did not win them either; hidden-size days +4.5% (noise) | a public day has 3 robots: with one held back, the other two carry nearly all known orders |
 | `stage2/experiments/c1_c2/` (deleted 27.12; never in git, see [`C1_C2.md`](C1_C2.md)) | `team09_b_c1/c2/b15c1/b15c2_*.py` | plans C1 / C2 (27.12): at every event share out all waiting orders again by work time, with / without a responder; alone, or as one more start of B15's search | C1 +112%, C2 +76%, B15 + C1 +41%, B15 + C2 +6.2% | the rule takes the best-looking next order and never improves the plan; the search does |
-| not a file of its own | `team09_b.py` with the least reserve for every order | the first version of the reserve fix (27.12) | +1.8% over 159 days | robots end deliveries nearly empty also when it is not needed; the adopted fix does it only for blocked orders ([log, 3.9](../our_stage2/TEST_LOG_BY_THEME.md#39-team-10s-break-and-the-reserve-fix-adopted)) |
-| `stage2/experiments/d_plans/` (deleted 27.12, never in git) | `dN/team09_b_dN_*.py` | plans d1 to d17 (27.12) | one table in the [log, 5.8](../our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2) | see the section at the end |
+| not a file of its own | `team09_b.py` with the least reserve for every order | the first version of the reserve fix (27.12) | +1.8% over 159 days | robots end deliveries nearly empty also when it is not needed; the adopted fix does it only for blocked orders ([log, 3.9](../../logs/LOG_B.md#39-team-10s-break-and-the-reserve-fix-adopted)) |
+| `stage2/experiments/d_plans/` (deleted 27.12, never in git) | `dN/team09_b_dN_*.py` | plans d1 to d17 (27.12) | one table in the [log, 5.8](../../logs/LOG_B.md#58-plans-d1-to-d17-and-router2) | see the section at the end |
 | `stage2/experiments/both_reserves/` (deleted 27.12, never in git) | `team09_b_both_*.py` | the first files of d10 and d11 | the same as d10 and d11 | replaced by d10 and d11, same plans |
 
 ## The plans of 27.12: why they were rejected, and how we tried to improve them
 
 **The rule we followed:** a plan that failed got a reason and, where we saw a way, an improved version. If that failed too and no real improvement was
 left, the plan was rejected. Two improvements worked and are in the final version: **router2** (from d6) and **d17v6** (from d17). Numbers:
-[test log, 5.8](../our_stage2/TEST_LOG_BY_THEME.md#58-plans-d1-to-d17-and-router2).
+[test log, 5.8](../../logs/LOG_B.md#58-plans-d1-to-d17-and-router2).
 
 | idea | why it was rejected | how we tried to improve it | what came out |
 |---|---|---|---|
