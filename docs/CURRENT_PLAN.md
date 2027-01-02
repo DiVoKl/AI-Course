@@ -5,7 +5,7 @@ defence, and ideas for a better scheduler.
 
 | # | what | when | state |
 |---|---|---|---|
-| 1 | [Stage 3](#1-stage-3-late-order-prediction) | **predictions 31.12**, the rest 10.01.2027 | in progress |
+| 1 | [Stage 3](#1-stage-3-late-order-prediction) | predictions handed in, the rest **10.01.2027** | in progress |
 | 2 | [Defence of stage 2](#2-defence-of-stage-2) | date set per team | to prepare |
 | 3 | [The same 500 big days on every computer](#3-the-same-500-big-days-on-every-computer) | when a PC is free at night | notebook done, two PCs not started |
 | 4 | [d18 and d19: fixes for the lost days](#4-plans-d18-and-d19-fixes-for-the-lost-days) | when the team allows runs | idea |
@@ -29,8 +29,9 @@ page, with the current one in blue: [`VERSION_MAP.pdf`](VERSION_MAP.pdf).
 ## 1. Stage 3: late-order prediction
 
 Files: `project/stage3/our_stage3/`, with its own [README](../project/stage3/our_stage3/README.md).
+**All tasks, by urgency: [`TASKS.md`](stage3/our_stage3/TASKS.md)** (added 02.01.2027). Tick them off there; below is only the summary.
 
-- [ ] **Hand in the predictions by 31.12.2026:** `predictions_c_team09.json` and `team09_predictions_c.pdf`
+- [x] **Predictions, due 31.12.2026: handed in:** `predictions_c_team09.json` and `team09_predictions_c.pdf`
 - [ ] **By 10.01.2027:** `monitor()` in `team09_c.py`, `tests_c.py`, the design document and the bug-hunt report
 
 ## 2. Defence of stage 2

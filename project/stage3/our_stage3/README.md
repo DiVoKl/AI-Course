@@ -14,4 +14,4 @@ Run, from this folder (`py` on Windows): `py ../../../teachers/stage3/grader_c.p
 Tools: `compare_models.py`, `choose_final.py own 60`, `set_threshold.py`, `system_test.py <out.json> 1009`,
 `more_days.py <days.json> <orders.json>`, `system_report.py <days.json>`.
 
-Left for 10.01.2027: `monitor()`, `tests_c.py`, the design document and the bug-hunt report.
+Left for 10.01.2027: `monitor()`, `tests_c.py`, the design document and the bug-hunt report. All tasks: [`TASKS.md`](../../../docs/stage3/our_stage3/TASKS.md).

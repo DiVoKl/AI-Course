@@ -20,6 +20,7 @@ Start with the [project README](../README.md). Code and raw results are in `proj
 | [`CHATLOG_3.md`](logs/CHATLOG_3.md) | 27.12, the final version |
 | [`CHATLOG_4.md`](logs/CHATLOG_4.md) | 24-25.12, breaking team 08 |
 | [`CHATLOG_5.md`](logs/CHATLOG_5.md) | 28.12, what the data says |
+| [`CHATLOG_6.md`](logs/CHATLOG_6.md) | 02.01.2027, tasks for stage 3 |
 | [`SUMMARY_before_reset.md`](logs/SUMMARY_before_reset.md) | the test bench results before 15.12 (4,678 runs) |
 
 Names until 30.12: `LOG_A.md` was `TEST_LOG.md`, `LOG_B.md` was `TEST_LOG_BY_THEME.md`.
@@ -58,4 +59,9 @@ The submission folder (the PDFs and copies of the code) and its checklist were d
 
 ## Stage 3
 
-The papers are still next to the code: [`project/stage3/our_stage3/`](../project/stage3/our_stage3/README.md).
+| document | what it is |
+|---|---|
+| [`TASKS.md`](stage3/our_stage3/TASKS.md) | what is left for stage 3, by urgency |
+| [`README.md`](stage3/our_stage3/README.md) | the stage 3 papers and their state |
+
+The predictions note is still next to the code: [`project/stage3/our_stage3/`](../project/stage3/our_stage3/README.md).

@@ -15,7 +15,7 @@ A delivery-robot project in three stages:
 | stage 2 grader results | run 27.12 with the final code: 0 errors, nothing missed or stranded, promise met (109% on the hidden days); `project/stage2/our_stage2/results/final_27_12/` |
 | stage 2 papers | updated 27.12; sources in [`docs/`](docs/README.md#stage-2). The submission folder with the PDFs was deleted on 30.12; to get it back: `git checkout af2b0a9 -- docs/stage2/submission` |
 | stage 2 on many days | 4,000 day-runs on three computers, 0 failures: [results](docs/stage2/our_stage2/final_results/) |
-| stage 3 | in progress: predictions due 31.12, the rest 10.01.2027; [`project/stage3/our_stage3/`](project/stage3/our_stage3/README.md) |
+| stage 3 | in progress, final hand-in 10.01.2027: [tasks](docs/stage3/our_stage3/TASKS.md), [`project/stage3/our_stage3/`](project/stage3/our_stage3/README.md) |
 
 ## Where to start
 
